@@ -193,7 +193,7 @@ main.landing{
         color: var(--accent);
         border: .2em solid var(--accent);
         padding: .7em 3em;
-        margin-top: clamp(2rem, 5vw, 3rem);
+        margin-top: clamp(2rem, 5vw, 2.5rem);
         font-size: clamp(.85rem, 1.3vw, 1rem);
         transition: scale ease-out .3s, background-color ease-out .3s, rotate ease-out .3s;
         max-width: 90vw;

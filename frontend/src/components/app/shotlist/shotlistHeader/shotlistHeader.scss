@@ -32,6 +32,13 @@ main.shotlist .header{
       left: 0;
       background-color: var(--sidebar-bg);
       display: flex;
+      justify-content: flex-end;
+      padding: 0;
+
+      p{
+        width: 4ch;
+        text-align: center;
+      }
     }
 
     &.attribute{
