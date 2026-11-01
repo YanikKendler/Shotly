@@ -1,6 +1,6 @@
 "use client"
 
-import {useEffect} from "react"
+import {useEffect, useRef} from "react"
 import auth from "@/Auth"
 import { useRouter } from 'next/navigation'
 import LoadingPage from "@/components/app/feedback/loadingPage/loadingPage"
@@ -14,8 +14,13 @@ import {wuConstants, wuText} from "@yanikkendler/web-utils/dist"
  */
 export default function CallbackPage() {
     const router = useRouter()
+    const hasExecutedRef = useRef(false)
 
     useEffect(() => {
+        // Prevent double-execution from React 19 / Next 16 StrictMode
+        if (hasExecutedRef.current) return
+        hasExecutedRef.current = true
+
         auth.handleAuthentication()
             .then((targetUrl) => {
                 Analytics.signal("Callback.UserLogin")
@@ -31,10 +36,10 @@ export default function CallbackPage() {
                 }
             })
             .catch((error) => {
-                console.error("Error during authentication:", error);
+                console.error("Error during authentication:", error)
                 auth.logout()
-            });
-    }, []);
+            })
+    }, [router])
 
     return (
         <LoadingPage/>

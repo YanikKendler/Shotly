@@ -569,7 +569,7 @@ span.chip{
     text-align: left;
   }
 
-  :where(> svg){
+  > :where(svg){
     color: var(--text-40);
   }
 

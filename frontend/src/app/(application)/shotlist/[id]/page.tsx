@@ -117,7 +117,6 @@ export default function Shotlist() {
             { element: '#shotTable', popover: {
                 title: 'Shots',
                 description: 'Here you see all the shots of the currently selected scene. Each shot has a few attributes which are defined via the shotlist options.',
-                side: "over",
                 align: 'center'
             }},
             { element: '.sheetRow:has(.sheetCell.create)', popover: {

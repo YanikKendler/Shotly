@@ -12,6 +12,8 @@ const nextConfig = {
             minute: '2-digit'
         }),
     },
+    cacheComponents: true,
+    partialPrefetching: true,
     devIndicators: false
 }
 

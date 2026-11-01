@@ -105,7 +105,7 @@ export default function DashboardLayout({children}: { children: React.ReactNode 
         if(
             (
                 !latestVersionUsed &&
-                new Date(appContext.currentUser.createdAt).getTime() < Date.now() - wuConstants.Time.msPerHour
+                new Date(appContext.currentUser.createdAt as string).getTime() < Date.now() - wuConstants.Time.msPerHour
             ) ||
             Utils.isNewerVersion(latestVersionUsed, CHANGELOG[0].version) ||
             Config.OVERRIDE_INTRO_CHECKS
