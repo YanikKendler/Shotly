@@ -1,12 +1,11 @@
+/** Internal type. DO NOT USE DIRECTLY. */
+type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import { gql } from '@apollo/client';
 import * as Apollo from '@apollo/client';
 export type Maybe<T> = T | null;
 export type InputMaybe<T> = Maybe<T>;
-export type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
-export type MakeOptional<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]?: Maybe<T[SubKey]> };
-export type MakeMaybe<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]: Maybe<T[SubKey]> };
-export type MakeEmpty<T extends { [key: string]: unknown }, K extends keyof T> = { [_ in K]?: never };
-export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 const defaultOptions = {} as const;
 /** All built-in and custom scalars, mapped to their actual values */
 export type Scalars = {
@@ -15,10 +14,10 @@ export type Scalars = {
   Boolean: { input: boolean; output: boolean; }
   Int: { input: number; output: number; }
   Float: { input: number; output: number; }
-  BigDecimal: { input: any; output: any; }
-  BigInteger: { input: any; output: any; }
-  Date: { input: any; output: any; }
-  DateTime: { input: any; output: any; }
+  BigDecimal: { input: unknown; output: unknown; }
+  BigInteger: { input: unknown; output: unknown; }
+  Date: { input: unknown; output: unknown; }
+  DateTime: { input: unknown; output: unknown; }
 };
 
 export type Collaboration = {
@@ -1366,907 +1365,975 @@ export enum UserTier {
   ProSuspended = 'PRO_SUSPENDED'
 }
 
+export type CollaborationState =
+  | 'ACCEPTED'
+  | 'DECLINED'
+  | 'PENDING';
+
+export type CollaborationType =
+  | 'COMMENT'
+  | 'EDIT'
+  | 'VIEW';
+
+export type SceneAttributeType =
+  | 'SceneMultiSelectAttribute'
+  | 'SceneSingleSelectAttribute'
+  | 'SceneTextAttribute';
+
+export type SelectedCellPayloadInput = {
+  column: number;
+  row: number;
+  sceneId?: string | null | undefined;
+};
+
+export type SelectedSceneAttributePayloadInput = {
+  attributeId?: unknown;
+  sceneId?: string | null | undefined;
+};
+
+export type SelectedScenePayloadInput = {
+  sceneId?: string | null | undefined;
+};
+
+export type ShotAttributeType =
+  | 'ShotMultiSelectAttribute'
+  | 'ShotSingleSelectAttribute'
+  | 'ShotTextAttribute';
+
+export type ShotlistUpdateType =
+  | 'COLLABORATION_DELETED'
+  | 'COLLABORATION_TYPE_UPDATED'
+  | 'COLLABORATOR_CELL_SELECTED'
+  | 'COLLABORATOR_SCENE_ATTRIBUTE_SELECTED'
+  | 'COLLABORATOR_SCENE_SELECTED'
+  | 'COMMENT_ADDED'
+  | 'COMMENT_ARCHIVAL'
+  | 'COMMENT_TEXT'
+  | 'PRESENT_COLLABORATORS'
+  | 'SCENE_ADDED'
+  | 'SCENE_ATTRIBUTE_UPDATED'
+  | 'SCENE_DELETED'
+  | 'SCENE_SELECT_OPTION_CREATED'
+  | 'SCENE_UPDATED'
+  | 'SHOTLIST_DELETED'
+  | 'SHOTLIST_OPTIONS_UPDATED'
+  | 'SHOTLIST_UPDATED'
+  | 'SHOT_ADDED'
+  | 'SHOT_ATTRIBUTE_UPDATED'
+  | 'SHOT_DELETED'
+  | 'SHOT_SELECT_OPTION_CREATED'
+  | 'SHOT_UPDATED'
+  | 'USER_JOINED'
+  | 'USER_LEFT';
+
+export type UserTier =
+  | 'BASIC'
+  | 'PRO'
+  | 'PRO_FREE'
+  | 'PRO_STUDENT'
+  | 'PRO_SUSPENDED';
+
 export type ArchiveQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type ArchiveQuery = { __typename?: 'Query', archivedShotlists?: { __typename?: 'ShotlistCollection', personal?: Array<{ __typename?: 'ShotlistDTO', id?: string | null, name?: string | null, sceneCount?: number | null, shotCount?: number | null, editedAt?: any | null, owner?: { __typename?: 'UserDTO', name?: string | null, email?: string | null } | null } | null> | null, shared?: Array<{ __typename?: 'ShotlistDTO', id?: string | null, name?: string | null, sceneCount?: number | null, shotCount?: number | null, editedAt?: any | null, owner?: { __typename?: 'UserDTO', name?: string | null, email?: string | null } | null } | null> | null } | null };
+export type ArchiveQuery = { archivedShotlists: { personal: Array<{ id: string | null, name: string | null, sceneCount: number | null, shotCount: number | null, editedAt: unknown, owner: { name: string | null, email: string | null } | null } | null> | null, shared: Array<{ id: string | null, name: string | null, sceneCount: number | null, shotCount: number | null, editedAt: unknown, owner: { name: string | null, email: string | null } | null } | null> | null } | null };
 
 export type HomeQueryVariables = Exact<{
-  loadShotlists: Scalars['Boolean']['input'];
-  loadTemplates: Scalars['Boolean']['input'];
+  loadShotlists: boolean;
+  loadTemplates: boolean;
 }>;
 
 
-export type HomeQuery = { __typename?: 'Query', shotlists?: { __typename?: 'ShotlistCollection', personal?: Array<{ __typename?: 'ShotlistDTO', id?: string | null, name?: string | null, sceneCount?: number | null, shotCount?: number | null, editedAt?: any | null, owner?: { __typename?: 'UserDTO', name?: string | null, email?: string | null } | null } | null> | null, shared?: Array<{ __typename?: 'ShotlistDTO', id?: string | null, name?: string | null, sceneCount?: number | null, shotCount?: number | null, editedAt?: any | null, owner?: { __typename?: 'UserDTO', name?: string | null, email?: string | null } | null } | null> | null } | null, templates?: Array<{ __typename?: 'TemplateDTO', id?: string | null, name?: string | null, shotAttributeCount?: number | null, sceneAttributeCount?: number | null, owner?: { __typename?: 'UserDTO', name?: string | null, email?: string | null } | null } | null> | null };
+export type HomeQuery = { shotlists?: { personal: Array<{ id: string | null, name: string | null, sceneCount: number | null, shotCount: number | null, editedAt: unknown, owner: { name: string | null, email: string | null } | null } | null> | null, shared: Array<{ id: string | null, name: string | null, sceneCount: number | null, shotCount: number | null, editedAt: unknown, owner: { name: string | null, email: string | null } | null } | null> | null } | null, templates?: Array<{ id: string | null, name: string | null, shotAttributeCount: number | null, sceneAttributeCount: number | null, owner: { name: string | null, email: string | null } | null } | null> | null };
 
 export type TemplateQueryVariables = Exact<{
-  id: Scalars['String']['input'];
+  id: string;
 }>;
 
 
-export type TemplateQuery = { __typename?: 'Query', template?: { __typename?: 'TemplateDTO', id?: string | null, name?: string | null, shotAttributes?: Array<
-      | { __typename?: 'ShotMultiSelectAttributeTemplateDTO', id?: any | null, name?: string | null, position: number, options?: Array<{ __typename?: 'ShotSelectAttributeOptionTemplate', id?: any | null, name?: string | null } | null> | null }
-      | { __typename?: 'ShotSingleSelectAttributeTemplateDTO', id?: any | null, name?: string | null, position: number, options?: Array<{ __typename?: 'ShotSelectAttributeOptionTemplate', id?: any | null, name?: string | null } | null> | null }
-      | { __typename?: 'ShotTextAttributeTemplateDTO', id?: any | null, name?: string | null, position: number }
-     | null> | null, sceneAttributes?: Array<
-      | { __typename?: 'SceneMultiSelectAttributeTemplateDTO', id?: any | null, name?: string | null, position: number, options?: Array<{ __typename?: 'SceneSelectAttributeOptionTemplate', id?: any | null, name?: string | null } | null> | null }
-      | { __typename?: 'SceneSingleSelectAttributeTemplateDTO', id?: any | null, name?: string | null, position: number, options?: Array<{ __typename?: 'SceneSelectAttributeOptionTemplate', id?: any | null, name?: string | null } | null> | null }
-      | { __typename?: 'SceneTextAttributeTemplateDTO', id?: any | null, name?: string | null, position: number }
+export type TemplateQuery = { template: { id: string | null, name: string | null, shotAttributes: Array<
+      | { id: unknown, name: string | null, position: number, options: Array<{ id: unknown, name: string | null } | null> | null }
+      | { id: unknown, name: string | null, position: number, options: Array<{ id: unknown, name: string | null } | null> | null }
+      | { id: unknown, name: string | null, position: number }
+     | null> | null, sceneAttributes: Array<
+      | { id: unknown, name: string | null, position: number, options: Array<{ id: unknown, name: string | null } | null> | null }
+      | { id: unknown, name: string | null, position: number, options: Array<{ id: unknown, name: string | null } | null> | null }
+      | { id: unknown, name: string | null, position: number }
      | null> | null } | null };
 
 export type UpdateTemplateMutationVariables = Exact<{
-  templateId: Scalars['String']['input'];
-  name: Scalars['String']['input'];
+  templateId: string;
+  name: string;
 }>;
 
 
-export type UpdateTemplateMutation = { __typename?: 'Mutation', updateTemplate?: { __typename?: 'TemplateDTO', id?: string | null, name?: string | null } | null };
+export type UpdateTemplateMutation = { updateTemplate: { id: string | null, name: string | null } | null };
 
 export type DeleteTemplateMutationVariables = Exact<{
-  templateId: Scalars['String']['input'];
+  templateId: string;
 }>;
 
 
-export type DeleteTemplateMutation = { __typename?: 'Mutation', deleteTemplate?: { __typename?: 'TemplateDTO', id?: string | null } | null };
+export type DeleteTemplateMutation = { deleteTemplate: { id: string | null } | null };
 
 export type UpdateShotAttributeTemplatePositionMutationVariables = Exact<{
-  id: Scalars['BigInteger']['input'];
-  position: Scalars['Int']['input'];
+  id: unknown;
+  position: number;
 }>;
 
 
-export type UpdateShotAttributeTemplatePositionMutation = { __typename?: 'Mutation', updateShotAttributeTemplate?:
-    | { __typename?: 'ShotMultiSelectAttributeTemplateDTO', id?: any | null, position: number }
-    | { __typename?: 'ShotSingleSelectAttributeTemplateDTO', id?: any | null, position: number }
-    | { __typename?: 'ShotTextAttributeTemplateDTO', id?: any | null, position: number }
+export type UpdateShotAttributeTemplatePositionMutation = { updateShotAttributeTemplate:
+    | { id: unknown, position: number }
+    | { id: unknown, position: number }
+    | { id: unknown, position: number }
    | null };
 
 export type UpdateSceneAttributeTemplatePositionMutationVariables = Exact<{
-  id: Scalars['BigInteger']['input'];
-  position: Scalars['Int']['input'];
+  id: unknown;
+  position: number;
 }>;
 
 
-export type UpdateSceneAttributeTemplatePositionMutation = { __typename?: 'Mutation', updateSceneAttributeTemplate?:
-    | { __typename?: 'SceneMultiSelectAttributeTemplateDTO', id?: any | null, position: number }
-    | { __typename?: 'SceneSingleSelectAttributeTemplateDTO', id?: any | null, position: number }
-    | { __typename?: 'SceneTextAttributeTemplateDTO', id?: any | null, position: number }
+export type UpdateSceneAttributeTemplatePositionMutation = { updateSceneAttributeTemplate:
+    | { id: unknown, position: number }
+    | { id: unknown, position: number }
+    | { id: unknown, position: number }
    | null };
 
 export type ShotlistQueryVariables = Exact<{
-  id: Scalars['String']['input'];
+  id: string;
 }>;
 
 
-export type ShotlistQuery = { __typename?: 'Query', shotlistCollaborationType?: CollaborationType | null, shotlist?: { __typename?: 'ShotlistDTO', id?: string | null, name?: string | null, archived?: boolean | null, scenes?: Array<{ __typename?: 'SceneDTO', id?: string | null, position: number, shotCount: number, attributes?: Array<
-        | { __typename?: 'SceneMultiSelectAttributeDTO', id?: any | null, multiSelectValue?: Array<{ __typename?: 'SceneSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null> | null, definition?:
-            | { __typename?: 'SceneMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-            | { __typename?: 'SceneSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-            | { __typename?: 'SceneTextAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
+export type ShotlistQuery = { shotlistCollaborationType: CollaborationType | null, shotlist: { id: string | null, name: string | null, archived: boolean | null, scenes: Array<{ id: string | null, position: number, shotCount: number, attributes: Array<
+        | { id: unknown, multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null, definition:
+            | { id: unknown, name: string | null, position: number }
+            | { id: unknown, name: string | null, position: number }
+            | { id: unknown, name: string | null, position: number }
            | null }
-        | { __typename?: 'SceneSingleSelectAttributeDTO', id?: any | null, singleSelectValue?: { __typename?: 'SceneSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null, definition?:
-            | { __typename?: 'SceneMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-            | { __typename?: 'SceneSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-            | { __typename?: 'SceneTextAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
+        | { id: unknown, singleSelectValue: { id: unknown, name: string | null } | null, definition:
+            | { id: unknown, name: string | null, position: number }
+            | { id: unknown, name: string | null, position: number }
+            | { id: unknown, name: string | null, position: number }
            | null }
-        | { __typename?: 'SceneTextAttributeDTO', textValue?: string | null, id?: any | null, definition?:
-            | { __typename?: 'SceneMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-            | { __typename?: 'SceneSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-            | { __typename?: 'SceneTextAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
+        | { textValue: string | null, id: unknown, definition:
+            | { id: unknown, name: string | null, position: number }
+            | { id: unknown, name: string | null, position: number }
+            | { id: unknown, name: string | null, position: number }
            | null }
-       | null> | null } | null> | null, sceneAttributeDefinitions?: Array<
-      | { __typename?: 'SceneMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-      | { __typename?: 'SceneSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-      | { __typename?: 'SceneTextAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-     | null> | null, shotAttributeDefinitions?: Array<
-      | { __typename?: 'ShotMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-      | { __typename?: 'ShotSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-      | { __typename?: 'ShotTextAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-     | null> | null, owner?: { __typename?: 'UserDTO', id?: string | null, tier?: UserTier | null, shotlistCount?: number | null } | null, collaborations?: Array<{ __typename?: 'CollaborationDTO', collaborationType?: CollaborationType | null, user?: { __typename?: 'UserDTO', id?: string | null } | null } | null> | null } | null };
+       | null> | null } | null> | null, sceneAttributeDefinitions: Array<
+      | { id: unknown, name: string | null, position: number }
+      | { id: unknown, name: string | null, position: number }
+      | { id: unknown, name: string | null, position: number }
+     | null> | null, shotAttributeDefinitions: Array<
+      | { id: unknown, name: string | null, position: number }
+      | { id: unknown, name: string | null, position: number }
+      | { id: unknown, name: string | null, position: number }
+     | null> | null, owner: { id: string | null, tier: UserTier | null, shotlistCount: number | null } | null, collaborations: Array<{ collaborationType: CollaborationType | null, user: { id: string | null } | null } | null> | null } | null };
 
 export type GetShotSelectAttributeOptionsQueryVariables = Exact<{
-  definitionId: Scalars['BigInteger']['input'];
+  definitionId: unknown;
 }>;
 
 
-export type GetShotSelectAttributeOptionsQuery = { __typename?: 'Query', shotSelectAttributeOptions?: Array<{ __typename?: 'ShotSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null> | null };
+export type GetShotSelectAttributeOptionsQuery = { shotSelectAttributeOptions: Array<{ id: unknown, name: string | null } | null> | null };
 
 export type GetSceneSelectAttributeOptionsQueryVariables = Exact<{
-  definitionId: Scalars['BigInteger']['input'];
+  definitionId: unknown;
 }>;
 
 
-export type GetSceneSelectAttributeOptionsQuery = { __typename?: 'Query', sceneSelectAttributeOptions?: Array<{ __typename?: 'SceneSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null> | null };
+export type GetSceneSelectAttributeOptionsQuery = { sceneSelectAttributeOptions: Array<{ id: unknown, name: string | null } | null> | null };
 
 export type UpdateUserMutationVariables = Exact<{
-  name: Scalars['String']['input'];
+  name: string;
 }>;
 
 
-export type UpdateUserMutation = { __typename?: 'Mutation', updateUser?: { __typename?: 'UserDTO', id?: string | null, name?: string | null } | null };
+export type UpdateUserMutation = { updateUser: { id: string | null, name: string | null } | null };
 
 export type SetHowDidYourHearReasonMutationVariables = Exact<{
-  reason: Scalars['String']['input'];
+  reason: string;
 }>;
 
 
-export type SetHowDidYourHearReasonMutation = { __typename?: 'Mutation', howDidYourHearReason?: { __typename?: 'UserDTO', id?: string | null } | null };
+export type SetHowDidYourHearReasonMutation = { howDidYourHearReason: { id: string | null } | null };
 
 export type PendingCollaborationsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type PendingCollaborationsQuery = { __typename?: 'Query', pendingCollaborations?: Array<{ __typename?: 'CollaborationDTO', id?: string | null, collaborationState?: CollaborationState | null, owner?: { __typename?: 'UserMinimalDTO', id?: string | null, name?: string | null, email?: string | null } | null, shotlist?: { __typename?: 'Shotlist', name?: string | null } | null } | null> | null };
+export type PendingCollaborationsQuery = { pendingCollaborations: Array<{ id: string | null, collaborationState: CollaborationState | null, owner: { id: string | null, name: string | null, email: string | null } | null, shotlist: { name: string | null } | null } | null> | null };
 
 export type AcceptOrDeclineCollaborationMutationVariables = Exact<{
-  collaborationId: Scalars['String']['input'];
+  collaborationId: string;
   newState: CollaborationState;
 }>;
 
 
-export type AcceptOrDeclineCollaborationMutation = { __typename?: 'Mutation', acceptOrDeclineCollaboration?: { __typename?: 'CollaborationDTO', id?: string | null, collaborationType?: CollaborationType | null, collaborationState?: CollaborationState | null, user?: { __typename?: 'UserDTO', id?: string | null, email?: string | null, name?: string | null } | null } | null };
+export type AcceptOrDeclineCollaborationMutation = { acceptOrDeclineCollaboration: { id: string | null, collaborationType: CollaborationType | null, collaborationState: CollaborationState | null, user: { id: string | null, email: string | null, name: string | null } | null } | null };
 
 export type BlockUserMutationVariables = Exact<{
-  userId: Scalars['String']['input'];
+  userId: string;
 }>;
 
 
-export type BlockUserMutation = { __typename?: 'Mutation', updateUserBlocking?: { __typename?: 'UserDTO', id?: string | null } | null };
+export type BlockUserMutation = { updateUserBlocking: { id: string | null } | null };
 
 export type TriggerPasswordResetMutationVariables = Exact<{ [key: string]: never; }>;
 
 
-export type TriggerPasswordResetMutation = { __typename?: 'Mutation', triggerPasswordReset?: string | null };
+export type TriggerPasswordResetMutation = { triggerPasswordReset: string | null };
 
 export type DeleteUserMutationVariables = Exact<{ [key: string]: never; }>;
 
 
-export type DeleteUserMutation = { __typename?: 'Mutation', deleteUser?: { __typename?: 'UserDTO', id?: string | null } | null };
+export type DeleteUserMutation = { deleteUser: { id: string | null } | null };
 
 export type UnblockUserMutationVariables = Exact<{
-  userId: Scalars['String']['input'];
+  userId: string;
 }>;
 
 
-export type UnblockUserMutation = { __typename?: 'Mutation', updateUserBlocking?: { __typename?: 'UserDTO', id?: string | null } | null };
+export type UnblockUserMutation = { updateUserBlocking: { id: string | null } | null };
 
 export type CreateShotlistMutationVariables = Exact<{
-  name: Scalars['String']['input'];
-  templateId?: InputMaybe<Scalars['String']['input']>;
+  name: string;
+  templateId?: string | null | undefined;
 }>;
 
 
-export type CreateShotlistMutation = { __typename?: 'Mutation', createShotlist?: { __typename?: 'ShotlistDTO', id?: string | null } | null };
+export type CreateShotlistMutation = { createShotlist: { id: string | null } | null };
 
 export type CreateTemplateMutationVariables = Exact<{
-  name: Scalars['String']['input'];
+  name: string;
 }>;
 
 
-export type CreateTemplateMutation = { __typename?: 'Mutation', createTemplate?: { __typename?: 'TemplateDTO', id?: string | null } | null };
+export type CreateTemplateMutation = { createTemplate: { id: string | null } | null };
 
 export type CreateShotAttributeDefinitionMutationVariables = Exact<{
-  shotlistId: Scalars['String']['input'];
+  shotlistId: string;
   attributeType: ShotAttributeType;
 }>;
 
 
-export type CreateShotAttributeDefinitionMutation = { __typename?: 'Mutation', createShotAttributeDefinition?:
-    | { __typename?: 'ShotMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-    | { __typename?: 'ShotSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-    | { __typename?: 'ShotTextAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
+export type CreateShotAttributeDefinitionMutation = { createShotAttributeDefinition:
+    | { id: unknown, name: string | null, position: number }
+    | { id: unknown, name: string | null, position: number }
+    | { id: unknown, name: string | null, position: number }
    | null };
 
 export type UpdateShotDefinitionMutationVariables = Exact<{
-  id: Scalars['BigInteger']['input'];
-  position: Scalars['Int']['input'];
+  id: unknown;
+  position: number;
 }>;
 
 
-export type UpdateShotDefinitionMutation = { __typename?: 'Mutation', updateShotAttributeDefinition?:
-    | { __typename?: 'ShotMultiSelectAttributeDefinitionDTO', id?: any | null, position: number }
-    | { __typename?: 'ShotSingleSelectAttributeDefinitionDTO', id?: any | null, position: number }
-    | { __typename?: 'ShotTextAttributeDefinitionDTO', id?: any | null, position: number }
+export type UpdateShotDefinitionMutation = { updateShotAttributeDefinition:
+    | { id: unknown, position: number }
+    | { id: unknown, position: number }
+    | { id: unknown, position: number }
    | null };
 
 export type CreateSceneAttributeDefinitionMutationVariables = Exact<{
-  shotlistId: Scalars['String']['input'];
+  shotlistId: string;
   attributeType: SceneAttributeType;
 }>;
 
 
-export type CreateSceneAttributeDefinitionMutation = { __typename?: 'Mutation', createSceneAttributeDefinition?:
-    | { __typename?: 'SceneMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-    | { __typename?: 'SceneSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-    | { __typename?: 'SceneTextAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
+export type CreateSceneAttributeDefinitionMutation = { createSceneAttributeDefinition:
+    | { id: unknown, name: string | null, position: number }
+    | { id: unknown, name: string | null, position: number }
+    | { id: unknown, name: string | null, position: number }
    | null };
 
 export type UpdateSceneDefinitionMutationVariables = Exact<{
-  id: Scalars['BigInteger']['input'];
-  position: Scalars['Int']['input'];
+  id: unknown;
+  position: number;
 }>;
 
 
-export type UpdateSceneDefinitionMutation = { __typename?: 'Mutation', updateSceneAttributeDefinition?:
-    | { __typename?: 'SceneMultiSelectAttributeDefinitionDTO', id?: any | null, position: number }
-    | { __typename?: 'SceneSingleSelectAttributeDefinitionDTO', id?: any | null, position: number }
-    | { __typename?: 'SceneTextAttributeDefinitionDTO', id?: any | null, position: number }
+export type UpdateSceneDefinitionMutation = { updateSceneAttributeDefinition:
+    | { id: unknown, position: number }
+    | { id: unknown, position: number }
+    | { id: unknown, position: number }
    | null };
 
 export type UpdateSceneAttributeDefinitionMutationVariables = Exact<{
-  id: Scalars['BigInteger']['input'];
-  name: Scalars['String']['input'];
+  id: unknown;
+  name: string;
 }>;
 
 
-export type UpdateSceneAttributeDefinitionMutation = { __typename?: 'Mutation', updateSceneAttributeDefinition?:
-    | { __typename?: 'SceneMultiSelectAttributeDefinitionDTO', id?: any | null }
-    | { __typename?: 'SceneSingleSelectAttributeDefinitionDTO', id?: any | null }
-    | { __typename?: 'SceneTextAttributeDefinitionDTO', id?: any | null }
+export type UpdateSceneAttributeDefinitionMutation = { updateSceneAttributeDefinition:
+    | { id: unknown }
+    | { id: unknown }
+    | { id: unknown }
    | null };
 
 export type DeleteSceneAttributeDefinitionMutationVariables = Exact<{
-  definitionId: Scalars['BigInteger']['input'];
+  definitionId: unknown;
 }>;
 
 
-export type DeleteSceneAttributeDefinitionMutation = { __typename?: 'Mutation', deleteSceneAttributeDefinition?:
-    | { __typename?: 'SceneMultiSelectAttributeDefinitionDTO', id?: any | null }
-    | { __typename?: 'SceneSingleSelectAttributeDefinitionDTO', id?: any | null }
-    | { __typename?: 'SceneTextAttributeDefinitionDTO', id?: any | null }
+export type DeleteSceneAttributeDefinitionMutation = { deleteSceneAttributeDefinition:
+    | { id: unknown }
+    | { id: unknown }
+    | { id: unknown }
    | null };
 
 export type CreateSceneSelectAttributeOptionMutationVariables = Exact<{
-  definitionId: Scalars['BigInteger']['input'];
+  definitionId: unknown;
 }>;
 
 
-export type CreateSceneSelectAttributeOptionMutation = { __typename?: 'Mutation', createSceneSelectAttributeOption?: { __typename?: 'SceneSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null };
+export type CreateSceneSelectAttributeOptionMutation = { createSceneSelectAttributeOption: { id: unknown, name: string | null } | null };
 
 export type DeleteSceneSelectAttributeOptionMutationVariables = Exact<{
-  optionId: Scalars['BigInteger']['input'];
+  optionId: unknown;
 }>;
 
 
-export type DeleteSceneSelectAttributeOptionMutation = { __typename?: 'Mutation', deleteSceneSelectAttributeOption?: { __typename?: 'SceneSelectAttributeOptionDefinition', id?: any | null } | null };
+export type DeleteSceneSelectAttributeOptionMutation = { deleteSceneSelectAttributeOption: { id: unknown } | null };
 
 export type UpdateSceneSelectAttributeOptionMutationVariables = Exact<{
-  id: Scalars['BigInteger']['input'];
-  name: Scalars['String']['input'];
+  id: unknown;
+  name: string;
 }>;
 
 
-export type UpdateSceneSelectAttributeOptionMutation = { __typename?: 'Mutation', updateSceneSelectAttributeOption?: { __typename?: 'SceneSelectAttributeOptionDefinition', id?: any | null } | null };
+export type UpdateSceneSelectAttributeOptionMutation = { updateSceneSelectAttributeOption: { id: unknown } | null };
 
 export type UpdateShotAttributeDefinitionMutationVariables = Exact<{
-  id: Scalars['BigInteger']['input'];
-  name: Scalars['String']['input'];
+  id: unknown;
+  name: string;
 }>;
 
 
-export type UpdateShotAttributeDefinitionMutation = { __typename?: 'Mutation', updateShotAttributeDefinition?:
-    | { __typename?: 'ShotMultiSelectAttributeDefinitionDTO', id?: any | null }
-    | { __typename?: 'ShotSingleSelectAttributeDefinitionDTO', id?: any | null }
-    | { __typename?: 'ShotTextAttributeDefinitionDTO', id?: any | null }
+export type UpdateShotAttributeDefinitionMutation = { updateShotAttributeDefinition:
+    | { id: unknown }
+    | { id: unknown }
+    | { id: unknown }
    | null };
 
 export type DeleteShotAttributeDefinitionMutationVariables = Exact<{
-  definitionId: Scalars['BigInteger']['input'];
+  definitionId: unknown;
 }>;
 
 
-export type DeleteShotAttributeDefinitionMutation = { __typename?: 'Mutation', deleteShotAttributeDefinition?:
-    | { __typename?: 'ShotMultiSelectAttributeDefinitionDTO', id?: any | null }
-    | { __typename?: 'ShotSingleSelectAttributeDefinitionDTO', id?: any | null }
-    | { __typename?: 'ShotTextAttributeDefinitionDTO', id?: any | null }
+export type DeleteShotAttributeDefinitionMutation = { deleteShotAttributeDefinition:
+    | { id: unknown }
+    | { id: unknown }
+    | { id: unknown }
    | null };
 
 export type CreateShotSelectAttributeOptionMutationVariables = Exact<{
-  definitionId: Scalars['BigInteger']['input'];
+  definitionId: unknown;
 }>;
 
 
-export type CreateShotSelectAttributeOptionMutation = { __typename?: 'Mutation', createShotSelectAttributeOption?: { __typename?: 'ShotSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null };
+export type CreateShotSelectAttributeOptionMutation = { createShotSelectAttributeOption: { id: unknown, name: string | null } | null };
 
 export type DeleteShotSelectAttributeOptionMutationVariables = Exact<{
-  optionId: Scalars['BigInteger']['input'];
+  optionId: unknown;
 }>;
 
 
-export type DeleteShotSelectAttributeOptionMutation = { __typename?: 'Mutation', deleteShotSelectAttributeOption?: { __typename?: 'ShotSelectAttributeOptionDefinition', id?: any | null } | null };
+export type DeleteShotSelectAttributeOptionMutation = { deleteShotSelectAttributeOption: { id: unknown } | null };
 
 export type UpdateShotSelectAttributeOptionMutationVariables = Exact<{
-  id: Scalars['BigInteger']['input'];
-  name: Scalars['String']['input'];
+  id: unknown;
+  name: string;
 }>;
 
 
-export type UpdateShotSelectAttributeOptionMutation = { __typename?: 'Mutation', updateShotSelectAttributeOption?: { __typename?: 'ShotSelectAttributeOptionDefinition', id?: any | null } | null };
+export type UpdateShotSelectAttributeOptionMutation = { updateShotSelectAttributeOption: { id: unknown } | null };
 
 export type AddCollaborationMutationVariables = Exact<{
-  shotlistId: Scalars['String']['input'];
-  email: Scalars['String']['input'];
+  shotlistId: string;
+  email: string;
 }>;
 
 
-export type AddCollaborationMutation = { __typename?: 'Mutation', addCollaboration?: Array<{ __typename?: 'CollaborationDTO', id?: string | null, collaborationType?: CollaborationType | null, collaborationState?: CollaborationState | null, user?: { __typename?: 'UserDTO', id?: string | null, email?: string | null, name?: string | null, auth0Sub?: string | null } | null } | null> | null };
+export type AddCollaborationMutation = { addCollaboration: Array<{ id: string | null, collaborationType: CollaborationType | null, collaborationState: CollaborationState | null, user: { id: string | null, email: string | null, name: string | null, auth0Sub: string | null } | null } | null> | null };
 
 export type UpdateCollaborationMutationVariables = Exact<{
-  collaborationId: Scalars['String']['input'];
+  collaborationId: string;
   collaborationType: CollaborationType;
 }>;
 
 
-export type UpdateCollaborationMutation = { __typename?: 'Mutation', editCollaboration?: { __typename?: 'CollaborationDTO', id?: string | null, collaborationType?: CollaborationType | null } | null };
+export type UpdateCollaborationMutation = { editCollaboration: { id: string | null, collaborationType: CollaborationType | null } | null };
 
 export type DeleteCollaborationMutationVariables = Exact<{
-  collaborationId: Scalars['String']['input'];
+  collaborationId: string;
 }>;
 
 
-export type DeleteCollaborationMutation = { __typename?: 'Mutation', deleteCollaboration?: { __typename?: 'CollaborationDTO', id?: string | null } | null };
+export type DeleteCollaborationMutation = { deleteCollaboration: { id: string | null } | null };
 
 export type RefreshCollaborationMutationVariables = Exact<{
-  collaborationId: Scalars['String']['input'];
+  collaborationId: string;
 }>;
 
 
-export type RefreshCollaborationMutation = { __typename?: 'Mutation', refreshCollaboration?: { __typename?: 'CollaborationDTO', id?: string | null } | null };
+export type RefreshCollaborationMutation = { refreshCollaboration: { id: string | null } | null };
 
 export type LeaveCollaborationMutationVariables = Exact<{
-  shotlistId: Scalars['String']['input'];
+  shotlistId: string;
 }>;
 
 
-export type LeaveCollaborationMutation = { __typename?: 'Mutation', leaveCollaboration?: { __typename?: 'CollaborationDTO', id?: string | null } | null };
+export type LeaveCollaborationMutation = { leaveCollaboration: { id: string | null } | null };
 
 export type ShotlistForExportQueryVariables = Exact<{
-  id: Scalars['String']['input'];
+  id: string;
 }>;
 
 
-export type ShotlistForExportQuery = { __typename?: 'Query', shotlist?: { __typename?: 'ShotlistDTO', id?: string | null, name?: string | null, scenes?: Array<{ __typename?: 'SceneDTO', id?: string | null, position: number, attributes?: Array<
-        | { __typename?: 'SceneMultiSelectAttributeDTO', id?: any | null, multiSelectValue?: Array<{ __typename?: 'SceneSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null> | null, definition?:
-            | { __typename?: 'SceneMultiSelectAttributeDefinitionDTO', id?: any | null, position: number }
-            | { __typename?: 'SceneSingleSelectAttributeDefinitionDTO', id?: any | null, position: number }
-            | { __typename?: 'SceneTextAttributeDefinitionDTO', id?: any | null, position: number }
+export type ShotlistForExportQuery = { shotlist: { id: string | null, name: string | null, scenes: Array<{ id: string | null, position: number, attributes: Array<
+        | { id: unknown, multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null, definition:
+            | { id: unknown, position: number }
+            | { id: unknown, position: number }
+            | { id: unknown, position: number }
            | null }
-        | { __typename?: 'SceneSingleSelectAttributeDTO', id?: any | null, singleSelectValue?: { __typename?: 'SceneSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null, definition?:
-            | { __typename?: 'SceneMultiSelectAttributeDefinitionDTO', id?: any | null, position: number }
-            | { __typename?: 'SceneSingleSelectAttributeDefinitionDTO', id?: any | null, position: number }
-            | { __typename?: 'SceneTextAttributeDefinitionDTO', id?: any | null, position: number }
+        | { id: unknown, singleSelectValue: { id: unknown, name: string | null } | null, definition:
+            | { id: unknown, position: number }
+            | { id: unknown, position: number }
+            | { id: unknown, position: number }
            | null }
-        | { __typename?: 'SceneTextAttributeDTO', textValue?: string | null, id?: any | null, definition?:
-            | { __typename?: 'SceneMultiSelectAttributeDefinitionDTO', id?: any | null, position: number }
-            | { __typename?: 'SceneSingleSelectAttributeDefinitionDTO', id?: any | null, position: number }
-            | { __typename?: 'SceneTextAttributeDefinitionDTO', id?: any | null, position: number }
+        | { textValue: string | null, id: unknown, definition:
+            | { id: unknown, position: number }
+            | { id: unknown, position: number }
+            | { id: unknown, position: number }
            | null }
-       | null> | null, shots?: Array<{ __typename?: 'ShotDTO', id?: string | null, position: number, sceneId?: string | null, attributes?: Array<
-          | { __typename?: 'ShotMultiSelectAttributeDTO', id?: any | null, multiSelectValue?: Array<{ __typename?: 'ShotSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null> | null, definition?:
-              | { __typename?: 'ShotMultiSelectAttributeDefinitionDTO', id?: any | null, position: number }
-              | { __typename?: 'ShotSingleSelectAttributeDefinitionDTO', id?: any | null, position: number }
-              | { __typename?: 'ShotTextAttributeDefinitionDTO', id?: any | null, position: number }
+       | null> | null, shots: Array<{ id: string | null, position: number, sceneId: string | null, attributes: Array<
+          | { id: unknown, multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null, definition:
+              | { id: unknown, position: number }
+              | { id: unknown, position: number }
+              | { id: unknown, position: number }
              | null }
-          | { __typename?: 'ShotSingleSelectAttributeDTO', id?: any | null, singleSelectValue?: { __typename?: 'ShotSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null, definition?:
-              | { __typename?: 'ShotMultiSelectAttributeDefinitionDTO', id?: any | null, position: number }
-              | { __typename?: 'ShotSingleSelectAttributeDefinitionDTO', id?: any | null, position: number }
-              | { __typename?: 'ShotTextAttributeDefinitionDTO', id?: any | null, position: number }
+          | { id: unknown, singleSelectValue: { id: unknown, name: string | null } | null, definition:
+              | { id: unknown, position: number }
+              | { id: unknown, position: number }
+              | { id: unknown, position: number }
              | null }
-          | { __typename?: 'ShotTextAttributeDTO', textValue?: string | null, id?: any | null, definition?:
-              | { __typename?: 'ShotMultiSelectAttributeDefinitionDTO', id?: any | null, position: number }
-              | { __typename?: 'ShotSingleSelectAttributeDefinitionDTO', id?: any | null, position: number }
-              | { __typename?: 'ShotTextAttributeDefinitionDTO', id?: any | null, position: number }
+          | { textValue: string | null, id: unknown, definition:
+              | { id: unknown, position: number }
+              | { id: unknown, position: number }
+              | { id: unknown, position: number }
              | null }
-         | null> | null } | null> | null } | null> | null, sceneAttributeDefinitions?: Array<
-      | { __typename?: 'SceneMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null }
-      | { __typename?: 'SceneSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null }
-      | { __typename?: 'SceneTextAttributeDefinitionDTO', id?: any | null, name?: string | null }
-     | null> | null, shotAttributeDefinitions?: Array<
-      | { __typename?: 'ShotMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null }
-      | { __typename?: 'ShotSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null }
-      | { __typename?: 'ShotTextAttributeDefinitionDTO', id?: any | null, name?: string | null }
+         | null> | null } | null> | null } | null> | null, sceneAttributeDefinitions: Array<
+      | { id: unknown, name: string | null }
+      | { id: unknown, name: string | null }
+      | { id: unknown, name: string | null }
+     | null> | null, shotAttributeDefinitions: Array<
+      | { id: unknown, name: string | null }
+      | { id: unknown, name: string | null }
+      | { id: unknown, name: string | null }
      | null> | null } | null };
 
 export type UpdateShotlistNameMutationVariables = Exact<{
-  shotlistId: Scalars['String']['input'];
-  name: Scalars['String']['input'];
+  shotlistId: string;
+  name: string;
 }>;
 
 
-export type UpdateShotlistNameMutation = { __typename?: 'Mutation', updateShotlist?: { __typename?: 'ShotlistDTO', id?: string | null, name?: string | null } | null };
+export type UpdateShotlistNameMutation = { updateShotlist: { id: string | null, name: string | null } | null };
 
 export type DeleteShotlistMutationVariables = Exact<{
-  id: Scalars['String']['input'];
+  id: string;
 }>;
 
 
-export type DeleteShotlistMutation = { __typename?: 'Mutation', deleteShotlist?: { __typename?: 'ShotlistDTO', id?: string | null } | null };
+export type DeleteShotlistMutation = { deleteShotlist: { id: string | null } | null };
 
 export type ArchiveShotlistMutationVariables = Exact<{
-  id: Scalars['String']['input'];
-  isArchived: Scalars['Boolean']['input'];
+  id: string;
+  isArchived: boolean;
 }>;
 
 
-export type ArchiveShotlistMutation = { __typename?: 'Mutation', updateShotlistAsOwner?: { __typename?: 'ShotlistDTO', id?: string | null } | null };
+export type ArchiveShotlistMutation = { updateShotlistAsOwner: { id: string | null } | null };
 
 export type DataQueryVariables = Exact<{
-  shotlistId: Scalars['String']['input'];
+  shotlistId: string;
 }>;
 
 
-export type DataQuery = { __typename?: 'Query', shotlist?: { __typename?: 'ShotlistDTO', id?: string | null, name?: string | null, sceneCount?: number | null, shotCount?: number | null, editedAt?: any | null, createdAt?: any | null, template?: { __typename?: 'Template', name?: string | null } | null, owner?: { __typename?: 'UserDTO', id?: string | null, name?: string | null, tier?: UserTier | null, shotlistCount?: number | null, email?: string | null } | null, collaborations?: Array<{ __typename?: 'CollaborationDTO', id?: string | null, collaborationState?: CollaborationState | null, collaborationType?: CollaborationType | null, user?: { __typename?: 'UserDTO', id?: string | null, email?: string | null, name?: string | null, auth0Sub?: string | null } | null } | null> | null, scenes?: Array<{ __typename?: 'SceneDTO', attributes?: Array<
-        | { __typename?: 'SceneMultiSelectAttributeDTO', multiSelectValue?: Array<{ __typename?: 'SceneSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null> | null }
-        | { __typename?: 'SceneSingleSelectAttributeDTO', singleSelectValue?: { __typename?: 'SceneSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null }
-        | { __typename?: 'SceneTextAttributeDTO', textValue?: string | null }
-       | null> | null } | null> | null } | null, shotAttributeDefinitions?: Array<
-    | { __typename?: 'ShotMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number, options?: Array<{ __typename?: 'ShotSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null> | null }
-    | { __typename?: 'ShotSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number, options?: Array<{ __typename?: 'ShotSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null> | null }
-    | { __typename?: 'ShotTextAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-   | null> | null, sceneAttributeDefinitions?: Array<
-    | { __typename?: 'SceneMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number, options?: Array<{ __typename?: 'SceneSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null> | null }
-    | { __typename?: 'SceneSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number, options?: Array<{ __typename?: 'SceneSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null> | null }
-    | { __typename?: 'SceneTextAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
+export type DataQuery = { shotlist: { id: string | null, name: string | null, sceneCount: number | null, shotCount: number | null, editedAt: unknown, createdAt: unknown, template: { name: string | null } | null, owner: { id: string | null, name: string | null, tier: UserTier | null, shotlistCount: number | null, email: string | null } | null, collaborations: Array<{ id: string | null, collaborationState: CollaborationState | null, collaborationType: CollaborationType | null, user: { id: string | null, email: string | null, name: string | null, auth0Sub: string | null } | null } | null> | null, scenes: Array<{ attributes: Array<
+        | { multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null }
+        | { singleSelectValue: { id: unknown, name: string | null } | null }
+        | { textValue: string | null }
+       | null> | null } | null> | null } | null, shotAttributeDefinitions: Array<
+    | { id: unknown, name: string | null, position: number, options: Array<{ id: unknown, name: string | null } | null> | null }
+    | { id: unknown, name: string | null, position: number, options: Array<{ id: unknown, name: string | null } | null> | null }
+    | { id: unknown, name: string | null, position: number }
+   | null> | null, sceneAttributeDefinitions: Array<
+    | { id: unknown, name: string | null, position: number, options: Array<{ id: unknown, name: string | null } | null> | null }
+    | { id: unknown, name: string | null, position: number, options: Array<{ id: unknown, name: string | null } | null> | null }
+    | { id: unknown, name: string | null, position: number }
    | null> | null };
 
 export type DeleteSceneMutationVariables = Exact<{
-  sceneId: Scalars['String']['input'];
+  sceneId: string;
 }>;
 
 
-export type DeleteSceneMutation = { __typename?: 'Mutation', deleteScene?: { __typename?: 'SceneDTO', id?: string | null } | null };
+export type DeleteSceneMutation = { deleteScene: { id: string | null } | null };
 
 export type CreateSceneOptionMutationVariables = Exact<{
-  definitionId: Scalars['BigInteger']['input'];
-  name: Scalars['String']['input'];
+  definitionId: unknown;
+  name: string;
 }>;
 
 
-export type CreateSceneOptionMutation = { __typename?: 'Mutation', createSceneSelectAttributeOption?: { __typename?: 'SceneSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null };
+export type CreateSceneOptionMutation = { createSceneSelectAttributeOption: { id: unknown, name: string | null } | null };
 
 export type UpdateSceneAttributeMutationVariables = Exact<{
-  id: Scalars['BigInteger']['input'];
-  textValue?: InputMaybe<Scalars['String']['input']>;
-  singleSelectValue?: InputMaybe<Scalars['BigInteger']['input']>;
-  multiSelectValue?: InputMaybe<Array<InputMaybe<Scalars['BigInteger']['input']>> | InputMaybe<Scalars['BigInteger']['input']>>;
+  id: unknown;
+  textValue?: string | null | undefined;
+  singleSelectValue?: unknown;
+  multiSelectValue?: Array<unknown> | unknown | null | undefined;
 }>;
 
 
-export type UpdateSceneAttributeMutation = { __typename?: 'Mutation', updateSceneAttribute?:
-    | { __typename?: 'SceneMultiSelectAttributeDTO', id?: any | null }
-    | { __typename?: 'SceneSingleSelectAttributeDTO', id?: any | null }
-    | { __typename?: 'SceneTextAttributeDTO', id?: any | null }
+export type UpdateSceneAttributeMutation = { updateSceneAttribute:
+    | { id: unknown }
+    | { id: unknown }
+    | { id: unknown }
    | null };
 
 export type UpdateSceneMutationVariables = Exact<{
-  id: Scalars['String']['input'];
-  position: Scalars['Int']['input'];
+  id: string;
+  position: number;
 }>;
 
 
-export type UpdateSceneMutation = { __typename?: 'Mutation', updateScene?: { __typename?: 'SceneDTO', id?: string | null, position: number } | null };
+export type UpdateSceneMutation = { updateScene: { id: string | null, position: number } | null };
 
 export type CreateSceneMutationVariables = Exact<{
-  shotlistId: Scalars['String']['input'];
+  shotlistId: string;
 }>;
 
 
-export type CreateSceneMutation = { __typename?: 'Mutation', createScene?: { __typename?: 'SceneDTO', id?: string | null, position: number, attributes?: Array<
-      | { __typename?: 'SceneMultiSelectAttributeDTO', id?: any | null, multiSelectValue?: Array<{ __typename?: 'SceneSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null> | null, definition?:
-          | { __typename?: 'SceneMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-          | { __typename?: 'SceneSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-          | { __typename?: 'SceneTextAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
+export type CreateSceneMutation = { createScene: { id: string | null, position: number, attributes: Array<
+      | { id: unknown, multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null, definition:
+          | { id: unknown, name: string | null, position: number }
+          | { id: unknown, name: string | null, position: number }
+          | { id: unknown, name: string | null, position: number }
          | null }
-      | { __typename?: 'SceneSingleSelectAttributeDTO', id?: any | null, singleSelectValue?: { __typename?: 'SceneSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null, definition?:
-          | { __typename?: 'SceneMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-          | { __typename?: 'SceneSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-          | { __typename?: 'SceneTextAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
+      | { id: unknown, singleSelectValue: { id: unknown, name: string | null } | null, definition:
+          | { id: unknown, name: string | null, position: number }
+          | { id: unknown, name: string | null, position: number }
+          | { id: unknown, name: string | null, position: number }
          | null }
-      | { __typename?: 'SceneTextAttributeDTO', textValue?: string | null, id?: any | null, definition?:
-          | { __typename?: 'SceneMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-          | { __typename?: 'SceneSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-          | { __typename?: 'SceneTextAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
+      | { textValue: string | null, id: unknown, definition:
+          | { id: unknown, name: string | null, position: number }
+          | { id: unknown, name: string | null, position: number }
+          | { id: unknown, name: string | null, position: number }
          | null }
      | null> | null } | null };
 
 export type UpdateShotlistMutationVariables = Exact<{
-  shotlistId: Scalars['String']['input'];
-  name: Scalars['String']['input'];
+  shotlistId: string;
+  name: string;
 }>;
 
 
-export type UpdateShotlistMutation = { __typename?: 'Mutation', updateShotlist?: { __typename?: 'ShotlistDTO', id?: string | null, name?: string | null } | null };
+export type UpdateShotlistMutation = { updateShotlist: { id: string | null, name: string | null } | null };
 
 export type UpdateShotAttributeMutationVariables = Exact<{
-  id: Scalars['BigInteger']['input'];
-  textValue?: InputMaybe<Scalars['String']['input']>;
-  singleSelectValue?: InputMaybe<Scalars['BigInteger']['input']>;
-  multiSelectValue?: InputMaybe<Array<InputMaybe<Scalars['BigInteger']['input']>> | InputMaybe<Scalars['BigInteger']['input']>>;
+  id: unknown;
+  textValue?: string | null | undefined;
+  singleSelectValue?: unknown;
+  multiSelectValue?: Array<unknown> | unknown | null | undefined;
 }>;
 
 
-export type UpdateShotAttributeMutation = { __typename?: 'Mutation', updateShotAttribute?:
-    | { __typename?: 'ShotMultiSelectAttributeDTO', id?: any | null }
-    | { __typename?: 'ShotSingleSelectAttributeDTO', id?: any | null }
-    | { __typename?: 'ShotTextAttributeDTO', id?: any | null }
+export type UpdateShotAttributeMutation = { updateShotAttribute:
+    | { id: unknown }
+    | { id: unknown }
+    | { id: unknown }
    | null };
 
 export type UpdateCommentMutationVariables = Exact<{
-  id: Scalars['String']['input'];
-  text: Scalars['String']['input'];
+  id: string;
+  text: string;
 }>;
 
 
-export type UpdateCommentMutation = { __typename?: 'Mutation', updateComment?: { __typename?: 'CommentDTO', id?: string | null } | null };
+export type UpdateCommentMutation = { updateComment: { id: string | null } | null };
 
 export type ArchiveCommentMutationVariables = Exact<{
-  id: Scalars['String']['input'];
+  id: string;
 }>;
 
 
-export type ArchiveCommentMutation = { __typename?: 'Mutation', updateComment?: { __typename?: 'CommentDTO', id?: string | null } | null };
+export type ArchiveCommentMutation = { updateComment: { id: string | null } | null };
 
 export type AddCommentMutationVariables = Exact<{
-  id: Scalars['String']['input'];
-  shotId: Scalars['String']['input'];
-  text: Scalars['String']['input'];
+  id: string;
+  shotId: string;
+  text: string;
 }>;
 
 
-export type AddCommentMutation = { __typename?: 'Mutation', addComment?: { __typename?: 'CommentDTO', id?: string | null } | null };
+export type AddCommentMutation = { addComment: { id: string | null } | null };
 
 export type CreateShotOptionMutationVariables = Exact<{
-  definitionId: Scalars['BigInteger']['input'];
-  name: Scalars['String']['input'];
+  definitionId: unknown;
+  name: string;
 }>;
 
 
-export type CreateShotOptionMutation = { __typename?: 'Mutation', createShotSelectAttributeOption?: { __typename?: 'ShotSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null };
+export type CreateShotOptionMutation = { createShotSelectAttributeOption: { id: unknown, name: string | null } | null };
 
 export type DeleteShotMutationVariables = Exact<{
-  shotId: Scalars['String']['input'];
+  shotId: string;
 }>;
 
 
-export type DeleteShotMutation = { __typename?: 'Mutation', deleteShot?: { __typename?: 'ShotDTO', id?: string | null } | null };
+export type DeleteShotMutation = { deleteShot: { id: string | null } | null };
 
 export type ShotsQueryVariables = Exact<{
-  sceneId: Scalars['String']['input'];
+  sceneId: string;
 }>;
 
 
-export type ShotsQuery = { __typename?: 'Query', shots?: Array<{ __typename?: 'ShotDTO', id?: string | null, position: number, sceneId?: string | null, attributes?: Array<
-      | { __typename?: 'ShotMultiSelectAttributeDTO', id?: any | null, multiSelectValue?: Array<{ __typename?: 'ShotSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null> | null, definition?:
-          | { __typename?: 'ShotMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-          | { __typename?: 'ShotSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-          | { __typename?: 'ShotTextAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
+export type ShotsQuery = { shots: Array<{ id: string | null, position: number, sceneId: string | null, attributes: Array<
+      | { id: unknown, multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null, definition:
+          | { id: unknown, name: string | null, position: number }
+          | { id: unknown, name: string | null, position: number }
+          | { id: unknown, name: string | null, position: number }
          | null }
-      | { __typename?: 'ShotSingleSelectAttributeDTO', id?: any | null, singleSelectValue?: { __typename?: 'ShotSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null, definition?:
-          | { __typename?: 'ShotMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-          | { __typename?: 'ShotSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-          | { __typename?: 'ShotTextAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
+      | { id: unknown, singleSelectValue: { id: unknown, name: string | null } | null, definition:
+          | { id: unknown, name: string | null, position: number }
+          | { id: unknown, name: string | null, position: number }
+          | { id: unknown, name: string | null, position: number }
          | null }
-      | { __typename?: 'ShotTextAttributeDTO', textValue?: string | null, id?: any | null, definition?:
-          | { __typename?: 'ShotMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-          | { __typename?: 'ShotSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-          | { __typename?: 'ShotTextAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
+      | { textValue: string | null, id: unknown, definition:
+          | { id: unknown, name: string | null, position: number }
+          | { id: unknown, name: string | null, position: number }
+          | { id: unknown, name: string | null, position: number }
          | null }
-     | null> | null, activeComments?: Array<{ __typename?: 'CommentDTO', id?: string | null, text?: string | null, edited?: boolean | null, shotId?: string | null, createdAt?: any | null, owner?: { __typename?: 'UserMinimalDTO', id?: string | null, name?: string | null } | null } | null> | null } | null> | null };
+     | null> | null, activeComments: Array<{ id: string | null, text: string | null, edited: boolean | null, shotId: string | null, createdAt: unknown, owner: { id: string | null, name: string | null } | null } | null> | null } | null> | null };
 
 export type CreateShotMutationVariables = Exact<{
-  sceneId: Scalars['String']['input'];
+  sceneId: string;
 }>;
 
 
-export type CreateShotMutation = { __typename?: 'Mutation', createShot?: { __typename?: 'ShotDTO', id?: string | null, position: number, attributes?: Array<
-      | { __typename?: 'ShotMultiSelectAttributeDTO', id?: any | null, multiSelectValue?: Array<{ __typename?: 'ShotSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null> | null, definition?:
-          | { __typename?: 'ShotMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-          | { __typename?: 'ShotSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-          | { __typename?: 'ShotTextAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
+export type CreateShotMutation = { createShot: { id: string | null, position: number, attributes: Array<
+      | { id: unknown, multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null, definition:
+          | { id: unknown, name: string | null, position: number }
+          | { id: unknown, name: string | null, position: number }
+          | { id: unknown, name: string | null, position: number }
          | null }
-      | { __typename?: 'ShotSingleSelectAttributeDTO', id?: any | null, singleSelectValue?: { __typename?: 'ShotSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null, definition?:
-          | { __typename?: 'ShotMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-          | { __typename?: 'ShotSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-          | { __typename?: 'ShotTextAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
+      | { id: unknown, singleSelectValue: { id: unknown, name: string | null } | null, definition:
+          | { id: unknown, name: string | null, position: number }
+          | { id: unknown, name: string | null, position: number }
+          | { id: unknown, name: string | null, position: number }
          | null }
-      | { __typename?: 'ShotTextAttributeDTO', textValue?: string | null, id?: any | null, definition?:
-          | { __typename?: 'ShotMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-          | { __typename?: 'ShotSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-          | { __typename?: 'ShotTextAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
+      | { textValue: string | null, id: unknown, definition:
+          | { id: unknown, name: string | null, position: number }
+          | { id: unknown, name: string | null, position: number }
+          | { id: unknown, name: string | null, position: number }
          | null }
      | null> | null } | null };
 
 export type UpdateShotMutationVariables = Exact<{
-  id: Scalars['String']['input'];
-  position: Scalars['Int']['input'];
+  id: string;
+  position: number;
 }>;
 
 
-export type UpdateShotMutation = { __typename?: 'Mutation', updateShot?: { __typename?: 'ShotDTO', id?: string | null, position: number } | null };
+export type UpdateShotMutation = { updateShot: { id: string | null, position: number } | null };
 
 export type CreateSceneAttributeTemplateMutationVariables = Exact<{
-  templateId: Scalars['String']['input'];
+  templateId: string;
   attributeType: SceneAttributeType;
 }>;
 
 
-export type CreateSceneAttributeTemplateMutation = { __typename?: 'Mutation', createSceneAttributeTemplate?:
-    | { __typename?: 'SceneMultiSelectAttributeTemplateDTO', id?: any | null, name?: string | null, position: number }
-    | { __typename?: 'SceneSingleSelectAttributeTemplateDTO', id?: any | null, name?: string | null, position: number }
-    | { __typename?: 'SceneTextAttributeTemplateDTO', id?: any | null, name?: string | null, position: number }
+export type CreateSceneAttributeTemplateMutation = { createSceneAttributeTemplate:
+    | { id: unknown, name: string | null, position: number }
+    | { id: unknown, name: string | null, position: number }
+    | { id: unknown, name: string | null, position: number }
    | null };
 
 export type CreateShotAttributeTemplateMutationVariables = Exact<{
-  templateId: Scalars['String']['input'];
+  templateId: string;
   attributeType: ShotAttributeType;
 }>;
 
 
-export type CreateShotAttributeTemplateMutation = { __typename?: 'Mutation', createShotAttributeTemplate?:
-    | { __typename?: 'ShotMultiSelectAttributeTemplateDTO', id?: any | null, name?: string | null, position: number }
-    | { __typename?: 'ShotSingleSelectAttributeTemplateDTO', id?: any | null, name?: string | null, position: number }
-    | { __typename?: 'ShotTextAttributeTemplateDTO', id?: any | null, name?: string | null, position: number }
+export type CreateShotAttributeTemplateMutation = { createShotAttributeTemplate:
+    | { id: unknown, name: string | null, position: number }
+    | { id: unknown, name: string | null, position: number }
+    | { id: unknown, name: string | null, position: number }
    | null };
 
 export type UpdateSceneAttributeTemplateNameMutationVariables = Exact<{
-  id: Scalars['BigInteger']['input'];
-  name: Scalars['String']['input'];
+  id: unknown;
+  name: string;
 }>;
 
 
-export type UpdateSceneAttributeTemplateNameMutation = { __typename?: 'Mutation', updateSceneAttributeTemplate?:
-    | { __typename?: 'SceneMultiSelectAttributeTemplateDTO', id?: any | null }
-    | { __typename?: 'SceneSingleSelectAttributeTemplateDTO', id?: any | null }
-    | { __typename?: 'SceneTextAttributeTemplateDTO', id?: any | null }
+export type UpdateSceneAttributeTemplateNameMutation = { updateSceneAttributeTemplate:
+    | { id: unknown }
+    | { id: unknown }
+    | { id: unknown }
    | null };
 
 export type DeleteSceneAttributeTemplateMutationVariables = Exact<{
-  definitionId: Scalars['BigInteger']['input'];
+  definitionId: unknown;
 }>;
 
 
-export type DeleteSceneAttributeTemplateMutation = { __typename?: 'Mutation', deleteSceneAttributeTemplate?:
-    | { __typename?: 'SceneMultiSelectAttributeTemplateDTO', id?: any | null }
-    | { __typename?: 'SceneSingleSelectAttributeTemplateDTO', id?: any | null }
-    | { __typename?: 'SceneTextAttributeTemplateDTO', id?: any | null }
+export type DeleteSceneAttributeTemplateMutation = { deleteSceneAttributeTemplate:
+    | { id: unknown }
+    | { id: unknown }
+    | { id: unknown }
    | null };
 
 export type CreateSceneSelectAttributeOptionTemplateMutationVariables = Exact<{
-  templateId: Scalars['BigInteger']['input'];
+  templateId: unknown;
 }>;
 
 
-export type CreateSceneSelectAttributeOptionTemplateMutation = { __typename?: 'Mutation', createSceneSelectAttributeOptionTemplate?: { __typename?: 'SceneSelectAttributeOptionTemplate', id?: any | null, name?: string | null } | null };
+export type CreateSceneSelectAttributeOptionTemplateMutation = { createSceneSelectAttributeOptionTemplate: { id: unknown, name: string | null } | null };
 
 export type DeleteSceneSelectAttributeOptionTemplateMutationVariables = Exact<{
-  optionId: Scalars['BigInteger']['input'];
+  optionId: unknown;
 }>;
 
 
-export type DeleteSceneSelectAttributeOptionTemplateMutation = { __typename?: 'Mutation', deleteSceneSelectAttributeOptionTemplate?: { __typename?: 'SceneSelectAttributeOptionTemplate', id?: any | null } | null };
+export type DeleteSceneSelectAttributeOptionTemplateMutation = { deleteSceneSelectAttributeOptionTemplate: { id: unknown } | null };
 
 export type UpdateSceneSelectAttributeOptionTemplateMutationVariables = Exact<{
-  id: Scalars['BigInteger']['input'];
-  name: Scalars['String']['input'];
+  id: unknown;
+  name: string;
 }>;
 
 
-export type UpdateSceneSelectAttributeOptionTemplateMutation = { __typename?: 'Mutation', updateSceneSelectAttributeOptionTemplate?: { __typename?: 'SceneSelectAttributeOptionTemplate', id?: any | null } | null };
+export type UpdateSceneSelectAttributeOptionTemplateMutation = { updateSceneSelectAttributeOptionTemplate: { id: unknown } | null };
 
 export type UpdateShotAttributeTemplateNameMutationVariables = Exact<{
-  id: Scalars['BigInteger']['input'];
-  name: Scalars['String']['input'];
+  id: unknown;
+  name: string;
 }>;
 
 
-export type UpdateShotAttributeTemplateNameMutation = { __typename?: 'Mutation', updateShotAttributeTemplate?:
-    | { __typename?: 'ShotMultiSelectAttributeTemplateDTO', id?: any | null }
-    | { __typename?: 'ShotSingleSelectAttributeTemplateDTO', id?: any | null }
-    | { __typename?: 'ShotTextAttributeTemplateDTO', id?: any | null }
+export type UpdateShotAttributeTemplateNameMutation = { updateShotAttributeTemplate:
+    | { id: unknown }
+    | { id: unknown }
+    | { id: unknown }
    | null };
 
 export type DeleteShotAttributeTemplateMutationVariables = Exact<{
-  definitionId: Scalars['BigInteger']['input'];
+  definitionId: unknown;
 }>;
 
 
-export type DeleteShotAttributeTemplateMutation = { __typename?: 'Mutation', deleteShotAttributeTemplate?:
-    | { __typename?: 'ShotMultiSelectAttributeTemplateDTO', id?: any | null }
-    | { __typename?: 'ShotSingleSelectAttributeTemplateDTO', id?: any | null }
-    | { __typename?: 'ShotTextAttributeTemplateDTO', id?: any | null }
+export type DeleteShotAttributeTemplateMutation = { deleteShotAttributeTemplate:
+    | { id: unknown }
+    | { id: unknown }
+    | { id: unknown }
    | null };
 
 export type CreateShotSelectAttributeOptionTemplateMutationVariables = Exact<{
-  templateId: Scalars['BigInteger']['input'];
+  templateId: unknown;
 }>;
 
 
-export type CreateShotSelectAttributeOptionTemplateMutation = { __typename?: 'Mutation', createShotSelectAttributeOptionTemplate?: { __typename?: 'ShotSelectAttributeOptionTemplate', id?: any | null, name?: string | null } | null };
+export type CreateShotSelectAttributeOptionTemplateMutation = { createShotSelectAttributeOptionTemplate: { id: unknown, name: string | null } | null };
 
 export type DeleteShotSelectAttributeOptionTemplateMutationVariables = Exact<{
-  optionId: Scalars['BigInteger']['input'];
+  optionId: unknown;
 }>;
 
 
-export type DeleteShotSelectAttributeOptionTemplateMutation = { __typename?: 'Mutation', deleteShotSelectAttributeOptionTemplate?: { __typename?: 'ShotSelectAttributeOptionTemplate', id?: any | null } | null };
+export type DeleteShotSelectAttributeOptionTemplateMutation = { deleteShotSelectAttributeOptionTemplate: { id: unknown } | null };
 
 export type UpdateShotSelectAttributeOptionTemplateMutationVariables = Exact<{
-  id: Scalars['BigInteger']['input'];
-  name: Scalars['String']['input'];
+  id: unknown;
+  name: string;
 }>;
 
 
-export type UpdateShotSelectAttributeOptionTemplateMutation = { __typename?: 'Mutation', updateShotSelectAttributeOptionTemplate?: { __typename?: 'ShotSelectAttributeOptionTemplate', id?: any | null } | null };
+export type UpdateShotSelectAttributeOptionTemplateMutation = { updateShotSelectAttributeOptionTemplate: { id: unknown } | null };
 
 export type AppQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type AppQuery = { __typename?: 'Query', currentUser?: { __typename?: 'UserDTO', id?: string | null, name?: string | null, email?: string | null, howDidYouHearReason?: string | null, createdAt?: any | null, tier?: UserTier | null, hasCancelled?: boolean | null, revokeProAfter?: any | null, shotlists?: Array<{ __typename?: 'Shotlist', id?: string | null, name?: string | null } | null> | null, templates?: Array<{ __typename?: 'Template', id?: string | null, name?: string | null } | null> | null, blockedUsers?: Array<{ __typename?: 'UserMinimalDTO', id?: string | null, name?: string | null, email?: string | null } | null> | null } | null };
+export type AppQuery = { currentUser: { id: string | null, name: string | null, email: string | null, howDidYouHearReason: string | null, createdAt: unknown, tier: UserTier | null, hasCancelled: boolean | null, revokeProAfter: unknown, shotlists: Array<{ id: string | null, name: string | null } | null> | null, templates: Array<{ id: string | null, name: string | null } | null> | null, blockedUsers: Array<{ id: string | null, name: string | null, email: string | null } | null> | null } | null };
 
 export type JsonExportQueryVariables = Exact<{
-  id: Scalars['String']['input'];
+  id: string;
 }>;
 
 
-export type JsonExportQuery = { __typename?: 'Query', shotlist?: { __typename?: 'ShotlistDTO', id?: string | null, name?: string | null, archived?: boolean | null, createdAt?: any | null, editedAt?: any | null, template?: { __typename?: 'Template', id?: string | null, name?: string | null } | null, scenes?: Array<{ __typename?: 'SceneDTO', id?: string | null, position: number, attributes?: Array<
-        | { __typename?: 'SceneMultiSelectAttributeDTO', id?: any | null, multiSelectValue?: Array<{ __typename?: 'SceneSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null> | null, definition?:
-            | { __typename?: 'SceneMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null }
-            | { __typename?: 'SceneSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null }
-            | { __typename?: 'SceneTextAttributeDefinitionDTO', id?: any | null, name?: string | null }
+export type JsonExportQuery = { shotlist: { id: string | null, name: string | null, archived: boolean | null, createdAt: unknown, editedAt: unknown, template: { id: string | null, name: string | null } | null, scenes: Array<{ id: string | null, position: number, attributes: Array<
+        | { id: unknown, multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null, definition:
+            | { id: unknown, name: string | null }
+            | { id: unknown, name: string | null }
+            | { id: unknown, name: string | null }
            | null }
-        | { __typename?: 'SceneSingleSelectAttributeDTO', id?: any | null, singleSelectValue?: { __typename?: 'SceneSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null, definition?:
-            | { __typename?: 'SceneMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null }
-            | { __typename?: 'SceneSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null }
-            | { __typename?: 'SceneTextAttributeDefinitionDTO', id?: any | null, name?: string | null }
+        | { id: unknown, singleSelectValue: { id: unknown, name: string | null } | null, definition:
+            | { id: unknown, name: string | null }
+            | { id: unknown, name: string | null }
+            | { id: unknown, name: string | null }
            | null }
-        | { __typename?: 'SceneTextAttributeDTO', textValue?: string | null, id?: any | null, definition?:
-            | { __typename?: 'SceneMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null }
-            | { __typename?: 'SceneSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null }
-            | { __typename?: 'SceneTextAttributeDefinitionDTO', id?: any | null, name?: string | null }
+        | { textValue: string | null, id: unknown, definition:
+            | { id: unknown, name: string | null }
+            | { id: unknown, name: string | null }
+            | { id: unknown, name: string | null }
            | null }
-       | null> | null, shots?: Array<{ __typename?: 'ShotDTO', id?: string | null, position: number, sceneId?: string | null, attributes?: Array<
-          | { __typename?: 'ShotMultiSelectAttributeDTO', id?: any | null, multiSelectValue?: Array<{ __typename?: 'ShotSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null> | null, definition?:
-              | { __typename?: 'ShotMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null }
-              | { __typename?: 'ShotSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null }
-              | { __typename?: 'ShotTextAttributeDefinitionDTO', id?: any | null, name?: string | null }
+       | null> | null, shots: Array<{ id: string | null, position: number, sceneId: string | null, attributes: Array<
+          | { id: unknown, multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null, definition:
+              | { id: unknown, name: string | null }
+              | { id: unknown, name: string | null }
+              | { id: unknown, name: string | null }
              | null }
-          | { __typename?: 'ShotSingleSelectAttributeDTO', id?: any | null, singleSelectValue?: { __typename?: 'ShotSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null, definition?:
-              | { __typename?: 'ShotMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null }
-              | { __typename?: 'ShotSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null }
-              | { __typename?: 'ShotTextAttributeDefinitionDTO', id?: any | null, name?: string | null }
+          | { id: unknown, singleSelectValue: { id: unknown, name: string | null } | null, definition:
+              | { id: unknown, name: string | null }
+              | { id: unknown, name: string | null }
+              | { id: unknown, name: string | null }
              | null }
-          | { __typename?: 'ShotTextAttributeDTO', textValue?: string | null, id?: any | null, definition?:
-              | { __typename?: 'ShotMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null }
-              | { __typename?: 'ShotSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null }
-              | { __typename?: 'ShotTextAttributeDefinitionDTO', id?: any | null, name?: string | null }
+          | { textValue: string | null, id: unknown, definition:
+              | { id: unknown, name: string | null }
+              | { id: unknown, name: string | null }
+              | { id: unknown, name: string | null }
              | null }
-         | null> | null } | null> | null } | null> | null, sceneAttributeDefinitions?: Array<
-      | { __typename?: 'SceneMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number, options?: Array<{ __typename?: 'SceneSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null> | null }
-      | { __typename?: 'SceneSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number, options?: Array<{ __typename?: 'SceneSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null> | null }
-      | { __typename?: 'SceneTextAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-     | null> | null, shotAttributeDefinitions?: Array<
-      | { __typename?: 'ShotMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number, options?: Array<{ __typename?: 'ShotSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null> | null }
-      | { __typename?: 'ShotSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number, options?: Array<{ __typename?: 'ShotSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null> | null }
-      | { __typename?: 'ShotTextAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-     | null> | null, owner?: { __typename?: 'UserDTO', id?: string | null, email?: string | null, name?: string | null } | null, collaborations?: Array<{ __typename?: 'CollaborationDTO', collaborationType?: CollaborationType | null, collaborationState?: CollaborationState | null, user?: { __typename?: 'UserDTO', id?: string | null, email?: string | null, name?: string | null } | null } | null> | null } | null };
+         | null> | null } | null> | null } | null> | null, sceneAttributeDefinitions: Array<
+      | { id: unknown, name: string | null, position: number, options: Array<{ id: unknown, name: string | null } | null> | null }
+      | { id: unknown, name: string | null, position: number, options: Array<{ id: unknown, name: string | null } | null> | null }
+      | { id: unknown, name: string | null, position: number }
+     | null> | null, shotAttributeDefinitions: Array<
+      | { id: unknown, name: string | null, position: number, options: Array<{ id: unknown, name: string | null } | null> | null }
+      | { id: unknown, name: string | null, position: number, options: Array<{ id: unknown, name: string | null } | null> | null }
+      | { id: unknown, name: string | null, position: number }
+     | null> | null, owner: { id: string | null, email: string | null, name: string | null } | null, collaborations: Array<{ collaborationType: CollaborationType | null, collaborationState: CollaborationState | null, user: { id: string | null, email: string | null, name: string | null } | null } | null> | null } | null };
 
 export type OnShotlistUpdateSubscriptionVariables = Exact<{
-  shotlistId: Scalars['String']['input'];
-  userId: Scalars['String']['input'];
+  shotlistId: string;
+  userId: string;
 }>;
 
 
-export type OnShotlistUpdateSubscription = { __typename?: 'Subscription', shotlistUpdates?: { __typename?: 'ShotlistUpdateDTO', type?: ShotlistUpdateType | null, userId?: string | null, timestamp?: any | null, payload?:
-      | { __typename?: 'CollaborationPayload', userId?: string | null, type?: CollaborationType | null }
-      | { __typename?: 'CommentPayload', comment?: { __typename?: 'CommentDTO', id?: string | null, text?: string | null, edited?: boolean | null, shotId?: string | null, sceneId?: string | null, archived?: boolean | null, createdAt?: any | null, owner?: { __typename?: 'UserMinimalDTO', id?: string | null, name?: string | null } | null } | null }
-      | { __typename?: 'EmptyPayload', success: boolean }
-      | { __typename?: 'PresentCollaboratorsPayload', collaborators?: Array<{ __typename?: 'PresentCollaborator', joinedAt?: any | null, selectedSceneId?: string | null, user?: { __typename?: 'UserMinimalDTO', id?: string | null, name?: string | null } | null } | null> | null }
-      | { __typename?: 'SceneAttributePayload', attribute?:
-          | { __typename?: 'SceneMultiSelectAttributeDTO', id?: any | null, multiSelectValue?: Array<{ __typename?: 'SceneSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null> | null, definition?:
-              | { __typename?: 'SceneMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-              | { __typename?: 'SceneSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-              | { __typename?: 'SceneTextAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
+export type OnShotlistUpdateSubscription = { shotlistUpdates: { type: ShotlistUpdateType | null, userId: string | null, timestamp: unknown, payload:
+      | { userId: string | null, type: CollaborationType | null }
+      | { comment: { id: string | null, text: string | null, edited: boolean | null, shotId: string | null, sceneId: string | null, archived: boolean | null, createdAt: unknown, owner: { id: string | null, name: string | null } | null } | null }
+      | { success: boolean }
+      | { collaborators: Array<{ joinedAt: unknown, selectedSceneId: string | null, user: { id: string | null, name: string | null } | null } | null> | null }
+      | { attribute:
+          | { id: unknown, multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null, definition:
+              | { id: unknown, name: string | null, position: number }
+              | { id: unknown, name: string | null, position: number }
+              | { id: unknown, name: string | null, position: number }
              | null }
-          | { __typename?: 'SceneSingleSelectAttributeDTO', id?: any | null, singleSelectValue?: { __typename?: 'SceneSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null, definition?:
-              | { __typename?: 'SceneMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-              | { __typename?: 'SceneSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-              | { __typename?: 'SceneTextAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
+          | { id: unknown, singleSelectValue: { id: unknown, name: string | null } | null, definition:
+              | { id: unknown, name: string | null, position: number }
+              | { id: unknown, name: string | null, position: number }
+              | { id: unknown, name: string | null, position: number }
              | null }
-          | { __typename?: 'SceneTextAttributeDTO', textValue?: string | null, id?: any | null, definition?:
-              | { __typename?: 'SceneMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-              | { __typename?: 'SceneSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-              | { __typename?: 'SceneTextAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-             | null }
-         | null }
-      | { __typename?: 'ScenePayload', scene?: { __typename?: 'SceneDTO', id?: string | null, position: number, shotCount: number, attributes?: Array<
-            | { __typename?: 'SceneMultiSelectAttributeDTO', id?: any | null, multiSelectValue?: Array<{ __typename?: 'SceneSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null> | null, definition?:
-                | { __typename?: 'SceneMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-                | { __typename?: 'SceneSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-                | { __typename?: 'SceneTextAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-               | null }
-            | { __typename?: 'SceneSingleSelectAttributeDTO', id?: any | null, singleSelectValue?: { __typename?: 'SceneSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null, definition?:
-                | { __typename?: 'SceneMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-                | { __typename?: 'SceneSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-                | { __typename?: 'SceneTextAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-               | null }
-            | { __typename?: 'SceneTextAttributeDTO', textValue?: string | null, id?: any | null, definition?:
-                | { __typename?: 'SceneMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-                | { __typename?: 'SceneSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-                | { __typename?: 'SceneTextAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-               | null }
-           | null> | null } | null }
-      | { __typename?: 'SceneSelectOptionPayload', optionDefinition?: { __typename?: 'SceneSelectAttributeOptionDefinition', id?: any | null, name?: string | null, sceneAttributeDefinition?: { __typename?: 'SceneAttributeDefinitionBase', id?: any | null } | null } | null }
-      | { __typename?: 'SelectedCellPayload', row: number, column: number, sceneId?: string | null }
-      | { __typename?: 'SelectedSceneAttributePayload', attributeId?: any | null, sceneId?: string | null }
-      | { __typename?: 'SelectedScenePayload', sceneId?: string | null }
-      | { __typename?: 'ShotAttributePayload', shotId?: string | null, sceneId?: string | null, attribute?:
-          | { __typename?: 'ShotMultiSelectAttributeDTO', id?: any | null, multiSelectValue?: Array<{ __typename?: 'ShotSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null> | null, definition?:
-              | { __typename?: 'ShotMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-              | { __typename?: 'ShotSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-              | { __typename?: 'ShotTextAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-             | null }
-          | { __typename?: 'ShotSingleSelectAttributeDTO', id?: any | null, singleSelectValue?: { __typename?: 'ShotSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null, definition?:
-              | { __typename?: 'ShotMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-              | { __typename?: 'ShotSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-              | { __typename?: 'ShotTextAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-             | null }
-          | { __typename?: 'ShotTextAttributeDTO', textValue?: string | null, id?: any | null, definition?:
-              | { __typename?: 'ShotMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-              | { __typename?: 'ShotSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-              | { __typename?: 'ShotTextAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
+          | { textValue: string | null, id: unknown, definition:
+              | { id: unknown, name: string | null, position: number }
+              | { id: unknown, name: string | null, position: number }
+              | { id: unknown, name: string | null, position: number }
              | null }
          | null }
-      | { __typename?: 'ShotPayload', shot?: { __typename?: 'ShotDTO', id?: string | null, position: number, sceneId?: string | null, subshot: boolean, attributes?: Array<
-            | { __typename?: 'ShotMultiSelectAttributeDTO', id?: any | null, multiSelectValue?: Array<{ __typename?: 'ShotSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null> | null, definition?:
-                | { __typename?: 'ShotMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-                | { __typename?: 'ShotSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-                | { __typename?: 'ShotTextAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
+      | { scene: { id: string | null, position: number, shotCount: number, attributes: Array<
+            | { id: unknown, multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null, definition:
+                | { id: unknown, name: string | null, position: number }
+                | { id: unknown, name: string | null, position: number }
+                | { id: unknown, name: string | null, position: number }
                | null }
-            | { __typename?: 'ShotSingleSelectAttributeDTO', id?: any | null, singleSelectValue?: { __typename?: 'ShotSelectAttributeOptionDefinition', id?: any | null, name?: string | null } | null, definition?:
-                | { __typename?: 'ShotMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-                | { __typename?: 'ShotSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-                | { __typename?: 'ShotTextAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
+            | { id: unknown, singleSelectValue: { id: unknown, name: string | null } | null, definition:
+                | { id: unknown, name: string | null, position: number }
+                | { id: unknown, name: string | null, position: number }
+                | { id: unknown, name: string | null, position: number }
                | null }
-            | { __typename?: 'ShotTextAttributeDTO', textValue?: string | null, id?: any | null, definition?:
-                | { __typename?: 'ShotMultiSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-                | { __typename?: 'ShotSingleSelectAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
-                | { __typename?: 'ShotTextAttributeDefinitionDTO', id?: any | null, name?: string | null, position: number }
+            | { textValue: string | null, id: unknown, definition:
+                | { id: unknown, name: string | null, position: number }
+                | { id: unknown, name: string | null, position: number }
+                | { id: unknown, name: string | null, position: number }
                | null }
            | null> | null } | null }
-      | { __typename?: 'ShotSelectOptionPayload', optionDefinition?: { __typename?: 'ShotSelectAttributeOptionDefinition', id?: any | null, name?: string | null, shotAttributeDefinition?: { __typename?: 'ShotAttributeDefinitionBase', id?: any | null } | null } | null }
-      | { __typename?: 'ShotlistPayload', shotlist?: { __typename?: 'ShotlistMinimalDTO', name?: string | null, archived?: boolean | null } | null }
-      | { __typename?: 'UserPayload', collaborator?: { __typename?: 'PresentCollaborator', joinedAt?: any | null, selectedSceneId?: string | null, user?: { __typename?: 'UserMinimalDTO', id?: string | null, name?: string | null } | null } | null }
+      | { optionDefinition: { id: unknown, name: string | null, sceneAttributeDefinition: { id: unknown } | null } | null }
+      | { row: number, column: number, sceneId: string | null }
+      | { attributeId: unknown, sceneId: string | null }
+      | { sceneId: string | null }
+      | { shotId: string | null, sceneId: string | null, attribute:
+          | { id: unknown, multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null, definition:
+              | { id: unknown, name: string | null, position: number }
+              | { id: unknown, name: string | null, position: number }
+              | { id: unknown, name: string | null, position: number }
+             | null }
+          | { id: unknown, singleSelectValue: { id: unknown, name: string | null } | null, definition:
+              | { id: unknown, name: string | null, position: number }
+              | { id: unknown, name: string | null, position: number }
+              | { id: unknown, name: string | null, position: number }
+             | null }
+          | { textValue: string | null, id: unknown, definition:
+              | { id: unknown, name: string | null, position: number }
+              | { id: unknown, name: string | null, position: number }
+              | { id: unknown, name: string | null, position: number }
+             | null }
+         | null }
+      | { shot: { id: string | null, position: number, sceneId: string | null, subshot: boolean, attributes: Array<
+            | { id: unknown, multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null, definition:
+                | { id: unknown, name: string | null, position: number }
+                | { id: unknown, name: string | null, position: number }
+                | { id: unknown, name: string | null, position: number }
+               | null }
+            | { id: unknown, singleSelectValue: { id: unknown, name: string | null } | null, definition:
+                | { id: unknown, name: string | null, position: number }
+                | { id: unknown, name: string | null, position: number }
+                | { id: unknown, name: string | null, position: number }
+               | null }
+            | { textValue: string | null, id: unknown, definition:
+                | { id: unknown, name: string | null, position: number }
+                | { id: unknown, name: string | null, position: number }
+                | { id: unknown, name: string | null, position: number }
+               | null }
+           | null> | null } | null }
+      | { optionDefinition: { id: unknown, name: string | null, shotAttributeDefinition: { id: unknown } | null } | null }
+      | { shotlist: { name: string | null, archived: boolean | null } | null }
+      | { collaborator: { joinedAt: unknown, selectedSceneId: string | null, user: { id: string | null, name: string | null } | null } | null }
      | null } | null };
 
 export type SyncShotlistOptionsUpdatedMutationVariables = Exact<{
-  shotlistId?: InputMaybe<Scalars['String']['input']>;
+  shotlistId?: string | null | undefined;
 }>;
 
 
-export type SyncShotlistOptionsUpdatedMutation = { __typename?: 'Mutation', syncShotlistOptionsUpdated: boolean };
+export type SyncShotlistOptionsUpdatedMutation = { syncShotlistOptionsUpdated: boolean };
 
 export type SyncShotlistCellSelectedMutationVariables = Exact<{
-  shotlistId?: InputMaybe<Scalars['String']['input']>;
-  payload?: InputMaybe<SelectedCellPayloadInput>;
+  shotlistId?: string | null | undefined;
+  payload?: SelectedCellPayloadInput | null | undefined;
 }>;
 
 
-export type SyncShotlistCellSelectedMutation = { __typename?: 'Mutation', syncShotlistCellSelected: boolean };
+export type SyncShotlistCellSelectedMutation = { syncShotlistCellSelected: boolean };
 
 export type SyncShotlistSceneSelectedMutationVariables = Exact<{
-  shotlistId?: InputMaybe<Scalars['String']['input']>;
-  payload?: InputMaybe<SelectedScenePayloadInput>;
+  shotlistId?: string | null | undefined;
+  payload?: SelectedScenePayloadInput | null | undefined;
 }>;
 
 
-export type SyncShotlistSceneSelectedMutation = { __typename?: 'Mutation', syncShotlistSceneSelected: boolean };
+export type SyncShotlistSceneSelectedMutation = { syncShotlistSceneSelected: boolean };
 
 export type SyncShotlistSceneAttributeSelectedMutationVariables = Exact<{
-  shotlistId?: InputMaybe<Scalars['String']['input']>;
-  payload?: InputMaybe<SelectedSceneAttributePayloadInput>;
+  shotlistId?: string | null | undefined;
+  payload?: SelectedSceneAttributePayloadInput | null | undefined;
 }>;
 
 
-export type SyncShotlistSceneAttributeSelectedMutation = { __typename?: 'Mutation', syncShotlistSceneAttributeSelected: boolean };
+export type SyncShotlistSceneAttributeSelectedMutation = { syncShotlistSceneAttributeSelected: boolean };
 
 
 export const ArchiveDocument = gql`
