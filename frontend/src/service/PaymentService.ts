@@ -4,10 +4,12 @@ import {errorNotification} from "@/service/NotificationService"
 
 export default class PaymentService {
     static async manageSubscription() {
+        //AI generated - use the centralized authorization header
+        const authorization = Auth.getAuthorizationHeader()
         const res = await fetch(`${Config.backendURL}/stripe/create-portal-session`, {
             method: "GET",
             headers: {
-                "Authorization": `Bearer ${Auth.getIdToken()}`
+                ...(authorization ? {"Authorization": authorization} : {})
             }
         })
 
@@ -26,12 +28,14 @@ export default class PaymentService {
     }
 
     static async subscribeToPro() {
+        //AI generated - use the centralized authorization header
+        const authorization = Auth.getAuthorizationHeader()
         const res = await fetch(`${Config.backendURL}/stripe/create-checkout-session`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "Authorization": `Bearer ${Auth.getIdToken()}`
+                ...(authorization ? {"Authorization": authorization} : {})
             },
             body: JSON.stringify({
                 lookupKey: "shotly_pro_monthly"

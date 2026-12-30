@@ -1,5 +1,5 @@
 import {forwardRef, useEffect, useImperativeHandle, useState} from "react"
-import auth from "@/Auth"
+import useAuthReady from "@/service/useAuthReady"
 import {CollaborationDto, CollaborationState, Query} from "../../../../../../lib/graphql/generated"
 import Utils from "@/utility/Utils"
 import {ApolloQueryResult, useApolloClient} from "@apollo/client"
@@ -31,6 +31,7 @@ const CollaborationRequestsPopup = forwardRef<
 }, ref) => {
     const client = useApolloClient()
     const {confirm, ConfirmDialog} = useConfirmDialog()
+    const authReady = useAuthReady()
 
     const [collaborationRequestOpen, setCollaborationRequestOpen] = useState(false)
     const [collaborationReloadAllowed, setCollaborationReloadAllowed] = useState<boolean>(true)
@@ -38,8 +39,10 @@ const CollaborationRequestsPopup = forwardRef<
     const [pendingCollaborations, setPendingCollaborations] = useState<ApolloQueryResult<Query>>(Utils.defaultQueryResult)
 
     useEffect(() => {
+        //AI generated - only run the authenticated query once a real token is available
+        if (!authReady) return
         loadPendingCollaborations()
-    }, [])
+    }, [authReady])
 
     useImperativeHandle(ref, () => ({
         toggleCollaborationRequests: toggleCollaborationRequests,

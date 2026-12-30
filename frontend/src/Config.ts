@@ -51,6 +51,11 @@ export default class Config {
         returnToUrl: "shotly-return-to-url",
     }
 
+    //AI generated
+    static readonly cookieKey = {
+        idToken: "shotly-id-token",
+    }
+
     static readonly loadingMessage = {
         redirect: "You will be redirected shortly...",
         generics: [

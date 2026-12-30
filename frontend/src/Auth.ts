@@ -18,9 +18,14 @@ interface CustomAuthResult extends Auth0DecodedHash {
 
 class Auth {
     private auth0: WebAuth
-    private idToken: string = "no-token"
+    //AI generated - use null instead of a magic "no-token" string to represent a missing token
+    private idToken: string | null = null
     private authUser: AuthUser | null = null
     private expiresAt: number = 0
+    //AI generated - subscribers are notified when the in-memory auth state changes (e.g. after silent auth)
+    private listeners = new Set<() => void>()
+    //AI generated - dedupes concurrent silent auth attempts
+    private silentAuthPromise: Promise<boolean> | null = null
 
     constructor() {
         this.auth0 = new auth0.WebAuth({
@@ -41,6 +46,7 @@ class Auth {
         this.handleAuthentication = this.handleAuthentication.bind(this)
         this.isAuthenticated = this.isAuthenticated.bind(this)
         this.silentAuth = this.silentAuth.bind(this)
+        this.subscribe = this.subscribe.bind(this)
     }
 
     login(returnTo?: string) {
@@ -58,13 +64,42 @@ class Auth {
 
     logout() {
         localStorage.setItem(Config.localStorageKey.isLoggedIn, JSON.stringify(false));
+        this.clearIdTokenCookie()
+        //AI generated - clear in-memory auth state and notify subscribers
+        this.idToken = null
+        this.authUser = null
+        this.expiresAt = 0
+        this.notifyListeners()
         this.auth0.logout({
             returnTo: Config.frontendURL,
         });
     }
 
-    getIdToken() {
+    getIdToken(): string | null {
         return this.idToken
+    }
+
+    //AI generated
+    getAuthorizationHeader(): string | undefined {
+        return this.idToken ? `Bearer ${this.idToken}` : undefined
+    }
+
+    //AI generated
+    isAuthReady(): boolean {
+        return this.idToken !== null
+    }
+
+    //AI generated
+    subscribe(listener: () => void): () => void {
+        this.listeners.add(listener)
+        return () => {
+            this.listeners.delete(listener)
+        }
+    }
+
+    //AI generated
+    private notifyListeners() {
+        this.listeners.forEach(listener => listener())
     }
 
     getUser() {
@@ -124,6 +159,8 @@ class Auth {
 
         this.expiresAt = (authResult.expiresIn * 1000) + Date.now();
 
+        this.setIdTokenCookie(authResult.idToken, authResult.expiresIn)
+
         if(!authResult.idTokenPayload.sub || !authResult.idTokenPayload.email || !authResult.idTokenPayload.name){
             console.error("missing data in id token payload")
             errorNotification({
@@ -140,6 +177,20 @@ class Auth {
         }
 
         localStorage.setItem(Config.localStorageKey.isLoggedIn, JSON.stringify(true))
+        //AI generated - notify subscribers so reactive consumers (e.g. useAuthReady) update
+        this.notifyListeners()
+    }
+
+    //AI generated
+    // Mirror the ID token into a strictly necessary first-party auth cookie so the server (Server Components/actions) can authenticate GraphQL requests; localStorage remains the client-side source of truth.
+    private setIdTokenCookie(token: string, expiresIn: number) {
+        const secure = typeof window !== 'undefined' && window.location.protocol === 'https:' ? '; Secure' : ''
+        document.cookie = `${Config.cookieKey.idToken}=${encodeURIComponent(token)}; path=/; max-age=${expiresIn}; SameSite=Lax${secure}`
+    }
+
+    //AI generated
+    private clearIdTokenCookie() {
+        document.cookie = `${Config.cookieKey.idToken}=; path=/; max-age=0; SameSite=Lax`
     }
 
     async silentAuth(): Promise<boolean> {
@@ -148,11 +199,16 @@ class Auth {
         }
 
         const buffer = wuConstants.Time.msPerMinute * 30
-        if (this.idToken !== "no-token" && Date.now() < (this.expiresAt - buffer)) {
+        if (this.idToken !== null && Date.now() < (this.expiresAt - buffer)) {
             return false
         }
 
-        return new Promise<boolean>((resolve, reject) => {
+        //AI generated - dedupe concurrent silent auth so callers can share the in-flight refresh
+        if (this.silentAuthPromise) {
+            return this.silentAuthPromise
+        }
+
+        this.silentAuthPromise = new Promise<boolean>((resolve, reject) => {
             this.auth0.checkSession({}, (err, authResult) => {
                 if (err) {
                     localStorage.setItem(Config.localStorageKey.isLoggedIn, "false")
@@ -161,7 +217,24 @@ class Auth {
                 this.setSession(authResult)
                 resolve(true)
             })
+        }).finally(() => {
+            this.silentAuthPromise = null
         })
+
+        return this.silentAuthPromise
+    }
+
+    //AI generated - resolves once a token is available for authenticated requests, triggering silent auth if needed
+    async waitForAuth(): Promise<void> {
+        if (this.idToken || !this.isAuthenticated()) {
+            return
+        }
+
+        try {
+            await this.silentAuth()
+        } catch (err) {
+            console.error("Silent auth error:", err)
+        }
     }
 
     isAuthenticated() {

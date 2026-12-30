@@ -135,7 +135,8 @@ export function useCreateShotlistDialog() {
                 onChange={setSelectedTemplateId}
                 options={[
                     {label: "No template", value: "null"},
-                    ...(appContext.currentUser?.templates as Template[])?.map((template: Template) => ({
+                    //AI generated - avoid spreading undefined when the user is not loaded yet (e.g. during server rendering)
+                    ...((appContext.currentUser?.templates as Template[]) ?? []).map((template: Template) => ({
                         label: template.name || "Unnamed",
                         value: template.id || "Unknown"
                     }))

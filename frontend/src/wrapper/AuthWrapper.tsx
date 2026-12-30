@@ -1,14 +1,11 @@
 'use client';
 
-import {Fragment, useEffect, useState} from 'react';
+import {useEffect} from 'react';
 import {usePathname} from 'next/navigation';
 import auth from "@/Auth"
 
 export default function AuthWrapper({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();
-    const [version, setVersion] = useState(0);
-
-    const forceUpdate = () => setVersion(v => v + 1);
 
     useEffect(() => {
         runAuth();
@@ -18,11 +15,8 @@ export default function AuthWrapper({ children }: { children: React.ReactNode })
         if (pathname === '/callback') return;
 
         try {
-            const sessionWasRefreshed = await auth.silentAuth();
-
-            if (sessionWasRefreshed) {
-                forceUpdate();
-            }
+            //AI generated - token refreshes notify subscribers (e.g. useAuthReady) instead of remounting the whole tree
+            await auth.silentAuth();
         } catch (err: any) {
             if (err.error === 'login_required' || err.error === 'consent_required') {
                 auth.logout();
@@ -32,5 +26,5 @@ export default function AuthWrapper({ children }: { children: React.ReactNode })
         }
     }
 
-    return <Fragment key={version}>{children}</Fragment>;
+    return <>{children}</>;
 }

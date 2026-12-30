@@ -45,7 +45,8 @@ export default function Overview() {
                 }
             },
             {
-                element: window.innerWidth < 500 ? '.sidebar .content .list .bottom .new.shotlist' : '.dashboardGridItem.add.shotlist',
+                //AI generated - guard window access during server rendering
+                element: (typeof window !== "undefined" && window.innerWidth < 500) ? '.sidebar .content .list .bottom .new.shotlist' : '.dashboardGridItem.add.shotlist',
                 popover: {
                     title: "Your next step",
                     description: 'Click here to create a new Shotlist.',

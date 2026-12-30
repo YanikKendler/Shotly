@@ -11,6 +11,7 @@ import LoadingPage from "@/components/app/feedback/loadingPage/loadingPage"
 import ErrorPage from "@/components/app/feedback/errorPage/errorPage"
 import Banner from "@/components/basic/banner/banner"
 import PaymentService from "@/service/PaymentService"
+import useAuthReady from "@/service/useAuthReady"
 
 export interface VisibleOverlay{
     close: () => void,
@@ -48,6 +49,7 @@ export const AppContextProvider = ({
 }) => {
     const pathname = usePathname()
     const client = useApolloClient()
+    const authReady = useAuthReady()
 
     const [page, setPage] = useState("")
     const [currentUser, setCurrentUser] = useState<UserDto | null>(null)
@@ -64,9 +66,10 @@ export const AppContextProvider = ({
             return
         }
 
-        if(auth.getUser())
+        //AI generated - wait for silent auth to populate the in-memory session before loading data
+        if(authReady && auth.getUser())
             loadData()
-    }, []);
+    }, [authReady]);
 
     useEffect(() => {
         const cleanPath = pathname.replace(/^\//, '');
@@ -165,38 +168,45 @@ export const AppContextProvider = ({
             document.body.classList.remove("grabCursor")
     }
 
-    if(loadError) return <ErrorPage title={"Failed to load"} description={"Could not load application data"}/>
-
-    return <AppContext.Provider value={{
-        page: page,
-        currentUser: currentUser,
-        currentUserReloading: reloading,
-        reloadCurrentUser: loadData,
-        setCurrentUser: setCurrentUser,
-        visibleOverlays: visibleOverlays,
-        isKeybindBlocked: isKeybindBlocked,
-        closeOverlays: closeOverlays,
-        elementIsBeingDragged: elementIsBeingDragged,
-        setElementIsBeingDragged: setElementIsBeingDragged,
-    }}>
-        {
-            initialLoadComplete
-                ?
-            <>
-                {
-                    currentUser?.tier == UserTier.ProSuspended &&
-                    <Banner vibrant>
-                        <p>
-                            Your <span className="bold">Shotly Pro subscription is suspended</span> due to a billing
-                            issue. Update your payment details to restore access.
-                        </p>
-                        <button className={"text"} onClick={PaymentService.manageSubscription}>Manage Subscription</button>
-                    </Banner>
-                }
+    //AI generated - render route content unconditionally so instant-navigation validation sees the full segment tree
+    return (
+        <AppContext.Provider value={{
+            page: page,
+            currentUser: currentUser,
+            currentUserReloading: reloading,
+            reloadCurrentUser: loadData,
+            setCurrentUser: setCurrentUser,
+            visibleOverlays: visibleOverlays,
+            isKeybindBlocked: isKeybindBlocked,
+            closeOverlays: closeOverlays,
+            elementIsBeingDragged: elementIsBeingDragged,
+            setElementIsBeingDragged: setElementIsBeingDragged,
+        }}>
+            {/*AI generated - always render children so route segments are not dropped from rendering during instant-navigation validation*/}
+            {loadError ? (
+                <ErrorPage title={"Failed to load"} description={"Could not load application data"} />
+            ) : !initialLoadComplete ? (
+                //AI generated - give the loader a full-height container so it is centered
+                <div style={{height: "100vh", width: "100vw"}}>
+                    <LoadingPage />
+                </div>
+            ) : (
+                <>
+                    {currentUser?.tier === UserTier.ProSuspended && (
+                        <Banner vibrant>
+                            <p>
+                                Your <span className="bold">Shotly Pro subscription is suspended</span> due to a billing issue. Update your payment details to restore access.
+                            </p>
+                            <button className="text" onClick={PaymentService.manageSubscription}>
+                                Manage Subscription
+                            </button>
+                        </Banner>
+                    )}
+                </>
+            )}
+            <div style={{display: initialLoadComplete && !loadError ? "contents" : "none"}}>
                 {children}
-            </>
-                :
-            <LoadingPage/>
-        }
-    </AppContext.Provider>
+            </div>
+        </AppContext.Provider>
+    )
 }

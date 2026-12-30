@@ -21,19 +21,22 @@ export function makeClient() {
     const wsLink = typeof window === "undefined" ? null : new GraphQLWsLink(
         createClient({
             url: async () => {
-                const token = auth.getIdToken()
+                //AI generated - wait for an in-flight silent auth refresh before opening the socket
+                await auth.waitForAuth()
+                const token = auth.getIdToken() ?? ""
                 return `${Config.websocketURL}/graphql?access_token=${token}`;
             },
         })
     );
 
     const authLink = setContext(async (_, {headers}) => {
-        const token = auth.getIdToken()
+        //AI generated - wait for an in-flight silent auth refresh so authenticated requests always carry a token
+        await auth.waitForAuth()
         // return the headers to the context so httpLink can read them
         return {
             headers: {
                 ...headers,
-                authorization: token ? `Bearer ${token}` : "",
+                authorization: auth.getAuthorizationHeader() ?? "",
             }
         }
     })
