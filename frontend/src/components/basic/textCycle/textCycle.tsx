@@ -20,9 +20,16 @@ function TextCycle({
     blurRadius = 3,
     shuffled = true,
 }: TextCycleProps){
-    const [shuffledText] = useState(() =>
-        shuffled ? [...text].sort(() => Math.random() - 0.5) : [...text]
-    );
+    //AI generated: shuffle after mount so the initial server/client render stays deterministic (prerender-safe)
+    const [shuffledText, setShuffledText] = useState<string[] | null>(null);
+    const hasShuffled = useRef(false);
+
+    useEffect(() => {
+        if (hasShuffled.current) return;
+        hasShuffled.current = true;
+
+        setShuffledText(shuffled ? [...text].sort(() => Math.random() - 0.5) : [...text]);
+    }, []);
 
     const display1 = useRef<HTMLSpanElement>(null);
     const display2 = useRef<HTMLSpanElement>(null);
@@ -61,7 +68,7 @@ function TextCycle({
     }, [shuffledText]);
 
     const setup = () => {
-        if(!display1.current || !display2.current || !root.current) return;
+        if(!shuffledText || !display1.current || !display2.current || !root.current) return;
 
         currentDisplay.current = display1.current;
         nextDisplay.current = display2.current;
@@ -72,7 +79,7 @@ function TextCycle({
     }
 
     const showNext = () => {
-        if(!currentDisplay.current || !nextDisplay.current || !container.current || !root.current) return;
+        if(!shuffledText || !currentDisplay.current || !nextDisplay.current || !container.current || !root.current) return;
 
         currentDisplay.current.innerText = shuffledText[cycle.current];
         nextDisplay.current.innerText = shuffledText[(cycle.current + 1) % text.length];
@@ -116,7 +123,7 @@ function TextCycle({
                 className="cycleContainer"
                 ref={container}
             >
-                <span className={"textDisplay"} ref={display1} suppressHydrationWarning>{shuffledText[0]}</span>
+                <span className={"textDisplay"} ref={display1} suppressHydrationWarning>{shuffledText?.[0] ?? text[0]}</span>
                 <span className={"textDisplay"} ref={display2}></span>
             </span>
         </span>

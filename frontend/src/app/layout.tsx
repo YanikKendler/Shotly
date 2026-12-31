@@ -1,6 +1,6 @@
 import "./globals.scss"
 import 'react-loading-skeleton/dist/skeleton.css'
-import React from "react"
+import React, {Suspense} from "react"
 import {Inter} from 'next/font/google'
 import {Tooltip} from "radix-ui"
 import Config from "@/Config"
@@ -11,6 +11,7 @@ import {CircleAlert, CircleCheck} from "lucide-react"
 import Link from "next/link"
 import "driver.js/dist/driver.css";
 import Banner from "@/components/basic/banner/banner"
+import LoadingPage from "@/components/app/feedback/loadingPage/loadingPage"
 
 // @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
 // Remove this opt-out after verifying the segment passes validation without it.
@@ -130,7 +131,9 @@ export default function RootLayout({
 
                 <Tooltip.Provider skipDelayDuration={0}> {/*deactivate instant open of tooltips... kinda: https://github.com/radix-ui/primitives/issues/3873*/}
                     <SkeletonTheme baseColor="var(--skelleton-base-color)" highlightColor="var(--skelleton-highlight-color)">
-                        {children}
+                        <Suspense fallback={<LoadingPage/>}>
+                            {children}
+                        </Suspense>
                     </SkeletonTheme>
                 </Tooltip.Provider>
             </div>
