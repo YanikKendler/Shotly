@@ -5,6 +5,7 @@ import { SetContextLink } from "@apollo/client/link/context"
 import { cookies, headers } from "next/headers"
 import Config from "@/Config"
 import { wrapApolloClient } from "@/utility/ApolloClient"
+import { possibleTypes } from "../../lib/graphql/possibleTypes"
 
 /**
  * Reads the current user's ID token on the server from the auth cookie.
@@ -45,7 +46,8 @@ export function makeServerClient(token?: string) {
 
     return wrapApolloClient(new ApolloClient({
         link: from([authLink, httpLink]),
-        cache: new InMemoryCache(),
+        //AI generated - provide possibleTypes so the cache can match inline fragments on interfaces and unions
+        cache: new InMemoryCache({ possibleTypes }),
         defaultOptions: {
             watchQuery: { errorPolicy: "all" },
             query: { errorPolicy: "all" },

@@ -1,7 +1,3 @@
-/** Internal type. DO NOT USE DIRECTLY. */
-type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
-/** Internal type. DO NOT USE DIRECTLY. */
-export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import { gql } from '@apollo/client';
 import * as ApolloReactCommon from './ApolloCompat';
 import * as ApolloReactHooks from './ApolloCompat';
@@ -182,334 +178,279 @@ export type Mutation = {
 };
 
 
-/** Mutation root */
 export type MutationAcceptOrDeclineCollaborationArgs = {
   editDTO?: InputMaybe<CollaborationEditDtoInput>;
 };
 
 
-/** Mutation root */
 export type MutationAddCollaborationArgs = {
   createDTO?: InputMaybe<CollaborationCreateDtoInput>;
 };
 
 
-/** Mutation root */
 export type MutationAddCommentArgs = {
   createDTO?: InputMaybe<CommentCreateDtoInput>;
 };
 
 
-/** Mutation root */
 export type MutationAdminUpdateUserArgs = {
   updateDTO?: InputMaybe<UserAdminUpdateDtoInput>;
 };
 
 
-/** Mutation root */
 export type MutationCreateSceneArgs = {
   shotlistId?: InputMaybe<Scalars['String']['input']>;
 };
 
 
-/** Mutation root */
 export type MutationCreateSceneAttributeDefinitionArgs = {
   createDTO?: InputMaybe<SceneAttributeDefinitionCreateDtoInput>;
 };
 
 
-/** Mutation root */
 export type MutationCreateSceneAttributeTemplateArgs = {
   createDTO?: InputMaybe<SceneAttributeTemplateCreateDtoInput>;
 };
 
 
-/** Mutation root */
 export type MutationCreateSceneSelectAttributeOptionArgs = {
   createDTO?: InputMaybe<SceneSelectAttributeOptionCreateDtoInput>;
 };
 
 
-/** Mutation root */
 export type MutationCreateSceneSelectAttributeOptionTemplateArgs = {
   attributeTemplateId?: InputMaybe<Scalars['BigInteger']['input']>;
 };
 
 
-/** Mutation root */
 export type MutationCreateShotArgs = {
   sceneId?: InputMaybe<Scalars['String']['input']>;
 };
 
 
-/** Mutation root */
 export type MutationCreateShotAttributeDefinitionArgs = {
   createDTO?: InputMaybe<ShotAttributeDefinitionCreateDtoInput>;
 };
 
 
-/** Mutation root */
 export type MutationCreateShotAttributeTemplateArgs = {
   createDTO?: InputMaybe<ShotAttributeTemplateCreateDtoInput>;
 };
 
 
-/** Mutation root */
 export type MutationCreateShotSelectAttributeOptionArgs = {
   createDTO?: InputMaybe<ShotSelectAttributeOptionCreateDtoInput>;
 };
 
 
-/** Mutation root */
 export type MutationCreateShotSelectAttributeOptionTemplateArgs = {
   attributeTemplateId?: InputMaybe<Scalars['BigInteger']['input']>;
 };
 
 
-/** Mutation root */
 export type MutationCreateShotlistArgs = {
   createDTO?: InputMaybe<ShotlistCreateDtoInput>;
 };
 
 
-/** Mutation root */
 export type MutationCreateTemplateArgs = {
   createDTO?: InputMaybe<TemplateCreateDtoInput>;
 };
 
 
-/** Mutation root */
 export type MutationDeleteCollaborationArgs = {
   id?: InputMaybe<Scalars['String']['input']>;
 };
 
 
-/** Mutation root */
 export type MutationDeleteSceneArgs = {
   id?: InputMaybe<Scalars['String']['input']>;
 };
 
 
-/** Mutation root */
 export type MutationDeleteSceneAttributeDefinitionArgs = {
   id?: InputMaybe<Scalars['BigInteger']['input']>;
 };
 
 
-/** Mutation root */
 export type MutationDeleteSceneAttributeTemplateArgs = {
   id?: InputMaybe<Scalars['BigInteger']['input']>;
 };
 
 
-/** Mutation root */
 export type MutationDeleteSceneSelectAttributeOptionArgs = {
   id?: InputMaybe<Scalars['BigInteger']['input']>;
 };
 
 
-/** Mutation root */
 export type MutationDeleteSceneSelectAttributeOptionTemplateArgs = {
   id?: InputMaybe<Scalars['BigInteger']['input']>;
 };
 
 
-/** Mutation root */
 export type MutationDeleteShotArgs = {
   id?: InputMaybe<Scalars['String']['input']>;
 };
 
 
-/** Mutation root */
 export type MutationDeleteShotAttributeDefinitionArgs = {
   id?: InputMaybe<Scalars['BigInteger']['input']>;
 };
 
 
-/** Mutation root */
 export type MutationDeleteShotAttributeTemplateArgs = {
   id?: InputMaybe<Scalars['BigInteger']['input']>;
 };
 
 
-/** Mutation root */
 export type MutationDeleteShotSelectAttributeOptionArgs = {
   id?: InputMaybe<Scalars['BigInteger']['input']>;
 };
 
 
-/** Mutation root */
 export type MutationDeleteShotSelectAttributeOptionTemplateArgs = {
   id?: InputMaybe<Scalars['BigInteger']['input']>;
 };
 
 
-/** Mutation root */
 export type MutationDeleteShotlistArgs = {
   id?: InputMaybe<Scalars['String']['input']>;
 };
 
 
-/** Mutation root */
 export type MutationDeleteTemplateArgs = {
   id?: InputMaybe<Scalars['String']['input']>;
 };
 
 
-/** Mutation root */
 export type MutationEditCollaborationArgs = {
   editDTO?: InputMaybe<CollaborationEditDtoInput>;
 };
 
 
-/** Mutation root */
 export type MutationHowDidYourHearReasonArgs = {
   reason?: InputMaybe<Scalars['String']['input']>;
 };
 
 
-/** Mutation root */
 export type MutationLeaveCollaborationArgs = {
   shotlistId?: InputMaybe<Scalars['String']['input']>;
 };
 
 
-/** Mutation root */
 export type MutationRefreshCollaborationArgs = {
   id?: InputMaybe<Scalars['String']['input']>;
 };
 
 
-/** Mutation root */
 export type MutationSyncShotlistCellSelectedArgs = {
   payload?: InputMaybe<SelectedCellPayloadInput>;
   shotlistId?: InputMaybe<Scalars['String']['input']>;
 };
 
 
-/** Mutation root */
 export type MutationSyncShotlistOptionsUpdatedArgs = {
   shotlistId?: InputMaybe<Scalars['String']['input']>;
 };
 
 
-/** Mutation root */
 export type MutationSyncShotlistSceneAttributeSelectedArgs = {
   payload?: InputMaybe<SelectedSceneAttributePayloadInput>;
   shotlistId?: InputMaybe<Scalars['String']['input']>;
 };
 
 
-/** Mutation root */
 export type MutationSyncShotlistSceneSelectedArgs = {
   payload?: InputMaybe<SelectedScenePayloadInput>;
   shotlistId?: InputMaybe<Scalars['String']['input']>;
 };
 
 
-/** Mutation root */
 export type MutationUpdateCommentArgs = {
   updateDTO?: InputMaybe<CommentEditDtoInput>;
 };
 
 
-/** Mutation root */
 export type MutationUpdateSceneArgs = {
   editDTO?: InputMaybe<SceneEditDtoInput>;
 };
 
 
-/** Mutation root */
 export type MutationUpdateSceneAttributeArgs = {
   editDTO?: InputMaybe<SceneAttributeEditDtoInput>;
 };
 
 
-/** Mutation root */
 export type MutationUpdateSceneAttributeDefinitionArgs = {
   editDTO?: InputMaybe<SceneAttributeDefinitionEditDtoInput>;
 };
 
 
-/** Mutation root */
 export type MutationUpdateSceneAttributeTemplateArgs = {
   editDTO?: InputMaybe<SceneAttributeTemplateEditDtoInput>;
 };
 
 
-/** Mutation root */
 export type MutationUpdateSceneSelectAttributeOptionArgs = {
   editDTO?: InputMaybe<SceneSelectAttributeOptionEditDtoInput>;
 };
 
 
-/** Mutation root */
 export type MutationUpdateSceneSelectAttributeOptionTemplateArgs = {
   editDTO?: InputMaybe<SceneSelectAttributeOptionTemplateEditDtoInput>;
 };
 
 
-/** Mutation root */
 export type MutationUpdateShotArgs = {
   editDTO?: InputMaybe<ShotEditDtoInput>;
 };
 
 
-/** Mutation root */
 export type MutationUpdateShotAttributeArgs = {
   editDTO?: InputMaybe<ShotAttributeEditDtoInput>;
 };
 
 
-/** Mutation root */
 export type MutationUpdateShotAttributeDefinitionArgs = {
   editDTO?: InputMaybe<ShotAttributeDefinitionEditDtoInput>;
 };
 
 
-/** Mutation root */
 export type MutationUpdateShotAttributeTemplateArgs = {
   editDTO?: InputMaybe<ShotAttributeTemplateEditDtoInput>;
 };
 
 
-/** Mutation root */
 export type MutationUpdateShotSelectAttributeOptionArgs = {
   editDTO?: InputMaybe<ShotSelectAttributeOptionEditDtoInput>;
 };
 
 
-/** Mutation root */
 export type MutationUpdateShotSelectAttributeOptionTemplateArgs = {
   editDTO?: InputMaybe<ShotSelectAttributeOptionTemplateEditDtoInput>;
 };
 
 
-/** Mutation root */
 export type MutationUpdateShotlistArgs = {
   editDTO?: InputMaybe<ShotlistEditDtoInput>;
 };
 
 
-/** Mutation root */
 export type MutationUpdateShotlistAsOwnerArgs = {
   editDTO?: InputMaybe<ShotlistEditAsOwnerDtoInput>;
 };
 
 
-/** Mutation root */
 export type MutationUpdateTemplateArgs = {
   editDTO?: InputMaybe<TemplateEditDtoInput>;
 };
 
 
-/** Mutation root */
 export type MutationUpdateUserArgs = {
   editDTO?: InputMaybe<UserEditDtoInput>;
 };
 
 
-/** Mutation root */
 export type MutationUpdateUserBlockingArgs = {
   blockDTO?: InputMaybe<UserBlockDtoInput>;
 };
@@ -557,79 +498,66 @@ export type Query = {
 };
 
 
-/** Query root */
 export type QueryArchivedCommentsArgs = {
   shotId?: InputMaybe<Scalars['String']['input']>;
 };
 
 
-/** Query root */
 export type QueryCommentsArgs = {
   shotId?: InputMaybe<Scalars['String']['input']>;
 };
 
 
-/** Query root */
 export type QuerySceneAttributeDefinitionsArgs = {
   shotlistId?: InputMaybe<Scalars['String']['input']>;
 };
 
 
-/** Query root */
 export type QuerySceneSelectAttributeOptionsArgs = {
   attributeDefinitionId?: InputMaybe<Scalars['BigInteger']['input']>;
 };
 
 
-/** Query root */
 export type QueryScenesArgs = {
   shotlistId?: InputMaybe<Scalars['String']['input']>;
 };
 
 
-/** Query root */
 export type QuerySearchSceneSelectAttributeOptionsArgs = {
   searchDTO?: InputMaybe<SceneSelectAttributeOptionSearchDtoInput>;
 };
 
 
-/** Query root */
 export type QuerySearchShotSelectAttributeOptionsArgs = {
   searchDTO?: InputMaybe<ShotSelectAttributeOptionSearchDtoInput>;
 };
 
 
-/** Query root */
 export type QueryShotAttributeDefinitionsArgs = {
   shotlistId?: InputMaybe<Scalars['String']['input']>;
 };
 
 
-/** Query root */
 export type QueryShotSelectAttributeOptionsArgs = {
   attributeDefinitionId?: InputMaybe<Scalars['BigInteger']['input']>;
 };
 
 
-/** Query root */
 export type QueryShotlistArgs = {
   id?: InputMaybe<Scalars['String']['input']>;
 };
 
 
-/** Query root */
 export type QueryShotlistCollaborationTypeArgs = {
   shotlistId?: InputMaybe<Scalars['String']['input']>;
 };
 
 
-/** Query root */
 export type QueryShotsArgs = {
   sceneId?: InputMaybe<Scalars['String']['input']>;
 };
 
 
-/** Query root */
 export type QueryTemplateArgs = {
   id?: InputMaybe<Scalars['String']['input']>;
 };
@@ -1233,7 +1161,6 @@ export type Subscription = {
 };
 
 
-/** Subscription root */
 export type SubscriptionShotlistUpdatesArgs = {
   shotlistId?: InputMaybe<Scalars['String']['input']>;
   userId?: InputMaybe<Scalars['String']['input']>;
@@ -1366,6 +1293,10 @@ export enum UserTier {
   ProSuspended = 'PRO_SUSPENDED'
 }
 
+/** Internal type. DO NOT USE DIRECTLY. */
+type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 export type CollaborationState =
   | 'ACCEPTED'
   | 'DECLINED'
@@ -1446,10 +1377,8 @@ export type TemplateQueryVariables = Exact<{
 
 export type TemplateQuery = { template: { id: string | null, name: string | null, shotAttributes: Array<
       | { id: unknown, name: string | null, position: number, options: Array<{ id: unknown, name: string | null } | null> | null }
-      | { id: unknown, name: string | null, position: number, options: Array<{ id: unknown, name: string | null } | null> | null }
       | { id: unknown, name: string | null, position: number }
      | null> | null, sceneAttributes: Array<
-      | { id: unknown, name: string | null, position: number, options: Array<{ id: unknown, name: string | null } | null> | null }
       | { id: unknown, name: string | null, position: number, options: Array<{ id: unknown, name: string | null } | null> | null }
       | { id: unknown, name: string | null, position: number }
      | null> | null } | null };
@@ -1475,11 +1404,7 @@ export type UpdateShotAttributeTemplatePositionMutationVariables = Exact<{
 }>;
 
 
-export type UpdateShotAttributeTemplatePositionMutation = { updateShotAttributeTemplate:
-    | { id: unknown, position: number }
-    | { id: unknown, position: number }
-    | { id: unknown, position: number }
-   | null };
+export type UpdateShotAttributeTemplatePositionMutation = { updateShotAttributeTemplate: { id: unknown, position: number } | null };
 
 export type UpdateSceneAttributeTemplatePositionMutationVariables = Exact<{
   id: unknown;
@@ -1487,11 +1412,7 @@ export type UpdateSceneAttributeTemplatePositionMutationVariables = Exact<{
 }>;
 
 
-export type UpdateSceneAttributeTemplatePositionMutation = { updateSceneAttributeTemplate:
-    | { id: unknown, position: number }
-    | { id: unknown, position: number }
-    | { id: unknown, position: number }
-   | null };
+export type UpdateSceneAttributeTemplatePositionMutation = { updateSceneAttributeTemplate: { id: unknown, position: number } | null };
 
 export type ShotlistQueryVariables = Exact<{
   id: string;
@@ -1499,30 +1420,10 @@ export type ShotlistQueryVariables = Exact<{
 
 
 export type ShotlistQuery = { shotlistCollaborationType: CollaborationType | null, shotlist: { id: string | null, name: string | null, archived: boolean | null, scenes: Array<{ id: string | null, position: number, shotCount: number, attributes: Array<
-        | { id: unknown, multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null, definition:
-            | { id: unknown, name: string | null, position: number }
-            | { id: unknown, name: string | null, position: number }
-            | { id: unknown, name: string | null, position: number }
-           | null }
-        | { id: unknown, singleSelectValue: { id: unknown, name: string | null } | null, definition:
-            | { id: unknown, name: string | null, position: number }
-            | { id: unknown, name: string | null, position: number }
-            | { id: unknown, name: string | null, position: number }
-           | null }
-        | { textValue: string | null, id: unknown, definition:
-            | { id: unknown, name: string | null, position: number }
-            | { id: unknown, name: string | null, position: number }
-            | { id: unknown, name: string | null, position: number }
-           | null }
-       | null> | null } | null> | null, sceneAttributeDefinitions: Array<
-      | { id: unknown, name: string | null, position: number }
-      | { id: unknown, name: string | null, position: number }
-      | { id: unknown, name: string | null, position: number }
-     | null> | null, shotAttributeDefinitions: Array<
-      | { id: unknown, name: string | null, position: number }
-      | { id: unknown, name: string | null, position: number }
-      | { id: unknown, name: string | null, position: number }
-     | null> | null, owner: { id: string | null, tier: UserTier | null, shotlistCount: number | null } | null, collaborations: Array<{ collaborationType: CollaborationType | null, user: { id: string | null } | null } | null> | null } | null };
+        | { id: unknown, multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null, definition: { id: unknown, name: string | null, position: number } | null }
+        | { id: unknown, singleSelectValue: { id: unknown, name: string | null } | null, definition: { id: unknown, name: string | null, position: number } | null }
+        | { textValue: string | null, id: unknown, definition: { id: unknown, name: string | null, position: number } | null }
+       | null> | null } | null> | null, sceneAttributeDefinitions: Array<{ id: unknown, name: string | null, position: number } | null> | null, shotAttributeDefinitions: Array<{ id: unknown, name: string | null, position: number } | null> | null, owner: { id: string | null, tier: UserTier | null, shotlistCount: number | null } | null, collaborations: Array<{ collaborationType: CollaborationType | null, user: { id: string | null } | null } | null> | null } | null };
 
 export type GetShotSelectAttributeOptionsQueryVariables = Exact<{
   definitionId: unknown;
@@ -1610,11 +1511,7 @@ export type CreateShotAttributeDefinitionMutationVariables = Exact<{
 }>;
 
 
-export type CreateShotAttributeDefinitionMutation = { createShotAttributeDefinition:
-    | { id: unknown, name: string | null, position: number }
-    | { id: unknown, name: string | null, position: number }
-    | { id: unknown, name: string | null, position: number }
-   | null };
+export type CreateShotAttributeDefinitionMutation = { createShotAttributeDefinition: { id: unknown, name: string | null, position: number } | null };
 
 export type UpdateShotDefinitionMutationVariables = Exact<{
   id: unknown;
@@ -1622,11 +1519,7 @@ export type UpdateShotDefinitionMutationVariables = Exact<{
 }>;
 
 
-export type UpdateShotDefinitionMutation = { updateShotAttributeDefinition:
-    | { id: unknown, position: number }
-    | { id: unknown, position: number }
-    | { id: unknown, position: number }
-   | null };
+export type UpdateShotDefinitionMutation = { updateShotAttributeDefinition: { id: unknown, position: number } | null };
 
 export type CreateSceneAttributeDefinitionMutationVariables = Exact<{
   shotlistId: string;
@@ -1634,11 +1527,7 @@ export type CreateSceneAttributeDefinitionMutationVariables = Exact<{
 }>;
 
 
-export type CreateSceneAttributeDefinitionMutation = { createSceneAttributeDefinition:
-    | { id: unknown, name: string | null, position: number }
-    | { id: unknown, name: string | null, position: number }
-    | { id: unknown, name: string | null, position: number }
-   | null };
+export type CreateSceneAttributeDefinitionMutation = { createSceneAttributeDefinition: { id: unknown, name: string | null, position: number } | null };
 
 export type UpdateSceneDefinitionMutationVariables = Exact<{
   id: unknown;
@@ -1646,11 +1535,7 @@ export type UpdateSceneDefinitionMutationVariables = Exact<{
 }>;
 
 
-export type UpdateSceneDefinitionMutation = { updateSceneAttributeDefinition:
-    | { id: unknown, position: number }
-    | { id: unknown, position: number }
-    | { id: unknown, position: number }
-   | null };
+export type UpdateSceneDefinitionMutation = { updateSceneAttributeDefinition: { id: unknown, position: number } | null };
 
 export type UpdateSceneAttributeDefinitionMutationVariables = Exact<{
   id: unknown;
@@ -1658,22 +1543,14 @@ export type UpdateSceneAttributeDefinitionMutationVariables = Exact<{
 }>;
 
 
-export type UpdateSceneAttributeDefinitionMutation = { updateSceneAttributeDefinition:
-    | { id: unknown }
-    | { id: unknown }
-    | { id: unknown }
-   | null };
+export type UpdateSceneAttributeDefinitionMutation = { updateSceneAttributeDefinition: { id: unknown } | null };
 
 export type DeleteSceneAttributeDefinitionMutationVariables = Exact<{
   definitionId: unknown;
 }>;
 
 
-export type DeleteSceneAttributeDefinitionMutation = { deleteSceneAttributeDefinition:
-    | { id: unknown }
-    | { id: unknown }
-    | { id: unknown }
-   | null };
+export type DeleteSceneAttributeDefinitionMutation = { deleteSceneAttributeDefinition: { id: unknown } | null };
 
 export type CreateSceneSelectAttributeOptionMutationVariables = Exact<{
   definitionId: unknown;
@@ -1703,22 +1580,14 @@ export type UpdateShotAttributeDefinitionMutationVariables = Exact<{
 }>;
 
 
-export type UpdateShotAttributeDefinitionMutation = { updateShotAttributeDefinition:
-    | { id: unknown }
-    | { id: unknown }
-    | { id: unknown }
-   | null };
+export type UpdateShotAttributeDefinitionMutation = { updateShotAttributeDefinition: { id: unknown } | null };
 
 export type DeleteShotAttributeDefinitionMutationVariables = Exact<{
   definitionId: unknown;
 }>;
 
 
-export type DeleteShotAttributeDefinitionMutation = { deleteShotAttributeDefinition:
-    | { id: unknown }
-    | { id: unknown }
-    | { id: unknown }
-   | null };
+export type DeleteShotAttributeDefinitionMutation = { deleteShotAttributeDefinition: { id: unknown } | null };
 
 export type CreateShotSelectAttributeOptionMutationVariables = Exact<{
   definitionId: unknown;
@@ -1785,46 +1654,14 @@ export type ShotlistForExportQueryVariables = Exact<{
 
 
 export type ShotlistForExportQuery = { shotlist: { id: string | null, name: string | null, scenes: Array<{ id: string | null, position: number, attributes: Array<
-        | { id: unknown, multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null, definition:
-            | { id: unknown, position: number }
-            | { id: unknown, position: number }
-            | { id: unknown, position: number }
-           | null }
-        | { id: unknown, singleSelectValue: { id: unknown, name: string | null } | null, definition:
-            | { id: unknown, position: number }
-            | { id: unknown, position: number }
-            | { id: unknown, position: number }
-           | null }
-        | { textValue: string | null, id: unknown, definition:
-            | { id: unknown, position: number }
-            | { id: unknown, position: number }
-            | { id: unknown, position: number }
-           | null }
+        | { id: unknown, multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null, definition: { id: unknown, position: number } | null }
+        | { id: unknown, singleSelectValue: { id: unknown, name: string | null } | null, definition: { id: unknown, position: number } | null }
+        | { textValue: string | null, id: unknown, definition: { id: unknown, position: number } | null }
        | null> | null, shots: Array<{ id: string | null, position: number, sceneId: string | null, attributes: Array<
-          | { id: unknown, multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null, definition:
-              | { id: unknown, position: number }
-              | { id: unknown, position: number }
-              | { id: unknown, position: number }
-             | null }
-          | { id: unknown, singleSelectValue: { id: unknown, name: string | null } | null, definition:
-              | { id: unknown, position: number }
-              | { id: unknown, position: number }
-              | { id: unknown, position: number }
-             | null }
-          | { textValue: string | null, id: unknown, definition:
-              | { id: unknown, position: number }
-              | { id: unknown, position: number }
-              | { id: unknown, position: number }
-             | null }
-         | null> | null } | null> | null } | null> | null, sceneAttributeDefinitions: Array<
-      | { id: unknown, name: string | null }
-      | { id: unknown, name: string | null }
-      | { id: unknown, name: string | null }
-     | null> | null, shotAttributeDefinitions: Array<
-      | { id: unknown, name: string | null }
-      | { id: unknown, name: string | null }
-      | { id: unknown, name: string | null }
-     | null> | null } | null };
+          | { id: unknown, multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null, definition: { id: unknown, position: number } | null }
+          | { id: unknown, singleSelectValue: { id: unknown, name: string | null } | null, definition: { id: unknown, position: number } | null }
+          | { textValue: string | null, id: unknown, definition: { id: unknown, position: number } | null }
+         | null> | null } | null> | null } | null> | null, sceneAttributeDefinitions: Array<{ id: unknown, name: string | null } | null> | null, shotAttributeDefinitions: Array<{ id: unknown, name: string | null } | null> | null } | null };
 
 export type UpdateShotlistNameMutationVariables = Exact<{
   shotlistId: string;
@@ -1860,10 +1697,8 @@ export type DataQuery = { shotlist: { id: string | null, name: string | null, sc
         | { textValue: string | null }
        | null> | null } | null> | null } | null, shotAttributeDefinitions: Array<
     | { id: unknown, name: string | null, position: number, options: Array<{ id: unknown, name: string | null } | null> | null }
-    | { id: unknown, name: string | null, position: number, options: Array<{ id: unknown, name: string | null } | null> | null }
     | { id: unknown, name: string | null, position: number }
    | null> | null, sceneAttributeDefinitions: Array<
-    | { id: unknown, name: string | null, position: number, options: Array<{ id: unknown, name: string | null } | null> | null }
     | { id: unknown, name: string | null, position: number, options: Array<{ id: unknown, name: string | null } | null> | null }
     | { id: unknown, name: string | null, position: number }
    | null> | null };
@@ -1891,11 +1726,7 @@ export type UpdateSceneAttributeMutationVariables = Exact<{
 }>;
 
 
-export type UpdateSceneAttributeMutation = { updateSceneAttribute:
-    | { id: unknown }
-    | { id: unknown }
-    | { id: unknown }
-   | null };
+export type UpdateSceneAttributeMutation = { updateSceneAttribute: { id: unknown } | null };
 
 export type UpdateSceneMutationVariables = Exact<{
   id: string;
@@ -1911,21 +1742,9 @@ export type CreateSceneMutationVariables = Exact<{
 
 
 export type CreateSceneMutation = { createScene: { id: string | null, position: number, attributes: Array<
-      | { id: unknown, multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null, definition:
-          | { id: unknown, name: string | null, position: number }
-          | { id: unknown, name: string | null, position: number }
-          | { id: unknown, name: string | null, position: number }
-         | null }
-      | { id: unknown, singleSelectValue: { id: unknown, name: string | null } | null, definition:
-          | { id: unknown, name: string | null, position: number }
-          | { id: unknown, name: string | null, position: number }
-          | { id: unknown, name: string | null, position: number }
-         | null }
-      | { textValue: string | null, id: unknown, definition:
-          | { id: unknown, name: string | null, position: number }
-          | { id: unknown, name: string | null, position: number }
-          | { id: unknown, name: string | null, position: number }
-         | null }
+      | { id: unknown, multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null, definition: { id: unknown, name: string | null, position: number } | null }
+      | { id: unknown, singleSelectValue: { id: unknown, name: string | null } | null, definition: { id: unknown, name: string | null, position: number } | null }
+      | { textValue: string | null, id: unknown, definition: { id: unknown, name: string | null, position: number } | null }
      | null> | null } | null };
 
 export type UpdateShotlistMutationVariables = Exact<{
@@ -1944,11 +1763,7 @@ export type UpdateShotAttributeMutationVariables = Exact<{
 }>;
 
 
-export type UpdateShotAttributeMutation = { updateShotAttribute:
-    | { id: unknown }
-    | { id: unknown }
-    | { id: unknown }
-   | null };
+export type UpdateShotAttributeMutation = { updateShotAttribute: { id: unknown } | null };
 
 export type UpdateCommentMutationVariables = Exact<{
   id: string;
@@ -1995,21 +1810,9 @@ export type ShotsQueryVariables = Exact<{
 
 
 export type ShotsQuery = { shots: Array<{ id: string | null, position: number, sceneId: string | null, attributes: Array<
-      | { id: unknown, multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null, definition:
-          | { id: unknown, name: string | null, position: number }
-          | { id: unknown, name: string | null, position: number }
-          | { id: unknown, name: string | null, position: number }
-         | null }
-      | { id: unknown, singleSelectValue: { id: unknown, name: string | null } | null, definition:
-          | { id: unknown, name: string | null, position: number }
-          | { id: unknown, name: string | null, position: number }
-          | { id: unknown, name: string | null, position: number }
-         | null }
-      | { textValue: string | null, id: unknown, definition:
-          | { id: unknown, name: string | null, position: number }
-          | { id: unknown, name: string | null, position: number }
-          | { id: unknown, name: string | null, position: number }
-         | null }
+      | { id: unknown, multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null, definition: { id: unknown, name: string | null, position: number } | null }
+      | { id: unknown, singleSelectValue: { id: unknown, name: string | null } | null, definition: { id: unknown, name: string | null, position: number } | null }
+      | { textValue: string | null, id: unknown, definition: { id: unknown, name: string | null, position: number } | null }
      | null> | null, activeComments: Array<{ id: string | null, text: string | null, edited: boolean | null, shotId: string | null, createdAt: unknown, owner: { id: string | null, name: string | null } | null } | null> | null } | null> | null };
 
 export type CreateShotMutationVariables = Exact<{
@@ -2018,21 +1821,9 @@ export type CreateShotMutationVariables = Exact<{
 
 
 export type CreateShotMutation = { createShot: { id: string | null, position: number, attributes: Array<
-      | { id: unknown, multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null, definition:
-          | { id: unknown, name: string | null, position: number }
-          | { id: unknown, name: string | null, position: number }
-          | { id: unknown, name: string | null, position: number }
-         | null }
-      | { id: unknown, singleSelectValue: { id: unknown, name: string | null } | null, definition:
-          | { id: unknown, name: string | null, position: number }
-          | { id: unknown, name: string | null, position: number }
-          | { id: unknown, name: string | null, position: number }
-         | null }
-      | { textValue: string | null, id: unknown, definition:
-          | { id: unknown, name: string | null, position: number }
-          | { id: unknown, name: string | null, position: number }
-          | { id: unknown, name: string | null, position: number }
-         | null }
+      | { id: unknown, multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null, definition: { id: unknown, name: string | null, position: number } | null }
+      | { id: unknown, singleSelectValue: { id: unknown, name: string | null } | null, definition: { id: unknown, name: string | null, position: number } | null }
+      | { textValue: string | null, id: unknown, definition: { id: unknown, name: string | null, position: number } | null }
      | null> | null } | null };
 
 export type UpdateShotMutationVariables = Exact<{
@@ -2049,11 +1840,7 @@ export type CreateSceneAttributeTemplateMutationVariables = Exact<{
 }>;
 
 
-export type CreateSceneAttributeTemplateMutation = { createSceneAttributeTemplate:
-    | { id: unknown, name: string | null, position: number }
-    | { id: unknown, name: string | null, position: number }
-    | { id: unknown, name: string | null, position: number }
-   | null };
+export type CreateSceneAttributeTemplateMutation = { createSceneAttributeTemplate: { id: unknown, name: string | null, position: number } | null };
 
 export type CreateShotAttributeTemplateMutationVariables = Exact<{
   templateId: string;
@@ -2061,11 +1848,7 @@ export type CreateShotAttributeTemplateMutationVariables = Exact<{
 }>;
 
 
-export type CreateShotAttributeTemplateMutation = { createShotAttributeTemplate:
-    | { id: unknown, name: string | null, position: number }
-    | { id: unknown, name: string | null, position: number }
-    | { id: unknown, name: string | null, position: number }
-   | null };
+export type CreateShotAttributeTemplateMutation = { createShotAttributeTemplate: { id: unknown, name: string | null, position: number } | null };
 
 export type UpdateSceneAttributeTemplateNameMutationVariables = Exact<{
   id: unknown;
@@ -2073,22 +1856,14 @@ export type UpdateSceneAttributeTemplateNameMutationVariables = Exact<{
 }>;
 
 
-export type UpdateSceneAttributeTemplateNameMutation = { updateSceneAttributeTemplate:
-    | { id: unknown }
-    | { id: unknown }
-    | { id: unknown }
-   | null };
+export type UpdateSceneAttributeTemplateNameMutation = { updateSceneAttributeTemplate: { id: unknown } | null };
 
 export type DeleteSceneAttributeTemplateMutationVariables = Exact<{
   definitionId: unknown;
 }>;
 
 
-export type DeleteSceneAttributeTemplateMutation = { deleteSceneAttributeTemplate:
-    | { id: unknown }
-    | { id: unknown }
-    | { id: unknown }
-   | null };
+export type DeleteSceneAttributeTemplateMutation = { deleteSceneAttributeTemplate: { id: unknown } | null };
 
 export type CreateSceneSelectAttributeOptionTemplateMutationVariables = Exact<{
   templateId: unknown;
@@ -2118,22 +1893,14 @@ export type UpdateShotAttributeTemplateNameMutationVariables = Exact<{
 }>;
 
 
-export type UpdateShotAttributeTemplateNameMutation = { updateShotAttributeTemplate:
-    | { id: unknown }
-    | { id: unknown }
-    | { id: unknown }
-   | null };
+export type UpdateShotAttributeTemplateNameMutation = { updateShotAttributeTemplate: { id: unknown } | null };
 
 export type DeleteShotAttributeTemplateMutationVariables = Exact<{
   definitionId: unknown;
 }>;
 
 
-export type DeleteShotAttributeTemplateMutation = { deleteShotAttributeTemplate:
-    | { id: unknown }
-    | { id: unknown }
-    | { id: unknown }
-   | null };
+export type DeleteShotAttributeTemplateMutation = { deleteShotAttributeTemplate: { id: unknown } | null };
 
 export type CreateShotSelectAttributeOptionTemplateMutationVariables = Exact<{
   templateId: unknown;
@@ -2168,43 +1935,17 @@ export type JsonExportQueryVariables = Exact<{
 
 
 export type JsonExportQuery = { shotlist: { id: string | null, name: string | null, archived: boolean | null, createdAt: unknown, editedAt: unknown, template: { id: string | null, name: string | null } | null, scenes: Array<{ id: string | null, position: number, attributes: Array<
-        | { id: unknown, multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null, definition:
-            | { id: unknown, name: string | null }
-            | { id: unknown, name: string | null }
-            | { id: unknown, name: string | null }
-           | null }
-        | { id: unknown, singleSelectValue: { id: unknown, name: string | null } | null, definition:
-            | { id: unknown, name: string | null }
-            | { id: unknown, name: string | null }
-            | { id: unknown, name: string | null }
-           | null }
-        | { textValue: string | null, id: unknown, definition:
-            | { id: unknown, name: string | null }
-            | { id: unknown, name: string | null }
-            | { id: unknown, name: string | null }
-           | null }
+        | { id: unknown, multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null, definition: { id: unknown, name: string | null } | null }
+        | { id: unknown, singleSelectValue: { id: unknown, name: string | null } | null, definition: { id: unknown, name: string | null } | null }
+        | { textValue: string | null, id: unknown, definition: { id: unknown, name: string | null } | null }
        | null> | null, shots: Array<{ id: string | null, position: number, sceneId: string | null, attributes: Array<
-          | { id: unknown, multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null, definition:
-              | { id: unknown, name: string | null }
-              | { id: unknown, name: string | null }
-              | { id: unknown, name: string | null }
-             | null }
-          | { id: unknown, singleSelectValue: { id: unknown, name: string | null } | null, definition:
-              | { id: unknown, name: string | null }
-              | { id: unknown, name: string | null }
-              | { id: unknown, name: string | null }
-             | null }
-          | { textValue: string | null, id: unknown, definition:
-              | { id: unknown, name: string | null }
-              | { id: unknown, name: string | null }
-              | { id: unknown, name: string | null }
-             | null }
+          | { id: unknown, multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null, definition: { id: unknown, name: string | null } | null }
+          | { id: unknown, singleSelectValue: { id: unknown, name: string | null } | null, definition: { id: unknown, name: string | null } | null }
+          | { textValue: string | null, id: unknown, definition: { id: unknown, name: string | null } | null }
          | null> | null } | null> | null } | null> | null, sceneAttributeDefinitions: Array<
-      | { id: unknown, name: string | null, position: number, options: Array<{ id: unknown, name: string | null } | null> | null }
       | { id: unknown, name: string | null, position: number, options: Array<{ id: unknown, name: string | null } | null> | null }
       | { id: unknown, name: string | null, position: number }
      | null> | null, shotAttributeDefinitions: Array<
-      | { id: unknown, name: string | null, position: number, options: Array<{ id: unknown, name: string | null } | null> | null }
       | { id: unknown, name: string | null, position: number, options: Array<{ id: unknown, name: string | null } | null> | null }
       | { id: unknown, name: string | null, position: number }
      | null> | null, owner: { id: string | null, email: string | null, name: string | null } | null, collaborations: Array<{ collaborationType: CollaborationType | null, collaborationState: CollaborationState | null, user: { id: string | null, email: string | null, name: string | null } | null } | null> | null } | null };
@@ -2221,76 +1962,28 @@ export type OnShotlistUpdateSubscription = { shotlistUpdates: { type: ShotlistUp
       | { success: boolean }
       | { collaborators: Array<{ joinedAt: unknown, selectedSceneId: string | null, user: { id: string | null, name: string | null } | null } | null> | null }
       | { attribute:
-          | { id: unknown, multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null, definition:
-              | { id: unknown, name: string | null, position: number }
-              | { id: unknown, name: string | null, position: number }
-              | { id: unknown, name: string | null, position: number }
-             | null }
-          | { id: unknown, singleSelectValue: { id: unknown, name: string | null } | null, definition:
-              | { id: unknown, name: string | null, position: number }
-              | { id: unknown, name: string | null, position: number }
-              | { id: unknown, name: string | null, position: number }
-             | null }
-          | { textValue: string | null, id: unknown, definition:
-              | { id: unknown, name: string | null, position: number }
-              | { id: unknown, name: string | null, position: number }
-              | { id: unknown, name: string | null, position: number }
-             | null }
+          | { id: unknown, multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null, definition: { id: unknown, name: string | null, position: number } | null }
+          | { id: unknown, singleSelectValue: { id: unknown, name: string | null } | null, definition: { id: unknown, name: string | null, position: number } | null }
+          | { textValue: string | null, id: unknown, definition: { id: unknown, name: string | null, position: number } | null }
          | null }
       | { scene: { id: string | null, position: number, shotCount: number, attributes: Array<
-            | { id: unknown, multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null, definition:
-                | { id: unknown, name: string | null, position: number }
-                | { id: unknown, name: string | null, position: number }
-                | { id: unknown, name: string | null, position: number }
-               | null }
-            | { id: unknown, singleSelectValue: { id: unknown, name: string | null } | null, definition:
-                | { id: unknown, name: string | null, position: number }
-                | { id: unknown, name: string | null, position: number }
-                | { id: unknown, name: string | null, position: number }
-               | null }
-            | { textValue: string | null, id: unknown, definition:
-                | { id: unknown, name: string | null, position: number }
-                | { id: unknown, name: string | null, position: number }
-                | { id: unknown, name: string | null, position: number }
-               | null }
+            | { id: unknown, multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null, definition: { id: unknown, name: string | null, position: number } | null }
+            | { id: unknown, singleSelectValue: { id: unknown, name: string | null } | null, definition: { id: unknown, name: string | null, position: number } | null }
+            | { textValue: string | null, id: unknown, definition: { id: unknown, name: string | null, position: number } | null }
            | null> | null } | null }
       | { optionDefinition: { id: unknown, name: string | null, sceneAttributeDefinition: { id: unknown } | null } | null }
       | { row: number, column: number, sceneId: string | null }
       | { attributeId: unknown, sceneId: string | null }
       | { sceneId: string | null }
       | { shotId: string | null, sceneId: string | null, attribute:
-          | { id: unknown, multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null, definition:
-              | { id: unknown, name: string | null, position: number }
-              | { id: unknown, name: string | null, position: number }
-              | { id: unknown, name: string | null, position: number }
-             | null }
-          | { id: unknown, singleSelectValue: { id: unknown, name: string | null } | null, definition:
-              | { id: unknown, name: string | null, position: number }
-              | { id: unknown, name: string | null, position: number }
-              | { id: unknown, name: string | null, position: number }
-             | null }
-          | { textValue: string | null, id: unknown, definition:
-              | { id: unknown, name: string | null, position: number }
-              | { id: unknown, name: string | null, position: number }
-              | { id: unknown, name: string | null, position: number }
-             | null }
+          | { id: unknown, multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null, definition: { id: unknown, name: string | null, position: number } | null }
+          | { id: unknown, singleSelectValue: { id: unknown, name: string | null } | null, definition: { id: unknown, name: string | null, position: number } | null }
+          | { textValue: string | null, id: unknown, definition: { id: unknown, name: string | null, position: number } | null }
          | null }
       | { shot: { id: string | null, position: number, sceneId: string | null, subshot: boolean, attributes: Array<
-            | { id: unknown, multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null, definition:
-                | { id: unknown, name: string | null, position: number }
-                | { id: unknown, name: string | null, position: number }
-                | { id: unknown, name: string | null, position: number }
-               | null }
-            | { id: unknown, singleSelectValue: { id: unknown, name: string | null } | null, definition:
-                | { id: unknown, name: string | null, position: number }
-                | { id: unknown, name: string | null, position: number }
-                | { id: unknown, name: string | null, position: number }
-               | null }
-            | { textValue: string | null, id: unknown, definition:
-                | { id: unknown, name: string | null, position: number }
-                | { id: unknown, name: string | null, position: number }
-                | { id: unknown, name: string | null, position: number }
-               | null }
+            | { id: unknown, multiSelectValue: Array<{ id: unknown, name: string | null } | null> | null, definition: { id: unknown, name: string | null, position: number } | null }
+            | { id: unknown, singleSelectValue: { id: unknown, name: string | null } | null, definition: { id: unknown, name: string | null, position: number } | null }
+            | { textValue: string | null, id: unknown, definition: { id: unknown, name: string | null, position: number } | null }
            | null> | null } | null }
       | { optionDefinition: { id: unknown, name: string | null, shotAttributeDefinition: { id: unknown } | null } | null }
       | { shotlist: { name: string | null, archived: boolean | null } | null }

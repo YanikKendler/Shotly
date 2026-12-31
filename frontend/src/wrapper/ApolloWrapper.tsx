@@ -13,6 +13,7 @@ import {errorNotification} from "@/service/NotificationService"
 import {GraphQLWsLink} from "@apollo/client/link/subscriptions"
 import {createClient} from "graphql-ws"
 import {getMainDefinition} from "@apollo/client/utilities"
+import {possibleTypes} from "../../lib/graphql/possibleTypes"
 
 export function makeClient() {
     const httpLink = new HttpLink({
@@ -101,7 +102,8 @@ export function makeClient() {
 
     return new ApolloClient({
         link: splitLink,
-        cache: new InMemoryCache(),
+        //AI generated - provide possibleTypes so the cache can match inline fragments on interfaces and unions
+        cache: new InMemoryCache({possibleTypes}),
         defaultOptions: {
             watchQuery: { errorPolicy: "all" },
             query: { errorPolicy: "all" },

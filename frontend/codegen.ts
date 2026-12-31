@@ -20,6 +20,10 @@ const config: CodegenConfig = {
                 apolloReactHooksImportFrom: './ApolloCompat',
             },
         },
+        //AI generated - generate Apollo InMemoryCache possibleTypes from the schema
+        './lib/graphql/possibleTypes.ts': {
+            plugins: ['./lib/graphql/possibleTypesPlugin.cjs'],
+        },
     },
 };
 
