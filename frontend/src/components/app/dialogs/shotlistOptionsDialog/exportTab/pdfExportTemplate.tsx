@@ -246,7 +246,7 @@ export default function PdfExportTemplate({
                             <View style={[styles.row, styles.sceneDefinitions]}>
                                 <Text style={[styles.cell, styles.number, styles.small, showCheckboxes ? styles.numberAndCheckBox : {}]}>Scene</Text>
                                 {(data.sceneAttributeDefinitions as AnySceneAttributeDefinition[]).map((attr) => (
-                                    <Text style={[styles.cell]} key={attr.id}>{attr.name || "Unnamed"}</Text>
+                                    <Text style={[styles.cell]} key={attr.id as number}>{attr.name || "Unnamed"}</Text>
                                 ))}
                             </View>
                         )}
@@ -263,7 +263,7 @@ export default function PdfExportTemplate({
                                                     <Text>{fragment.position + 1}</Text>
                                                 </View>
                                                 {(fragment.attributes as AnySceneAttribute[])?.map(attr =>
-                                                    <View style={[styles.cell, styles.bigCell]} key={attr.id}>
+                                                    <View style={[styles.cell, styles.bigCell]} key={attr.id as number}>
                                                         <Text>{SceneAttributeParser.toValueString(attr, false)}</Text>
                                                     </View>
                                                 )}
@@ -275,7 +275,7 @@ export default function PdfExportTemplate({
                                                 <Text>Shot</Text>
                                             </View>
                                             {(data.shotAttributeDefinitions as AnyShotAttributeDefinition[]).map((attr) => (
-                                                <View style={[styles.cell]} key={attr.id}>
+                                                <View style={[styles.cell]} key={attr.id as number}>
                                                     <Text>{attr.name || "Unnamed"}</Text>
                                                 </View>
                                             ))}
@@ -296,7 +296,7 @@ export default function PdfExportTemplate({
                                             </Text>
                                         </View>
                                         {(shot.attributes as AnyShotAttribute[])?.map((attr) => (
-                                            <View style={[styles.cell]} key={attr.id}>
+                                            <View style={[styles.cell]} key={attr.id as number}>
                                                 <Text>{ShotAttributeParser.toValueString(attr, false)}</Text>
                                             </View>
                                         ))}

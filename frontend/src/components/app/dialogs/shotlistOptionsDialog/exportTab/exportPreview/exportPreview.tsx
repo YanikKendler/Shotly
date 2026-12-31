@@ -66,7 +66,7 @@ export default function ExportPreview({
                             <div className="row sceneAttributeDefinitions">
                                 <div className="cell numberCell">Scene</div>
                                 {sceneDefs.map((attr) => (
-                                    <div className="cell" key={attr.id} title={attr.name ?? ""}>
+                                    <div className="cell" key={attr.id as number} title={attr.name ?? ""}>
                                         {attr.name || "Unnamed"}
                                     </div>
                                 ))}
@@ -81,7 +81,7 @@ export default function ExportPreview({
                                     <div className="row header sceneAttributes">
                                         <div className="cell numberCell">{scene.position + 1}</div>
                                         {(scene.attributes as AnySceneAttribute[])?.map(attr => (
-                                            <div className="cell" key={attr.id}>
+                                            <div className="cell" key={attr.id as number}>
                                                 {SceneAttributeParser.toValueString(attr, false)}
                                             </div>
                                         ))}
@@ -92,7 +92,7 @@ export default function ExportPreview({
                                 <div className="row header shotAttributeDefinitions">
                                     <div className="cell numberCell">Shot</div>
                                     {shotDefs.map((attr) => (
-                                        <div className="cell" key={attr.id} title={attr.name ?? ""}>
+                                        <div className="cell" key={attr.id as number} title={attr.name ?? ""}>
                                             {attr.name || "Unnamed"}
                                         </div>
                                     ))}
@@ -112,7 +112,7 @@ export default function ExportPreview({
                                             )}
                                         </div>
                                         {(shot.attributes as AnyShotAttribute[])?.map((attr) => (
-                                            <div className="cell" key={attr.id}>
+                                            <div className="cell" key={attr.id as number}>
                                                 {ShotAttributeParser.toValueString(attr, false)}
                                             </div>
                                         ))}

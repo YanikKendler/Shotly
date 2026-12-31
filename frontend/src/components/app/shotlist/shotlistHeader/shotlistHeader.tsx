@@ -31,7 +31,7 @@ export default function ShotlistHeader({
 
         const defs = query.data.shotlist.shotAttributeDefinitions as ShotAttributeDefinitionBase[]
         return defs.map(attr => (
-            <div className={`attribute`} key={attr.id}><p>{attr.name || "Unnamed"}</p></div>
+            <div className={`attribute`} key={attr.id as number}><p>{attr.name || "Unnamed"}</p></div>
         ))
     }
 

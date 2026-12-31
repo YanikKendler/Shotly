@@ -71,7 +71,7 @@ const ValueCellBase = forwardRef<CellRef, CellProps>(({
     }, [attribute]);
 
     useImperativeHandle(ref, () => ({
-        id: attribute?.id ?? -1,
+        id: (attribute?.id as number) ?? -1,
         row,
         column,
         setFocus: setFocus,

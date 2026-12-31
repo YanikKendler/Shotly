@@ -489,7 +489,7 @@ export default function Template (){
                 onDragEnd={handleSceneAttributeDragEnd}
             >
                 <SortableContext
-                    items={query.data.template?.sceneAttributes?.map(def => def!.id) || []}
+                    items={query.data.template?.sceneAttributes?.map(def => def!.id as number) || []}
                     strategy={verticalListSortingStrategy}
                 >
                     {
@@ -503,7 +503,7 @@ export default function Template (){
                                     <SceneAttributeTemplate
                                         attributeTemplate={attr}
                                         onDelete={onRemoveSceneAttributeTemplate}
-                                        key={attr.id}
+                                        key={attr.id as number}
                                     />
                                 )}
                             </div>)
@@ -528,7 +528,7 @@ export default function Template (){
                 onDragEnd={handleShotDefinitionDragEnd}
             >
                 <SortableContext
-                    items={query.data.template?.shotAttributes?.map(def => def!.id) || []}
+                    items={query.data.template?.shotAttributes?.map(def => def!.id as number) || []}
                     strategy={verticalListSortingStrategy}
                 >
                     {
@@ -540,7 +540,7 @@ export default function Template (){
                         (<div className="attributeTemplates">
                             {(query.data.template.shotAttributes as ShotAttributeTemplateBase[]).map(attr =>
                                 <ShotAttributeTemplate attributeTemplate={attr} onDelete={onRemoveShotAttributeTemplate}
-                                                       key={attr.id}/>
+                                                       key={attr.id as number}/>
                             )}
                         </div>)
                     }

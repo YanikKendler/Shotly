@@ -55,7 +55,7 @@ export default function AddExportFilterPopover({
                             <button
                                 key={index}
                                 onClick={() => {
-                                    addSceneFilter(attributeDefinition?.id || -1)
+                                    addSceneFilter((attributeDefinition?.id as number) || -1)
                                     popoverRef.current?.close()
                                 }}
                             >
@@ -71,7 +71,7 @@ export default function AddExportFilterPopover({
                             <button
                                 key={index}
                                 onClick={() => {
-                                    addShotFilter(attributeDefinition?.id || -1)
+                                    addShotFilter((attributeDefinition?.id as number) || -1)
                                     popoverRef.current?.close()
                                 }}
                             >

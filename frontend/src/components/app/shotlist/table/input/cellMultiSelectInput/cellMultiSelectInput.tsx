@@ -40,7 +40,7 @@ const CellMultiSelectInput = forwardRef<CellInputRef, CellMultiSelectInputProps>
             (option) => {
                 return {
                     label: option?.name || "",
-                    value: option?.id || "",
+                    value: (option?.id as string) || "",
                 }
             }
         ))
@@ -66,7 +66,7 @@ const CellMultiSelectInput = forwardRef<CellInputRef, CellMultiSelectInputProps>
 
     const updateMultiSelectValue = (value: SelectOption[] | null) => {
         setMultiSelectValue(value || [])
-        updateAttribute(attribute.id, {multiSelectValue: value})
+        updateAttribute(attribute.id as number, {multiSelectValue: value})
     }
 
     const createOption = async (inputValue: string) => {
@@ -99,23 +99,23 @@ const CellMultiSelectInput = forwardRef<CellInputRef, CellMultiSelectInputProps>
 
         const newOption = {
             label: data.createShotSelectAttributeOption.name,
-            value: data.createShotSelectAttributeOption.id
+            value: data.createShotSelectAttributeOption.id as string
         }
 
         updateMultiSelectValue([
             ...multiSelectValue || [], newOption
         ])
 
-        shotlistContext.addShotSelectOption(attribute.definition?.id, newOption)
+        shotlistContext.addShotSelectOption(attribute.definition?.id as number, newOption)
 
         shotlistContext.setSaveState("createShotMultiSelectOption", "saved")
     }
 
     return <div className="cellInput">
         <AttributeValueSelect
-            definitionId={attribute.definition?.id}
+            definitionId={attribute.definition?.id as number}
             isMulti={true}
-            options={shotlistContext.getShotSelectOption(attribute.definition?.id)}
+            options={shotlistContext.getShotSelectOption(attribute.definition?.id as number)}
             loadOptions={shotlistContext.loadShotSelectOptions}
             onChange={(newValue) => updateMultiSelectValue(newValue as SelectOption[])}
             onCreate={createOption}

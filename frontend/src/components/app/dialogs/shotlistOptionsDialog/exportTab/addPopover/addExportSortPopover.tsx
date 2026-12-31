@@ -54,7 +54,7 @@ export default function AddExportSortPopover({
                             <button
                                 key={index}
                                 onClick={() => {
-                                    addSceneSort(attributeDefinition?.id || -1)
+                                    addSceneSort((attributeDefinition?.id as number) || -1)
                                     popoverRef.current?.close()
                                 }}
                             >
@@ -70,7 +70,7 @@ export default function AddExportSortPopover({
                             <button
                                 key={index}
                                 onClick={() => {
-                                    addShotSort(attributeDefinition?.id || -1)
+                                    addShotSort((attributeDefinition?.id as number) || -1)
                                     popoverRef.current?.close()
                                 }}
                             >

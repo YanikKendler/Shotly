@@ -21,7 +21,7 @@ export default function DashboardGridShotlist({shotlist}:{shotlist: ShotlistDto}
         <p>Created by: <SimpleTooltip text={shotlist.owner?.email || "Unknown email"}><span className={"bold"}>{shotlist.owner?.name}</span></SimpleTooltip></p>
         <p>
             {"Last edited: "}
-            <span className={"bold"}>{wuTime.toRelativeString(shotlist.editedAt, {precision: 1, separator: ":"}) || "Unknown"}</span>
+            <span className={"bold"}>{wuTime.toRelativeString(shotlist.editedAt as string, {precision: 1, separator: ":"}) || "Unknown"}</span>
         </p>
     </Link>
 }

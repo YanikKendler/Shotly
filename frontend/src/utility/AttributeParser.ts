@@ -42,7 +42,7 @@ export abstract class SceneAttributeParser {
                 const singleAttribute = attribute as SceneSingleSelectAttributeDto
                 return  {
                     label: singleAttribute.singleSelectValue?.name || "",
-                    value: singleAttribute.singleSelectValue?.id
+                    value: singleAttribute.singleSelectValue?.id as string
                 }
             case "SceneMultiSelectAttributeDTO":
                 const multiAttribute = attribute as SceneMultiSelectAttributeDto
@@ -50,7 +50,7 @@ export abstract class SceneAttributeParser {
                     (option) => {
                         return {
                             label: option?.name || "",
-                            value: option?.id
+                            value: option?.id as string
                         }
                     }
                 ) || []
@@ -100,7 +100,7 @@ export abstract class ShotAttributeParser {
                 const singleAttribute = attribute as ShotSingleSelectAttributeDto
                 return  {
                     label: singleAttribute.singleSelectValue?.name || "",
-                    value: singleAttribute.singleSelectValue?.id
+                    value: singleAttribute.singleSelectValue?.id as string
                 }
             case "ShotMultiSelectAttributeDTO":
                 const multiAttribute = attribute as ShotMultiSelectAttributeDto
@@ -108,7 +108,7 @@ export abstract class ShotAttributeParser {
                     (option) => {
                         return {
                             label: option?.name || "",
-                            value: option?.id
+                            value: option?.id as string
                         }
                     }
                 ) || []
@@ -132,7 +132,7 @@ export abstract class ShotAttributeParser {
                 return {
                     singleSelectValue:  {
                         label: singleAttribute.singleSelectValue.name || "Unnamed",
-                        value: singleAttribute.singleSelectValue.id
+                        value: singleAttribute.singleSelectValue.id as string
                     }
                 }
             case "ShotMultiSelectAttributeDTO":
@@ -144,7 +144,7 @@ export abstract class ShotAttributeParser {
                     multiSelectValue: multiAttribute.multiSelectValue.map(
                         (option) => ({
                             label: option?.name || "Unnamed",
-                            value: option?.id || ""
+                            value: (option?.id as string) || ""
                         })
                     )
                 }

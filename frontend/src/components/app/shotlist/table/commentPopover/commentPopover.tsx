@@ -86,7 +86,7 @@ const CommentPopover = forwardRef<CommentPopoverRef, CommentPopoverProps>(({
         if(!newestValidComment || !viewTime) return
 
         if(
-            new Date(newestValidComment?.createdAt).getTime() > viewTime
+            new Date(newestValidComment?.createdAt as string).getTime() > viewTime
         ){
             setBadgeVisible(true)
         }

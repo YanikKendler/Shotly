@@ -216,11 +216,11 @@ export default function GeneralTab({
 
             <div className="details">
                 <p>
-                    Created at: <b>{wuTime.toDateTimeString(shotlist.createdAt)}</b>
+                    Created at: <b>{wuTime.toDateTimeString(shotlist.createdAt as string)}</b>
                     {" by: "}
                     <SimpleTooltip text={shotlist.owner?.email || "Unknown email"}><b>{shotlist.owner?.name}</b></SimpleTooltip>
                 </p>
-                <p>Last edited at: <b>{wuTime.toDateTimeString(shotlist.editedAt) || "Unknown"}</b></p>
+                <p>Last edited at: <b>{wuTime.toDateTimeString(shotlist.editedAt as string) || "Unknown"}</b></p>
                 <p><b>{shotlist.sceneCount}</b> scene{shotlist.sceneCount == 1 ? "" : "s"} • <b>{shotlist.shotCount}</b> shot{shotlist.shotCount == 1 ? "" : "s"}</p>
                 {
                     shotlist.template ?

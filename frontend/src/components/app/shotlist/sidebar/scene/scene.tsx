@@ -238,7 +238,7 @@ const Scene = forwardRef<SidebarSceneRef, SidebarSceneProps>(({
                         </p> :
                         sceneAttributes.map((attr, index) => (
                             <SceneAttribute
-                                key={attr.id}
+                                key={attr.id as number}
                                 attribute={attr}
                                 attributeUpdated={(attribute: AnySceneAttribute) => {
                                     let newAttributes = [...sceneAttributes]

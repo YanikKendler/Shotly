@@ -99,7 +99,7 @@ export default function SceneAttributeTemplate({attributeTemplate, onDelete}: { 
             title: "Successfully deleted attribute template",
         })
 
-        onDelete(attribute.id)
+        onDelete(attribute.id as number)
     }
 
     const createSelectOption = async () => {
@@ -238,7 +238,7 @@ export default function SceneAttributeTemplate({attributeTemplate, onDelete}: { 
                         <Popover.Content className="popoverContent editAttributeOptionTemplatesPopup" sideOffset={5}
                                          align={"start"}>
                             {((attribute as SceneSingleOrMultiSelectAttributeTemplate).options as SceneSelectAttributeOptionTemplate[])?.map((option, index) => (
-                                <div className="option" key={option?.id}>
+                                <div className="option" key={option?.id as number}>
                                     <p>{index + 1}</p>
                                     <input
                                         type="text"
@@ -246,7 +246,7 @@ export default function SceneAttributeTemplate({attributeTemplate, onDelete}: { 
                                         placeholder="Option name"
                                         onInput={(event) => debouncedUpdateOptionName(option.id, event.currentTarget.value)}
                                     />
-                                    <button className="bad" onClick={() => deleteSelectOption(option.id)}>
+                                    <button className="bad" onClick={() => deleteSelectOption(option.id as number)}>
                                         <Trash size={16}/>
                                     </button>
                                 </div>

@@ -99,7 +99,7 @@ export default function ShotAttributeTemplate({attributeTemplate, onDelete}: { a
             title: "Successfully deleted attribute template.",
         })
 
-        onDelete(attribute.id)
+        onDelete(attribute.id as number)
     }
 
     const createSelectOption = async () => {
@@ -238,7 +238,7 @@ export default function ShotAttributeTemplate({attributeTemplate, onDelete}: { a
                         <Popover.Content className="popoverContent editAttributeOptionTemplatesPopup" sideOffset={5}
                                          align={"start"}>
                             {((attribute as ShotSingleOrMultiSelectAttributeTemplate).options as ShotSelectAttributeOptionTemplate[])?.map((option, index) => (
-                                <div className="option" key={option?.id}>
+                                <div className="option" key={option?.id as number}>
                                     <p>{index + 1}</p>
                                     <TextField
                                         defaultValue={option?.name || ""}
@@ -246,7 +246,7 @@ export default function ShotAttributeTemplate({attributeTemplate, onDelete}: { a
                                         valueChange={(value) => debouncedUpdateOptionName(option.id, value)}
                                         debounceValueChange={true}
                                     />
-                                    <button className="bad" onClick={() => deleteSelectOption(option.id)}>
+                                    <button className="bad" onClick={() => deleteSelectOption(option.id as number)}>
                                         <Trash size={16}/>
                                     </button>
                                 </div>

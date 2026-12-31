@@ -581,45 +581,56 @@ const SheetManager = forwardRef<SheetManagerRef, SheetManagerProps>(({
             }
 
             const currentAttributes = s.attributes as AnyShotAttribute[] || []
-            currentAttributes.map(a => {
+            const newAttributes = currentAttributes.map(a => {
                 if(a.id != attributeId)
                     return a
 
                 switch (a.__typename) {
                     case "ShotTextAttributeDTO":
                         const textAttribute = a as ShotTextAttributeDto
-                        textAttribute.textValue = inputValue.textValue
-                        return textAttribute
+                        return {
+                            ...textAttribute,
+                            textValue: inputValue.textValue
+                        }
                     case "ShotSingleSelectAttributeDTO":
                         const singleSelectAttribute = a as ShotSingleSelectAttributeDto
                         if(!inputValue.singleSelectValue){
-                            singleSelectAttribute.singleSelectValue = null
-                            return singleSelectAttribute
+                            return {
+                                ...singleSelectAttribute,
+                                singleSelectValue: null
+                            }
                         }
 
-                        singleSelectAttribute.singleSelectValue = {
-                            id: inputValue.singleSelectValue.value,
-                            name: inputValue.singleSelectValue.label
+                        return {
+                            ...singleSelectAttribute,
+                            singleSelectValue: {
+                                id: inputValue.singleSelectValue.value,
+                                name: inputValue.singleSelectValue.label
+                            }
                         }
-
-                        return singleSelectAttribute
                     case "ShotMultiSelectAttributeDTO":
                         const multiSelectAttribute = a as ShotMultiSelectAttributeDto
                         if(!inputValue.multiSelectValue){
-                            multiSelectAttribute.multiSelectValue = null
-                            return multiSelectAttribute
+                            return {
+                                ...multiSelectAttribute,
+                                multiSelectValue: null
+                            }
                         }
 
-                        multiSelectAttribute.multiSelectValue = inputValue.multiSelectValue.map(msv => ({
-                            id: msv.value,
-                            name: msv.label
-                        }))
-
-                        return multiSelectAttribute
+                        return {
+                            ...multiSelectAttribute,
+                            multiSelectValue: inputValue.multiSelectValue.map(msv => ({
+                                id: msv.value,
+                                name: msv.label
+                            }))
+                        }
                 }
                 return a
             })
-            return s
+            return {
+                ...s,
+                attributes: newAttributes
+            }
         })
         updateShotCache(newShots, sceneId)
     }
@@ -734,7 +745,7 @@ const SheetManager = forwardRef<SheetManagerRef, SheetManagerProps>(({
                     >
                         {(shot.attributes as AnyShotAttribute[]).map((attribute: AnyShotAttribute, column: number) => (
                             <ValueCell
-                                key={attribute.id}
+                                key={attribute.id as number}
                                 attribute={attribute}
                                 row={row}
                                 column={column}
@@ -746,7 +757,7 @@ const SheetManager = forwardRef<SheetManagerRef, SheetManagerProps>(({
                                     }
                                 }}
                                 isReadOnly={isReadOnly}
-                                onValueChange={(value) => updateShotCacheShotAttributeValue(value, attribute.id, shot.id || "")}
+                                onValueChange={(value) => updateShotCacheShotAttributeValue(value, attribute.id as number, shot.id || "")}
                             />
                         ))}
                     </Row>
@@ -758,7 +769,7 @@ const SheetManager = forwardRef<SheetManagerRef, SheetManagerProps>(({
 
                 {shotAttributeDefinitions?.map((definition) => {
                     return (
-                        <LoaderCell key={definition.id}/>
+                        <LoaderCell key={definition.id as number}/>
                     )
                 })}
             </div>
@@ -773,7 +784,7 @@ const SheetManager = forwardRef<SheetManagerRef, SheetManagerProps>(({
                             <CreatorCell
                                 shotAttributeDefinition={definition}
                                 createShot={() => createShot(index)}
-                                key={definition.id}
+                                key={definition.id as number}
                             />
                         )
                     })}

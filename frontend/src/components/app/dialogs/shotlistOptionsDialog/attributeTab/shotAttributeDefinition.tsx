@@ -115,7 +115,7 @@ export default function ShotAttributeDefinition({attributeDefinition, onDelete, 
         }
 
         successNotification({title: "Attribute definition deleted successfully"})
-        onDelete(definition.id)
+        onDelete(definition.id as number)
     }
 
     const createSelectOption = async () => {
@@ -270,7 +270,7 @@ export default function ShotAttributeDefinition({attributeDefinition, onDelete, 
                     <Popover.Portal>
                         <Popover.Content className="popoverContent editAttributeOptionsPopup" sideOffset={5} align={"start"}>
                             {((definition as ShotSingleSelectAttributeDefinitionDto).options as ShotSelectAttributeOptionDefinition[])?.map((option, index) => (
-                                <div className={`option ${deletingOptionIds.includes(option.id) && "deleting"}`} key={option.id}>
+                                <div className={`option ${deletingOptionIds.includes(option.id as number) && "deleting"}`} key={option.id as number}>
                                     <p>{index + 1}</p>
                                     <input
                                         type="text"
@@ -278,7 +278,7 @@ export default function ShotAttributeDefinition({attributeDefinition, onDelete, 
                                         placeholder="Option name"
                                         onInput={(event) => debouncedUpdateOptionName(option.id, event.currentTarget.value)}
                                     />
-                                    <button className="bad" onClick={() => deleteSelectOption(option.id)}><Trash size={18}/></button>
+                                    <button className="bad" onClick={() => deleteSelectOption(option.id as number)}><Trash size={18}/></button>
                                 </div>
                             ))}
                             <div className={"option"} ref={creationLoaderRef} style={{display: "none"}}>

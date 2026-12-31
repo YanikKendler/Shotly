@@ -90,7 +90,7 @@ const CellTextInput = forwardRef<CellInputRef, CellTextInputProps>(
         }
 
         setTextValue(cleaned)
-        updateAttribute(attribute.id, { textValue: cleaned })
+        updateAttribute(attribute.id as number, { textValue: cleaned })
     }
 
     //AI generated

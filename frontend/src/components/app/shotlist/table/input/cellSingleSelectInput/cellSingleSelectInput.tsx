@@ -36,7 +36,7 @@ const CellSingleSelectInput = forwardRef<CellInputRef, CellSingleSelectInputProp
         if(attribute.singleSelectValue === null) return
         setSingleSelectValue({
             label: attribute.singleSelectValue?.name || "",
-            value: attribute.singleSelectValue?.id || "",
+            value: (attribute.singleSelectValue?.id as string) || "",
         })
     }, [])
 
@@ -60,7 +60,7 @@ const CellSingleSelectInput = forwardRef<CellInputRef, CellSingleSelectInputProp
 
     const updateSingleSelectValue = (value: SelectOption | null) => {
         setSingleSelectValue(value || undefined)
-        updateAttribute(attribute.id, {singleSelectValue: value})
+        updateAttribute(attribute.id as number, {singleSelectValue: value})
     }
 
     const createOption = async (inputValue: string) => {
@@ -93,12 +93,12 @@ const CellSingleSelectInput = forwardRef<CellInputRef, CellSingleSelectInputProp
 
         const newOption = {
             label: data.createShotSelectAttributeOption.name,
-            value: data.createShotSelectAttributeOption.id
+            value: data.createShotSelectAttributeOption.id as string
         }
 
         updateSingleSelectValue(newOption)
 
-        shotlistContext.addShotSelectOption(attribute.definition?.id, newOption)
+        shotlistContext.addShotSelectOption(attribute.definition?.id as number, newOption)
 
         shotlistContext.setSaveState("createShotSingleSelectOption", "saved")
     }
@@ -108,9 +108,9 @@ const CellSingleSelectInput = forwardRef<CellInputRef, CellSingleSelectInputProp
             className="cellInput"
         >
             <AttributeValueSelect
-                definitionId={attribute.definition?.id}
+                definitionId={attribute.definition?.id as number}
                 isMulti={false}
-                options={shotlistContext.getShotSelectOption(attribute.definition?.id)}
+                options={shotlistContext.getShotSelectOption(attribute.definition?.id as number)}
                 loadOptions={shotlistContext.loadShotSelectOptions}
                 onChange={(newValue) => updateSingleSelectValue(newValue as SelectOption)}
                 onCreate={createOption}

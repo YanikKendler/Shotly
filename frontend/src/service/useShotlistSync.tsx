@@ -298,7 +298,7 @@ export function useShotlistSync({
         variables: { shotlistId, userId: appContext.currentUser?.id },
         shouldResubscribe: true,
         onData: ({ data }) => {
-            const updateDTO = data.data.shotlistUpdates
+            const updateDTO = (data.data as { shotlistUpdates?: ShotlistUpdateDto })?.shotlistUpdates
 
             if (updateDTO) {
                 processUpdate(updateDTO)
@@ -353,8 +353,8 @@ export function useShotlistSync({
                 // (avoid desyncs due to delayed messages)
                 if(
                     !userId ||
-                    (new Date(presentCollaborators?.get(userId)?.joinedAt)?.getTime() || Infinity)
-                    < new Date(updateDTO.timestamp).getTime()
+                    (new Date(presentCollaborators?.get(userId)?.joinedAt as string)?.getTime() || Infinity)
+                    < new Date(updateDTO.timestamp as string).getTime()
                 ) {
                     return
                 }
@@ -522,10 +522,10 @@ export function useShotlistSync({
     const updateShotAttribute = (payload: ShotAttributePayload)=> {
         if(!sheetManagerRef.current || !payload.attribute || !payload.shotId || !payload.sceneId) return
 
-        const sheetCellRef = sheetManagerRef.current.findCellRef(payload.attribute.id)
+        const sheetCellRef = sheetManagerRef.current.findCellRef(payload.attribute.id as number)
 
         const valueCollection = ShotAttributeParser.toValueCollection(payload.attribute)
-        sheetManagerRef.current.updateShotCacheShotAttributeValue(valueCollection, payload.attribute.id, payload.shotId, payload.sceneId)
+        sheetManagerRef.current.updateShotCacheShotAttributeValue(valueCollection, payload.attribute.id as number, payload.shotId, payload.sceneId)
 
         if(payload.sceneId == selectedScene?.id) {
             sheetCellRef?.setReadOnlyValue(ShotAttributeParser.toValueString(payload.attribute, false))
@@ -601,7 +601,7 @@ export function useShotlistSync({
     const updateSceneAttribute = (payload: SceneAttributePayload)=> {
         if(!payload.attribute) return
 
-        const attributeRef = sceneListRef?.current?.findAttribute(payload.attribute.id)
+        const attributeRef = sceneListRef?.current?.findAttribute(payload.attribute.id as number)
 
         attributeRef?.setReadOnlyValue(SceneAttributeParser.toValueString(payload.attribute, false))
         attributeRef?.setValue(SceneAttributeParser.toMultiTypeValue(payload.attribute))
@@ -629,10 +629,10 @@ export function useShotlistSync({
         if(!payload.optionDefinition) return
 
         addShotSelectOption(
-            payload.optionDefinition.shotAttributeDefinition?.id,
+            payload.optionDefinition.shotAttributeDefinition?.id as number,
             {
                 label: payload.optionDefinition.name || "Unnamed",
-                value: payload.optionDefinition.id
+                value: payload.optionDefinition.id as string
             }
         )
     }
@@ -641,10 +641,10 @@ export function useShotlistSync({
         if(!payload.optionDefinition) return
 
         addSceneSelectOption(
-            payload.optionDefinition.sceneAttributeDefinition?.id,
+            payload.optionDefinition.sceneAttributeDefinition?.id as number,
             {
                 label: payload.optionDefinition.name || "Unnamed",
-                value: payload.optionDefinition.id
+                value: payload.optionDefinition.id as string
             }
         )
     }
@@ -767,13 +767,13 @@ export function useShotlistSync({
 
             if (currentlySelected != updateDTO.payload) {
                 sceneListRef?.current
-                    ?.findAttribute(currentlySelected?.attributeId ?? -1)
+                    ?.findAttribute((currentlySelected?.attributeId as number) ?? -1)
                     ?.removeCollaboratorHighlight(updateDTO.userId)
             }
         }
 
         sceneListRef?.current
-            ?.findAttribute(updateDTO.payload?.attributeId ?? -1)
+            ?.findAttribute((updateDTO.payload?.attributeId as number) ?? -1)
             ?.setCollaboratorHighlight(updateDTO.userId)
 
         collaboratorSelectedSceneAttribute.current.set(updateDTO.userId, updateDTO.payload)

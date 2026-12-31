@@ -74,7 +74,7 @@ const SceneAttribute = forwardRef<SceneAttributeRef, SceneAttributeProps>(({
             }
         },
         setReadOnlyValue: setReadOnlyValue,
-        id: attribute.id,
+        id: attribute.id as number,
         setCollaboratorHighlight(userId: string){
             if(attribute)
                 setIsBlockedByCollaborator(true)
@@ -138,7 +138,7 @@ const SceneAttribute = forwardRef<SceneAttributeRef, SceneAttributeProps>(({
                 if(single.singleSelectValue === null) return
                 setSingleSelectValue({
                     label: single.singleSelectValue?.name || "",
-                    value: single.singleSelectValue?.id || "",
+                    value: (single.singleSelectValue?.id as string) || "",
                 })
                 break
             case "SceneMultiSelectAttributeDTO":
@@ -148,7 +148,7 @@ const SceneAttribute = forwardRef<SceneAttributeRef, SceneAttributeProps>(({
                     (option) => {
                         return {
                             label: option?.name || "",
-                            value: option?.id || "",
+                            value: (option?.id as string) || "",
                         }
                     }
                 ))
@@ -200,7 +200,7 @@ const SceneAttribute = forwardRef<SceneAttributeRef, SceneAttributeProps>(({
 
         const newOption = {
             label: result.data.createSceneSelectAttributeOption.name,
-            value: result.data.createSceneSelectAttributeOption.id
+            value: result.data.createSceneSelectAttributeOption.id as string
         }
 
         if (attribute.__typename == "SceneSingleSelectAttributeDTO")
@@ -211,7 +211,7 @@ const SceneAttribute = forwardRef<SceneAttributeRef, SceneAttributeProps>(({
                 newOption
             ])
 
-        shotlistContext.addSceneSelectOption(attribute.definition?.id, newOption)
+        shotlistContext.addSceneSelectOption(attribute.definition?.id as number, newOption)
         shotlistContext.setSaveState("createSceneAttributeOption", "saved")
     }
 
@@ -309,9 +309,9 @@ const SceneAttribute = forwardRef<SceneAttributeRef, SceneAttributeProps>(({
                 content = (
                     <>
                         <AttributeValueSelect
-                            definitionId={attribute.definition?.id}
+                            definitionId={attribute.definition?.id as number}
                             isMulti={false}
-                            options={shotlistContext.getSceneSelectOption(attribute.definition?.id)}
+                            options={shotlistContext.getSceneSelectOption(attribute.definition?.id as number)}
                             loadOptions={shotlistContext.loadSceneSelectOptions}
                             onChange={(newValue) => updateSingleSelectValue(newValue as SelectOption)}
                             onCreate={createOption}
@@ -337,9 +337,9 @@ const SceneAttribute = forwardRef<SceneAttributeRef, SceneAttributeProps>(({
                 content = (
                     <>
                         <AttributeValueSelect
-                            definitionId={attribute.definition?.id}
+                            definitionId={attribute.definition?.id as number}
                             isMulti={true}
-                            options={shotlistContext.getSceneSelectOption(attribute.definition?.id)}
+                            options={shotlistContext.getSceneSelectOption(attribute.definition?.id as number)}
                             loadOptions={shotlistContext.loadSceneSelectOptions}
                             onChange={(newValue) => updateMultiSelectValue(newValue as SelectOption[])}
                             onCreate={createOption}
@@ -398,7 +398,7 @@ const SceneAttribute = forwardRef<SceneAttributeRef, SceneAttributeProps>(({
     return <div
         className={`sceneAttribute ${isBlockedByCollaborator && "collaboratorHighlight"}`}
         onFocus={() => {
-            shotlistContext.setFocusedSceneAttributeId(attribute.id)
+            shotlistContext.setFocusedSceneAttributeId(attribute.id as number)
         }}
         onBlur={() => {
             setTimeout(() => {

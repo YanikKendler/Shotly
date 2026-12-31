@@ -305,14 +305,14 @@ export default function AttributeTab(
                                 onDragEnd={handleSceneAttributeDefinitionDragEnd}
                             >
                                 <SortableContext
-                                    items={sceneAttributeDefinitions?.map(def => def.id) || []}
+                                    items={sceneAttributeDefinitions?.map(def => def.id as number) || []}
                                     strategy={verticalListSortingStrategy}
                                 >
                                     <div className="definitions">
                                         {sceneAttributeDefinitions?.map((attribute) => (
                                             <SceneAttributeDefinition
                                                 attributeDefinition={attribute}
-                                                key={attribute.id}
+                                                key={attribute.id as number}
                                                 onDelete={removeSceneAttributeDefinition}
                                                 dataChanged={dataChanged}
                                             />
@@ -369,14 +369,14 @@ export default function AttributeTab(
                                 onDragEnd={handleShotAttributeDefinitionDragEnd}
                             >
                                 <SortableContext
-                                    items={shotAttributeDefinitions?.map(def => def.id) || []}
+                                    items={shotAttributeDefinitions?.map(def => def.id as number) || []}
                                     strategy={verticalListSortingStrategy}
                                 >
                                     <div className="definitions">
                                         {shotAttributeDefinitions?.map((attribute) => (
                                             <ShotAttributeDefinition
                                                 attributeDefinition={attribute}
-                                                key={attribute.id}
+                                                key={attribute.id as number}
                                                 onDelete={removeShotAttributeDefinition}
                                                 dataChanged={dataChanged}
                                             />

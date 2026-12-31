@@ -1073,12 +1073,12 @@ export default function ExportTab(
                     const options = (definition.options as SceneSelectAttributeOptionDefinition[])
                         ?.map(option =>
                             ({
-                                value: option.id.toString(),
+                                value: (option.id as number).toString(),
                                 label: option.name || "Unnamed",
                             })
                         ) || []
 
-                    return (<Fragment key={definition.id}>
+                    return (<Fragment key={definition.id as number}>
                         <ExportFilter
                             filter={filter}
                             Icon={Icon}
@@ -1086,10 +1086,10 @@ export default function ExportTab(
                             isMulti={SceneAttributeDefinitionParser.isMulti(definition)}
                             options={options}
                             onChange={newValue => {
-                                setSceneFilterValue(definition.id, newValue)
+                                setSceneFilterValue(definition.id as number, newValue)
                             }}
-                            onRemove={() => removeSceneFilter(definition.id)}
-                            onToggleMethod={() => toggleSceneFilterMethod(definition.id)}
+                            onRemove={() => removeSceneFilter(definition.id as number)}
+                            onToggleMethod={() => toggleSceneFilterMethod(definition.id as number)}
                         />
                         {customSceneFilters.length > index+1 && <p className="combinationInfo">and</p>}
                     </Fragment>)
@@ -1108,10 +1108,10 @@ export default function ExportTab(
                     const Icon = ShotAttributeDefinitionParser.toIcon(definition)
                     const options = (definition.options as ShotSelectAttributeOptionDefinition[])
                         ?.map(option =>
-                            ({value: option.id.toString(), label: option.name || "Unnamed"})
+                            ({value: (option.id as number).toString(), label: option.name || "Unnamed"})
                         ) || []
 
-                    return (<Fragment key={definition.id}>
+                    return (<Fragment key={definition.id as number}>
                         <ExportFilter
                             filter={filter}
                             Icon={Icon}
@@ -1119,10 +1119,10 @@ export default function ExportTab(
                             isMulti={ShotAttributeDefinitionParser.isMulti(definition)}
                             options={options}
                             onChange={newValue => {
-                                setShotFilterValue(definition.id, newValue)
+                                setShotFilterValue(definition.id as number, newValue)
                             }}
-                            onRemove={() => removeShotFilter(definition.id)}
-                            onToggleMethod={() => toggleShotFilterMethod(definition.id)}
+                            onRemove={() => removeShotFilter(definition.id as number)}
+                            onToggleMethod={() => toggleShotFilterMethod(definition.id as number)}
                         />
                         {customShotFilters.length > index+1 && <p className="combinationInfo">and</p>}
                     </Fragment>)
@@ -1141,7 +1141,7 @@ export default function ExportTab(
                     if(!definition) return null
 
                     return <ExportSort
-                        key={definition.id}
+                        key={definition.id as number}
                         name={definition.name || "Unnamed"}
                         order={sort.order}
                         onRemove={() => removeSceneSort(sort.definitionId)}
@@ -1160,7 +1160,7 @@ export default function ExportTab(
                     if(!definition) return null
 
                     return <ExportSort
-                        key={definition.id}
+                        key={definition.id as number}
                         name={definition.name || "Unnamed"}
                         order={sort.order}
                         onRemove={() => removeShotSort(sort.definitionId)}

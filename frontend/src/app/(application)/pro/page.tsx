@@ -48,7 +48,7 @@ export default function Pro(){
                 <p>Since you are a student living off student money and stuff :D</p>
                 <p>Lets hope you are not american.. then you would be living off student debt :(</p>
                 <br/>
-                <p>Your pro subscription will be revoked after {wuTime.toDateString(appContext.currentUser.revokeProAfter) || "unknown"}.</p>
+                <p>Your pro subscription will be revoked after {wuTime.toDateString(appContext.currentUser.revokeProAfter as string) || "unknown"}.</p>
 
                 <div className="buttons">
                     <Link className={"filled"} href={"/dashboard"}>My Dashboard</Link>
@@ -64,7 +64,7 @@ export default function Pro(){
                 <br/>
                 {
                     appContext.currentUser.revokeProAfter &&
-                    <p>Your pro subscription will be revoked after {wuTime.toDateString(appContext.currentUser.revokeProAfter) || "unknown"}.</p>
+                    <p>Your pro subscription will be revoked after {wuTime.toDateString(appContext.currentUser.revokeProAfter as string) || "unknown"}.</p>
                 }
 
                 <div className="buttons">

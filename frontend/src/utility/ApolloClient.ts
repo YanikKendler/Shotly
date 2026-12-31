@@ -4,7 +4,7 @@ import type {ApolloClient as BaseApolloClient} from "@apollo/client";
 import {useApolloClient as useBaseApolloClient} from "@apollo/client/react";
 import type {ApolloQueryResult} from "@/utility/ApolloTypes";
 
-export type AppApolloClient = Omit<BaseApolloClient<any>, "query" | "mutate"> & {
+export type AppApolloClient = Omit<BaseApolloClient, "query" | "mutate"> & {
     query<TData = any, TVariables = any>(options: any): Promise<ApolloQueryResult<TData>>;
     mutate<TData = any, TVariables = any>(options: any): Promise<ApolloQueryResult<TData>>;
 };
@@ -34,21 +34,21 @@ function normalizeResult<TData>(result: any): ApolloQueryResult<TData> {
     };
 }
 
-export function wrapApolloClient(client: BaseApolloClient<any>): AppApolloClient {
+export function wrapApolloClient(client: BaseApolloClient): AppApolloClient {
     return new Proxy(client, {
         get(target, prop, receiver) {
             if (prop === "query") {
-                return async (options: any) => normalizeResult(await target.query(options));
+                return async (options: any) => normalizeResult(await (target as any).query(options));
             }
 
             if (prop === "mutate") {
-                return async (options: any) => normalizeResult(await target.mutate(options));
+                return async (options: any) => normalizeResult(await (target as any).mutate(options));
             }
 
             const value = Reflect.get(target, prop, receiver);
             return typeof value === "function" ? value.bind(target) : value;
         },
-    }) as AppApolloClient;
+    }) as unknown as AppApolloClient;
 }
 
 export function useApolloClient(): AppApolloClient {
