@@ -13,7 +13,7 @@ const nextConfig = {
         }),
     },
     cacheComponents: true,
-    partialPrefetching: true,
+    partialPrefetching: false,
     devIndicators: false
 }
 

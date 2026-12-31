@@ -1,11 +1,32 @@
 {
-  "version": 1,
   "skills": {
     "apollo-client": {
-      "source": "apollographql/skills",
-      "sourceType": "github",
+      "computedHash": "6b6c1f7aaf200477970e397920366de87d9120836b6ddb0461d4f48b106c9c2e",
       "skillPath": "skills/apollo-client/SKILL.md",
-      "computedHash": "8ed0af80d00a7a41ce838a39979e18dfe66193a9a5c2b5ac66e70bec1f6a16a1"
+      "source": "apollographql/skills",
+      "sourceType": "github"
+    },
+    "next-cache-components-adoption": {
+      "commit": "bb76135c102b581f3ca4aa07cef0047b71cf727e",
+      "computedHash": "faf158a901777faa978d0999ee785a6579ee22eea2f43447962d0b53ff183b14",
+      "skillPath": "skills/next-cache-components-adoption/SKILL.md",
+      "source": "vercel/next.js",
+      "sourceType": "github"
+    },
+    "next-dev-loop": {
+      "commit": "bb76135c102b581f3ca4aa07cef0047b71cf727e",
+      "computedHash": "6a6adc024e1ce774c17c01dfdf59a3495c52a30d46e8ce0e7d9a3e24ec1108bd",
+      "skillPath": "skills/next-dev-loop/SKILL.md",
+      "source": "vercel/next.js",
+      "sourceType": "github"
+    },
+    "next-partial-prefetching-adoption": {
+      "commit": "bb76135c102b581f3ca4aa07cef0047b71cf727e",
+      "computedHash": "1a94ef23cbb2966e1745b57a9034f6d8efb22ff01f111ca096ad023b26b862e3",
+      "skillPath": "skills/next-partial-prefetching-adoption/SKILL.md",
+      "source": "vercel/next.js",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

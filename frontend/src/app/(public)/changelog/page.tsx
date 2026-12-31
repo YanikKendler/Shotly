@@ -4,11 +4,6 @@ import {marked} from "marked"
 import Utils from "@/utility/Utils"
 import {wuTime} from "@yanikkendler/web-utils"
 
-// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
-// Remove this opt-out after verifying the segment passes validation without it.
-// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
-export const instant = false;
-
 export default function freeForStudents(){
     return (
         <SimplePage>
