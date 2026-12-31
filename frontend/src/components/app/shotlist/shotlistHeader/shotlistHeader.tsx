@@ -1,7 +1,7 @@
 import {Query, ShotAttributeDefinitionBase} from "../../../../../lib/graphql/generated"
 import React, {RefObject} from "react"
 import Skeleton from "react-loading-skeleton"
-import {ApolloQueryResult} from "@apollo/client"
+import {ApolloQueryResult} from "@/utility/ApolloTypes"
 import {
     ShotlistOptionsDialogMainPage, ShotlistOptionsDialogPages,
 } from "@/components/app/dialogs/shotlistOptionsDialog/shotlistOptionsDialoge"

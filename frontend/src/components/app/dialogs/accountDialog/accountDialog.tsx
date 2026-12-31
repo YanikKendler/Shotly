@@ -2,7 +2,7 @@
 
 import React, {useContext, useEffect, useRef, useState} from 'react';
 import "./accountDialog.scss"
-import {useApolloClient} from "@apollo/client"
+import {useApolloClient} from "@/utility/ApolloClient"
 import gql from "graphql-tag"
 import {
     BookText,

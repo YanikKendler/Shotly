@@ -2,7 +2,8 @@
 
 import gql from "graphql-tag"
 import React, {useEffect, useRef, useState} from "react"
-import {ApolloQueryResult, useApolloClient} from "@apollo/client"
+import {ApolloQueryResult} from "@/utility/ApolloTypes"
+import {useApolloClient} from "@/utility/ApolloClient"
 import {
     CollaborationType, PresentCollaborator,
     Query,

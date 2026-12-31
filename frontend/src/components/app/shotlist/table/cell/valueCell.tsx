@@ -13,7 +13,7 @@ import {
     ShotTextAttributeDto, UserMinimalDto
 } from "../../../../../../lib/graphql/generated"
 import gql from "graphql-tag"
-import {useApolloClient} from "@apollo/client"
+import {useApolloClient} from "@/utility/ApolloClient"
 import {wuGeneral} from "@yanikkendler/web-utils"
 import CellBase from "@/components/app/shotlist/table/cell/cellBase"
 import SimpleTooltip from "@/components/basic/tooltip/simpleTooltip"

@@ -2,7 +2,8 @@ import NavigationItem from "@/components/app/navigation/navigationItem";
 import {Columns3Cog, Download, List, NotepadText, Settings, Users} from "lucide-react";
 import SceneList, {SceneListRef} from "../sceneList/sceneList";
 import Skeleton from "react-loading-skeleton"
-import {ApolloQueryResult, useApolloClient} from "@apollo/client"
+import {ApolloQueryResult} from "@/utility/ApolloTypes"
+import {useApolloClient} from "@/utility/ApolloClient"
 import {Query, UserMinimalDto} from "../../../../../../lib/graphql/generated"
 import {
     ShotlistOptionsDialogMainPage,

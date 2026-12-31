@@ -10,7 +10,7 @@ import {wuConstants} from "@yanikkendler/web-utils"
 import MarkdownEditor, {MarkdownEditorRef} from "@/components/basic/markdownEditor/markdownEditor"
 import gql from "graphql-tag"
 import {errorNotification, successNotification} from "@/service/NotificationService"
-import {useApolloClient} from "@apollo/client"
+import {useApolloClient} from "@/utility/ApolloClient"
 import {AppContext} from "@/context/AppContext"
 
 export interface CommentRef {

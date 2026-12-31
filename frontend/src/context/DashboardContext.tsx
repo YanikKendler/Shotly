@@ -1,7 +1,7 @@
 "use client";
 
 import React, {createContext} from "react"
-import {ApolloQueryResult} from "@apollo/client"
+import {ApolloQueryResult} from "@/utility/ApolloTypes"
 import {Query} from "../../lib/graphql/generated"
 import Utils from "@/utility/Utils"
 

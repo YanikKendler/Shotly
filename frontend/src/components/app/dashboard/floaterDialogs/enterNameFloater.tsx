@@ -3,7 +3,7 @@ import {useState} from "react"
 import {wuConstants} from "@yanikkendler/web-utils/dist"
 import gql from "graphql-tag"
 import {errorNotification} from "@/service/NotificationService"
-import {useApolloClient} from "@apollo/client"
+import {useApolloClient} from "@/utility/ApolloClient"
 
 export default function EnterNameFloater({
     hideFloater

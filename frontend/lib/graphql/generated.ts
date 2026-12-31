@@ -3,7 +3,8 @@ type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
 /** Internal type. DO NOT USE DIRECTLY. */
 export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import { gql } from '@apollo/client';
-import * as Apollo from '@apollo/client';
+import * as ApolloReactCommon from './ApolloCompat';
+import * as ApolloReactHooks from './ApolloCompat';
 export type Maybe<T> = T | null;
 export type InputMaybe<T> = Maybe<T>;
 const defaultOptions = {} as const;
@@ -1438,14 +1439,6 @@ export type ArchiveQueryVariables = Exact<{ [key: string]: never; }>;
 
 export type ArchiveQuery = { archivedShotlists: { personal: Array<{ id: string | null, name: string | null, sceneCount: number | null, shotCount: number | null, editedAt: unknown, owner: { name: string | null, email: string | null } | null } | null> | null, shared: Array<{ id: string | null, name: string | null, sceneCount: number | null, shotCount: number | null, editedAt: unknown, owner: { name: string | null, email: string | null } | null } | null> | null } | null };
 
-export type HomeQueryVariables = Exact<{
-  loadShotlists: boolean;
-  loadTemplates: boolean;
-}>;
-
-
-export type HomeQuery = { shotlists?: { personal: Array<{ id: string | null, name: string | null, sceneCount: number | null, shotCount: number | null, editedAt: unknown, owner: { name: string | null, email: string | null } | null } | null> | null, shared: Array<{ id: string | null, name: string | null, sceneCount: number | null, shotCount: number | null, editedAt: unknown, owner: { name: string | null, email: string | null } | null } | null> | null } | null, templates?: Array<{ id: string | null, name: string | null, shotAttributeCount: number | null, sceneAttributeCount: number | null, owner: { name: string | null, email: string | null } | null } | null> | null };
-
 export type TemplateQueryVariables = Exact<{
   id: string;
 }>;
@@ -2380,100 +2373,25 @@ export const ArchiveDocument = gql`
  *   },
  * });
  */
-export function useArchiveQuery(baseOptions?: Apollo.QueryHookOptions<ArchiveQuery, ArchiveQueryVariables>) {
+export function useArchiveQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<ArchiveQuery, ArchiveQueryVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useQuery<ArchiveQuery, ArchiveQueryVariables>(ArchiveDocument, options);
+        return ApolloReactHooks.useQuery<ArchiveQuery, ArchiveQueryVariables>(ArchiveDocument, options);
       }
-export function useArchiveLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<ArchiveQuery, ArchiveQueryVariables>) {
+export function useArchiveLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<ArchiveQuery, ArchiveQueryVariables>) {
           const options = {...defaultOptions, ...baseOptions}
-          return Apollo.useLazyQuery<ArchiveQuery, ArchiveQueryVariables>(ArchiveDocument, options);
+          return ApolloReactHooks.useLazyQuery<ArchiveQuery, ArchiveQueryVariables>(ArchiveDocument, options);
         }
 // @ts-ignore
-export function useArchiveSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<ArchiveQuery, ArchiveQueryVariables>): Apollo.UseSuspenseQueryResult<ArchiveQuery, ArchiveQueryVariables>;
-export function useArchiveSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<ArchiveQuery, ArchiveQueryVariables>): Apollo.UseSuspenseQueryResult<ArchiveQuery | undefined, ArchiveQueryVariables>;
-export function useArchiveSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<ArchiveQuery, ArchiveQueryVariables>) {
-          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return Apollo.useSuspenseQuery<ArchiveQuery, ArchiveQueryVariables>(ArchiveDocument, options);
+export function useArchiveSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<ArchiveQuery, ArchiveQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<ArchiveQuery, ArchiveQueryVariables>;
+export function useArchiveSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<ArchiveQuery, ArchiveQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<ArchiveQuery | undefined, ArchiveQueryVariables>;
+export function useArchiveSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<ArchiveQuery, ArchiveQueryVariables>) {
+          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return ApolloReactHooks.useSuspenseQuery<ArchiveQuery, ArchiveQueryVariables>(ArchiveDocument, options);
         }
 export type ArchiveQueryHookResult = ReturnType<typeof useArchiveQuery>;
 export type ArchiveLazyQueryHookResult = ReturnType<typeof useArchiveLazyQuery>;
 export type ArchiveSuspenseQueryHookResult = ReturnType<typeof useArchiveSuspenseQuery>;
-export type ArchiveQueryResult = Apollo.QueryResult<ArchiveQuery, ArchiveQueryVariables>;
-export const HomeDocument = gql`
-    query home($loadShotlists: Boolean!, $loadTemplates: Boolean!) {
-  shotlists @include(if: $loadShotlists) {
-    personal {
-      id
-      name
-      sceneCount
-      shotCount
-      editedAt
-      owner {
-        name
-        email
-      }
-    }
-    shared {
-      id
-      name
-      sceneCount
-      shotCount
-      editedAt
-      owner {
-        name
-        email
-      }
-    }
-  }
-  templates @include(if: $loadTemplates) {
-    id
-    name
-    shotAttributeCount
-    sceneAttributeCount
-    owner {
-      name
-      email
-    }
-  }
-}
-    `;
-
-/**
- * __useHomeQuery__
- *
- * To run a query within a React component, call `useHomeQuery` and pass it any options that fit your needs.
- * When your component renders, `useHomeQuery` returns an object from Apollo Client that contains loading, error, and data properties
- * you can use to render your UI.
- *
- * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
- *
- * @example
- * const { data, loading, error } = useHomeQuery({
- *   variables: {
- *      loadShotlists: // value for 'loadShotlists'
- *      loadTemplates: // value for 'loadTemplates'
- *   },
- * });
- */
-export function useHomeQuery(baseOptions: Apollo.QueryHookOptions<HomeQuery, HomeQueryVariables> & ({ variables: HomeQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
-        const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useQuery<HomeQuery, HomeQueryVariables>(HomeDocument, options);
-      }
-export function useHomeLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<HomeQuery, HomeQueryVariables>) {
-          const options = {...defaultOptions, ...baseOptions}
-          return Apollo.useLazyQuery<HomeQuery, HomeQueryVariables>(HomeDocument, options);
-        }
-// @ts-ignore
-export function useHomeSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<HomeQuery, HomeQueryVariables>): Apollo.UseSuspenseQueryResult<HomeQuery, HomeQueryVariables>;
-export function useHomeSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<HomeQuery, HomeQueryVariables>): Apollo.UseSuspenseQueryResult<HomeQuery | undefined, HomeQueryVariables>;
-export function useHomeSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<HomeQuery, HomeQueryVariables>) {
-          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return Apollo.useSuspenseQuery<HomeQuery, HomeQueryVariables>(HomeDocument, options);
-        }
-export type HomeQueryHookResult = ReturnType<typeof useHomeQuery>;
-export type HomeLazyQueryHookResult = ReturnType<typeof useHomeLazyQuery>;
-export type HomeSuspenseQueryHookResult = ReturnType<typeof useHomeSuspenseQuery>;
-export type HomeQueryResult = Apollo.QueryResult<HomeQuery, HomeQueryVariables>;
+export type ArchiveQueryResult = ApolloReactCommon.QueryResult<ArchiveQuery, ArchiveQueryVariables>;
 export const TemplateDocument = gql`
     query template($id: String!) {
   template(id: $id) {
@@ -2533,25 +2451,25 @@ export const TemplateDocument = gql`
  *   },
  * });
  */
-export function useTemplateQuery(baseOptions: Apollo.QueryHookOptions<TemplateQuery, TemplateQueryVariables> & ({ variables: TemplateQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+export function useTemplateQuery(baseOptions: ApolloReactHooks.QueryHookOptions<TemplateQuery, TemplateQueryVariables> & ({ variables: TemplateQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useQuery<TemplateQuery, TemplateQueryVariables>(TemplateDocument, options);
+        return ApolloReactHooks.useQuery<TemplateQuery, TemplateQueryVariables>(TemplateDocument, options);
       }
-export function useTemplateLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<TemplateQuery, TemplateQueryVariables>) {
+export function useTemplateLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<TemplateQuery, TemplateQueryVariables>) {
           const options = {...defaultOptions, ...baseOptions}
-          return Apollo.useLazyQuery<TemplateQuery, TemplateQueryVariables>(TemplateDocument, options);
+          return ApolloReactHooks.useLazyQuery<TemplateQuery, TemplateQueryVariables>(TemplateDocument, options);
         }
 // @ts-ignore
-export function useTemplateSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<TemplateQuery, TemplateQueryVariables>): Apollo.UseSuspenseQueryResult<TemplateQuery, TemplateQueryVariables>;
-export function useTemplateSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<TemplateQuery, TemplateQueryVariables>): Apollo.UseSuspenseQueryResult<TemplateQuery | undefined, TemplateQueryVariables>;
-export function useTemplateSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<TemplateQuery, TemplateQueryVariables>) {
-          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return Apollo.useSuspenseQuery<TemplateQuery, TemplateQueryVariables>(TemplateDocument, options);
+export function useTemplateSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<TemplateQuery, TemplateQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<TemplateQuery, TemplateQueryVariables>;
+export function useTemplateSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<TemplateQuery, TemplateQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<TemplateQuery | undefined, TemplateQueryVariables>;
+export function useTemplateSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<TemplateQuery, TemplateQueryVariables>) {
+          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return ApolloReactHooks.useSuspenseQuery<TemplateQuery, TemplateQueryVariables>(TemplateDocument, options);
         }
 export type TemplateQueryHookResult = ReturnType<typeof useTemplateQuery>;
 export type TemplateLazyQueryHookResult = ReturnType<typeof useTemplateLazyQuery>;
 export type TemplateSuspenseQueryHookResult = ReturnType<typeof useTemplateSuspenseQuery>;
-export type TemplateQueryResult = Apollo.QueryResult<TemplateQuery, TemplateQueryVariables>;
+export type TemplateQueryResult = ApolloReactCommon.QueryResult<TemplateQuery, TemplateQueryVariables>;
 export const UpdateTemplateDocument = gql`
     mutation updateTemplate($templateId: String!, $name: String!) {
   updateTemplate(editDTO: {id: $templateId, name: $name}) {
@@ -2560,7 +2478,7 @@ export const UpdateTemplateDocument = gql`
   }
 }
     `;
-export type UpdateTemplateMutationFn = Apollo.MutationFunction<UpdateTemplateMutation, UpdateTemplateMutationVariables>;
+export type UpdateTemplateMutationFn = ApolloReactCommon.MutationFunction<UpdateTemplateMutation, UpdateTemplateMutationVariables>;
 
 /**
  * __useUpdateTemplateMutation__
@@ -2580,13 +2498,13 @@ export type UpdateTemplateMutationFn = Apollo.MutationFunction<UpdateTemplateMut
  *   },
  * });
  */
-export function useUpdateTemplateMutation(baseOptions?: Apollo.MutationHookOptions<UpdateTemplateMutation, UpdateTemplateMutationVariables>) {
+export function useUpdateTemplateMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateTemplateMutation, UpdateTemplateMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<UpdateTemplateMutation, UpdateTemplateMutationVariables>(UpdateTemplateDocument, options);
+        return ApolloReactHooks.useMutation<UpdateTemplateMutation, UpdateTemplateMutationVariables>(UpdateTemplateDocument, options);
       }
 export type UpdateTemplateMutationHookResult = ReturnType<typeof useUpdateTemplateMutation>;
-export type UpdateTemplateMutationResult = Apollo.MutationResult<UpdateTemplateMutation>;
-export type UpdateTemplateMutationOptions = Apollo.BaseMutationOptions<UpdateTemplateMutation, UpdateTemplateMutationVariables>;
+export type UpdateTemplateMutationResult = ApolloReactCommon.MutationResult<UpdateTemplateMutation>;
+export type UpdateTemplateMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateTemplateMutation, UpdateTemplateMutationVariables>;
 export const DeleteTemplateDocument = gql`
     mutation deleteTemplate($templateId: String!) {
   deleteTemplate(id: $templateId) {
@@ -2594,7 +2512,7 @@ export const DeleteTemplateDocument = gql`
   }
 }
     `;
-export type DeleteTemplateMutationFn = Apollo.MutationFunction<DeleteTemplateMutation, DeleteTemplateMutationVariables>;
+export type DeleteTemplateMutationFn = ApolloReactCommon.MutationFunction<DeleteTemplateMutation, DeleteTemplateMutationVariables>;
 
 /**
  * __useDeleteTemplateMutation__
@@ -2613,13 +2531,13 @@ export type DeleteTemplateMutationFn = Apollo.MutationFunction<DeleteTemplateMut
  *   },
  * });
  */
-export function useDeleteTemplateMutation(baseOptions?: Apollo.MutationHookOptions<DeleteTemplateMutation, DeleteTemplateMutationVariables>) {
+export function useDeleteTemplateMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<DeleteTemplateMutation, DeleteTemplateMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<DeleteTemplateMutation, DeleteTemplateMutationVariables>(DeleteTemplateDocument, options);
+        return ApolloReactHooks.useMutation<DeleteTemplateMutation, DeleteTemplateMutationVariables>(DeleteTemplateDocument, options);
       }
 export type DeleteTemplateMutationHookResult = ReturnType<typeof useDeleteTemplateMutation>;
-export type DeleteTemplateMutationResult = Apollo.MutationResult<DeleteTemplateMutation>;
-export type DeleteTemplateMutationOptions = Apollo.BaseMutationOptions<DeleteTemplateMutation, DeleteTemplateMutationVariables>;
+export type DeleteTemplateMutationResult = ApolloReactCommon.MutationResult<DeleteTemplateMutation>;
+export type DeleteTemplateMutationOptions = ApolloReactCommon.BaseMutationOptions<DeleteTemplateMutation, DeleteTemplateMutationVariables>;
 export const UpdateShotAttributeTemplatePositionDocument = gql`
     mutation updateShotAttributeTemplatePosition($id: BigInteger!, $position: Int!) {
   updateShotAttributeTemplate(editDTO: {id: $id, position: $position}) {
@@ -2628,7 +2546,7 @@ export const UpdateShotAttributeTemplatePositionDocument = gql`
   }
 }
     `;
-export type UpdateShotAttributeTemplatePositionMutationFn = Apollo.MutationFunction<UpdateShotAttributeTemplatePositionMutation, UpdateShotAttributeTemplatePositionMutationVariables>;
+export type UpdateShotAttributeTemplatePositionMutationFn = ApolloReactCommon.MutationFunction<UpdateShotAttributeTemplatePositionMutation, UpdateShotAttributeTemplatePositionMutationVariables>;
 
 /**
  * __useUpdateShotAttributeTemplatePositionMutation__
@@ -2648,13 +2566,13 @@ export type UpdateShotAttributeTemplatePositionMutationFn = Apollo.MutationFunct
  *   },
  * });
  */
-export function useUpdateShotAttributeTemplatePositionMutation(baseOptions?: Apollo.MutationHookOptions<UpdateShotAttributeTemplatePositionMutation, UpdateShotAttributeTemplatePositionMutationVariables>) {
+export function useUpdateShotAttributeTemplatePositionMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateShotAttributeTemplatePositionMutation, UpdateShotAttributeTemplatePositionMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<UpdateShotAttributeTemplatePositionMutation, UpdateShotAttributeTemplatePositionMutationVariables>(UpdateShotAttributeTemplatePositionDocument, options);
+        return ApolloReactHooks.useMutation<UpdateShotAttributeTemplatePositionMutation, UpdateShotAttributeTemplatePositionMutationVariables>(UpdateShotAttributeTemplatePositionDocument, options);
       }
 export type UpdateShotAttributeTemplatePositionMutationHookResult = ReturnType<typeof useUpdateShotAttributeTemplatePositionMutation>;
-export type UpdateShotAttributeTemplatePositionMutationResult = Apollo.MutationResult<UpdateShotAttributeTemplatePositionMutation>;
-export type UpdateShotAttributeTemplatePositionMutationOptions = Apollo.BaseMutationOptions<UpdateShotAttributeTemplatePositionMutation, UpdateShotAttributeTemplatePositionMutationVariables>;
+export type UpdateShotAttributeTemplatePositionMutationResult = ApolloReactCommon.MutationResult<UpdateShotAttributeTemplatePositionMutation>;
+export type UpdateShotAttributeTemplatePositionMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateShotAttributeTemplatePositionMutation, UpdateShotAttributeTemplatePositionMutationVariables>;
 export const UpdateSceneAttributeTemplatePositionDocument = gql`
     mutation updateSceneAttributeTemplatePosition($id: BigInteger!, $position: Int!) {
   updateSceneAttributeTemplate(editDTO: {id: $id, position: $position}) {
@@ -2663,7 +2581,7 @@ export const UpdateSceneAttributeTemplatePositionDocument = gql`
   }
 }
     `;
-export type UpdateSceneAttributeTemplatePositionMutationFn = Apollo.MutationFunction<UpdateSceneAttributeTemplatePositionMutation, UpdateSceneAttributeTemplatePositionMutationVariables>;
+export type UpdateSceneAttributeTemplatePositionMutationFn = ApolloReactCommon.MutationFunction<UpdateSceneAttributeTemplatePositionMutation, UpdateSceneAttributeTemplatePositionMutationVariables>;
 
 /**
  * __useUpdateSceneAttributeTemplatePositionMutation__
@@ -2683,13 +2601,13 @@ export type UpdateSceneAttributeTemplatePositionMutationFn = Apollo.MutationFunc
  *   },
  * });
  */
-export function useUpdateSceneAttributeTemplatePositionMutation(baseOptions?: Apollo.MutationHookOptions<UpdateSceneAttributeTemplatePositionMutation, UpdateSceneAttributeTemplatePositionMutationVariables>) {
+export function useUpdateSceneAttributeTemplatePositionMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateSceneAttributeTemplatePositionMutation, UpdateSceneAttributeTemplatePositionMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<UpdateSceneAttributeTemplatePositionMutation, UpdateSceneAttributeTemplatePositionMutationVariables>(UpdateSceneAttributeTemplatePositionDocument, options);
+        return ApolloReactHooks.useMutation<UpdateSceneAttributeTemplatePositionMutation, UpdateSceneAttributeTemplatePositionMutationVariables>(UpdateSceneAttributeTemplatePositionDocument, options);
       }
 export type UpdateSceneAttributeTemplatePositionMutationHookResult = ReturnType<typeof useUpdateSceneAttributeTemplatePositionMutation>;
-export type UpdateSceneAttributeTemplatePositionMutationResult = Apollo.MutationResult<UpdateSceneAttributeTemplatePositionMutation>;
-export type UpdateSceneAttributeTemplatePositionMutationOptions = Apollo.BaseMutationOptions<UpdateSceneAttributeTemplatePositionMutation, UpdateSceneAttributeTemplatePositionMutationVariables>;
+export type UpdateSceneAttributeTemplatePositionMutationResult = ApolloReactCommon.MutationResult<UpdateSceneAttributeTemplatePositionMutation>;
+export type UpdateSceneAttributeTemplatePositionMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateSceneAttributeTemplatePositionMutation, UpdateSceneAttributeTemplatePositionMutationVariables>;
 export const ShotlistDocument = gql`
     query shotlist($id: String!) {
   shotlist(id: $id) {
@@ -2766,25 +2684,25 @@ export const ShotlistDocument = gql`
  *   },
  * });
  */
-export function useShotlistQuery(baseOptions: Apollo.QueryHookOptions<ShotlistQuery, ShotlistQueryVariables> & ({ variables: ShotlistQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+export function useShotlistQuery(baseOptions: ApolloReactHooks.QueryHookOptions<ShotlistQuery, ShotlistQueryVariables> & ({ variables: ShotlistQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useQuery<ShotlistQuery, ShotlistQueryVariables>(ShotlistDocument, options);
+        return ApolloReactHooks.useQuery<ShotlistQuery, ShotlistQueryVariables>(ShotlistDocument, options);
       }
-export function useShotlistLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<ShotlistQuery, ShotlistQueryVariables>) {
+export function useShotlistLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<ShotlistQuery, ShotlistQueryVariables>) {
           const options = {...defaultOptions, ...baseOptions}
-          return Apollo.useLazyQuery<ShotlistQuery, ShotlistQueryVariables>(ShotlistDocument, options);
+          return ApolloReactHooks.useLazyQuery<ShotlistQuery, ShotlistQueryVariables>(ShotlistDocument, options);
         }
 // @ts-ignore
-export function useShotlistSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<ShotlistQuery, ShotlistQueryVariables>): Apollo.UseSuspenseQueryResult<ShotlistQuery, ShotlistQueryVariables>;
-export function useShotlistSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<ShotlistQuery, ShotlistQueryVariables>): Apollo.UseSuspenseQueryResult<ShotlistQuery | undefined, ShotlistQueryVariables>;
-export function useShotlistSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<ShotlistQuery, ShotlistQueryVariables>) {
-          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return Apollo.useSuspenseQuery<ShotlistQuery, ShotlistQueryVariables>(ShotlistDocument, options);
+export function useShotlistSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<ShotlistQuery, ShotlistQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<ShotlistQuery, ShotlistQueryVariables>;
+export function useShotlistSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<ShotlistQuery, ShotlistQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<ShotlistQuery | undefined, ShotlistQueryVariables>;
+export function useShotlistSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<ShotlistQuery, ShotlistQueryVariables>) {
+          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return ApolloReactHooks.useSuspenseQuery<ShotlistQuery, ShotlistQueryVariables>(ShotlistDocument, options);
         }
 export type ShotlistQueryHookResult = ReturnType<typeof useShotlistQuery>;
 export type ShotlistLazyQueryHookResult = ReturnType<typeof useShotlistLazyQuery>;
 export type ShotlistSuspenseQueryHookResult = ReturnType<typeof useShotlistSuspenseQuery>;
-export type ShotlistQueryResult = Apollo.QueryResult<ShotlistQuery, ShotlistQueryVariables>;
+export type ShotlistQueryResult = ApolloReactCommon.QueryResult<ShotlistQuery, ShotlistQueryVariables>;
 export const GetShotSelectAttributeOptionsDocument = gql`
     query getShotSelectAttributeOptions($definitionId: BigInteger!) {
   shotSelectAttributeOptions(attributeDefinitionId: $definitionId) {
@@ -2810,25 +2728,25 @@ export const GetShotSelectAttributeOptionsDocument = gql`
  *   },
  * });
  */
-export function useGetShotSelectAttributeOptionsQuery(baseOptions: Apollo.QueryHookOptions<GetShotSelectAttributeOptionsQuery, GetShotSelectAttributeOptionsQueryVariables> & ({ variables: GetShotSelectAttributeOptionsQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+export function useGetShotSelectAttributeOptionsQuery(baseOptions: ApolloReactHooks.QueryHookOptions<GetShotSelectAttributeOptionsQuery, GetShotSelectAttributeOptionsQueryVariables> & ({ variables: GetShotSelectAttributeOptionsQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useQuery<GetShotSelectAttributeOptionsQuery, GetShotSelectAttributeOptionsQueryVariables>(GetShotSelectAttributeOptionsDocument, options);
+        return ApolloReactHooks.useQuery<GetShotSelectAttributeOptionsQuery, GetShotSelectAttributeOptionsQueryVariables>(GetShotSelectAttributeOptionsDocument, options);
       }
-export function useGetShotSelectAttributeOptionsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetShotSelectAttributeOptionsQuery, GetShotSelectAttributeOptionsQueryVariables>) {
+export function useGetShotSelectAttributeOptionsLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<GetShotSelectAttributeOptionsQuery, GetShotSelectAttributeOptionsQueryVariables>) {
           const options = {...defaultOptions, ...baseOptions}
-          return Apollo.useLazyQuery<GetShotSelectAttributeOptionsQuery, GetShotSelectAttributeOptionsQueryVariables>(GetShotSelectAttributeOptionsDocument, options);
+          return ApolloReactHooks.useLazyQuery<GetShotSelectAttributeOptionsQuery, GetShotSelectAttributeOptionsQueryVariables>(GetShotSelectAttributeOptionsDocument, options);
         }
 // @ts-ignore
-export function useGetShotSelectAttributeOptionsSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<GetShotSelectAttributeOptionsQuery, GetShotSelectAttributeOptionsQueryVariables>): Apollo.UseSuspenseQueryResult<GetShotSelectAttributeOptionsQuery, GetShotSelectAttributeOptionsQueryVariables>;
-export function useGetShotSelectAttributeOptionsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetShotSelectAttributeOptionsQuery, GetShotSelectAttributeOptionsQueryVariables>): Apollo.UseSuspenseQueryResult<GetShotSelectAttributeOptionsQuery | undefined, GetShotSelectAttributeOptionsQueryVariables>;
-export function useGetShotSelectAttributeOptionsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetShotSelectAttributeOptionsQuery, GetShotSelectAttributeOptionsQueryVariables>) {
-          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return Apollo.useSuspenseQuery<GetShotSelectAttributeOptionsQuery, GetShotSelectAttributeOptionsQueryVariables>(GetShotSelectAttributeOptionsDocument, options);
+export function useGetShotSelectAttributeOptionsSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<GetShotSelectAttributeOptionsQuery, GetShotSelectAttributeOptionsQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<GetShotSelectAttributeOptionsQuery, GetShotSelectAttributeOptionsQueryVariables>;
+export function useGetShotSelectAttributeOptionsSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<GetShotSelectAttributeOptionsQuery, GetShotSelectAttributeOptionsQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<GetShotSelectAttributeOptionsQuery | undefined, GetShotSelectAttributeOptionsQueryVariables>;
+export function useGetShotSelectAttributeOptionsSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<GetShotSelectAttributeOptionsQuery, GetShotSelectAttributeOptionsQueryVariables>) {
+          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return ApolloReactHooks.useSuspenseQuery<GetShotSelectAttributeOptionsQuery, GetShotSelectAttributeOptionsQueryVariables>(GetShotSelectAttributeOptionsDocument, options);
         }
 export type GetShotSelectAttributeOptionsQueryHookResult = ReturnType<typeof useGetShotSelectAttributeOptionsQuery>;
 export type GetShotSelectAttributeOptionsLazyQueryHookResult = ReturnType<typeof useGetShotSelectAttributeOptionsLazyQuery>;
 export type GetShotSelectAttributeOptionsSuspenseQueryHookResult = ReturnType<typeof useGetShotSelectAttributeOptionsSuspenseQuery>;
-export type GetShotSelectAttributeOptionsQueryResult = Apollo.QueryResult<GetShotSelectAttributeOptionsQuery, GetShotSelectAttributeOptionsQueryVariables>;
+export type GetShotSelectAttributeOptionsQueryResult = ApolloReactCommon.QueryResult<GetShotSelectAttributeOptionsQuery, GetShotSelectAttributeOptionsQueryVariables>;
 export const GetSceneSelectAttributeOptionsDocument = gql`
     query getSceneSelectAttributeOptions($definitionId: BigInteger!) {
   sceneSelectAttributeOptions(attributeDefinitionId: $definitionId) {
@@ -2854,25 +2772,25 @@ export const GetSceneSelectAttributeOptionsDocument = gql`
  *   },
  * });
  */
-export function useGetSceneSelectAttributeOptionsQuery(baseOptions: Apollo.QueryHookOptions<GetSceneSelectAttributeOptionsQuery, GetSceneSelectAttributeOptionsQueryVariables> & ({ variables: GetSceneSelectAttributeOptionsQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+export function useGetSceneSelectAttributeOptionsQuery(baseOptions: ApolloReactHooks.QueryHookOptions<GetSceneSelectAttributeOptionsQuery, GetSceneSelectAttributeOptionsQueryVariables> & ({ variables: GetSceneSelectAttributeOptionsQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useQuery<GetSceneSelectAttributeOptionsQuery, GetSceneSelectAttributeOptionsQueryVariables>(GetSceneSelectAttributeOptionsDocument, options);
+        return ApolloReactHooks.useQuery<GetSceneSelectAttributeOptionsQuery, GetSceneSelectAttributeOptionsQueryVariables>(GetSceneSelectAttributeOptionsDocument, options);
       }
-export function useGetSceneSelectAttributeOptionsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetSceneSelectAttributeOptionsQuery, GetSceneSelectAttributeOptionsQueryVariables>) {
+export function useGetSceneSelectAttributeOptionsLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<GetSceneSelectAttributeOptionsQuery, GetSceneSelectAttributeOptionsQueryVariables>) {
           const options = {...defaultOptions, ...baseOptions}
-          return Apollo.useLazyQuery<GetSceneSelectAttributeOptionsQuery, GetSceneSelectAttributeOptionsQueryVariables>(GetSceneSelectAttributeOptionsDocument, options);
+          return ApolloReactHooks.useLazyQuery<GetSceneSelectAttributeOptionsQuery, GetSceneSelectAttributeOptionsQueryVariables>(GetSceneSelectAttributeOptionsDocument, options);
         }
 // @ts-ignore
-export function useGetSceneSelectAttributeOptionsSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<GetSceneSelectAttributeOptionsQuery, GetSceneSelectAttributeOptionsQueryVariables>): Apollo.UseSuspenseQueryResult<GetSceneSelectAttributeOptionsQuery, GetSceneSelectAttributeOptionsQueryVariables>;
-export function useGetSceneSelectAttributeOptionsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetSceneSelectAttributeOptionsQuery, GetSceneSelectAttributeOptionsQueryVariables>): Apollo.UseSuspenseQueryResult<GetSceneSelectAttributeOptionsQuery | undefined, GetSceneSelectAttributeOptionsQueryVariables>;
-export function useGetSceneSelectAttributeOptionsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetSceneSelectAttributeOptionsQuery, GetSceneSelectAttributeOptionsQueryVariables>) {
-          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return Apollo.useSuspenseQuery<GetSceneSelectAttributeOptionsQuery, GetSceneSelectAttributeOptionsQueryVariables>(GetSceneSelectAttributeOptionsDocument, options);
+export function useGetSceneSelectAttributeOptionsSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<GetSceneSelectAttributeOptionsQuery, GetSceneSelectAttributeOptionsQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<GetSceneSelectAttributeOptionsQuery, GetSceneSelectAttributeOptionsQueryVariables>;
+export function useGetSceneSelectAttributeOptionsSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<GetSceneSelectAttributeOptionsQuery, GetSceneSelectAttributeOptionsQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<GetSceneSelectAttributeOptionsQuery | undefined, GetSceneSelectAttributeOptionsQueryVariables>;
+export function useGetSceneSelectAttributeOptionsSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<GetSceneSelectAttributeOptionsQuery, GetSceneSelectAttributeOptionsQueryVariables>) {
+          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return ApolloReactHooks.useSuspenseQuery<GetSceneSelectAttributeOptionsQuery, GetSceneSelectAttributeOptionsQueryVariables>(GetSceneSelectAttributeOptionsDocument, options);
         }
 export type GetSceneSelectAttributeOptionsQueryHookResult = ReturnType<typeof useGetSceneSelectAttributeOptionsQuery>;
 export type GetSceneSelectAttributeOptionsLazyQueryHookResult = ReturnType<typeof useGetSceneSelectAttributeOptionsLazyQuery>;
 export type GetSceneSelectAttributeOptionsSuspenseQueryHookResult = ReturnType<typeof useGetSceneSelectAttributeOptionsSuspenseQuery>;
-export type GetSceneSelectAttributeOptionsQueryResult = Apollo.QueryResult<GetSceneSelectAttributeOptionsQuery, GetSceneSelectAttributeOptionsQueryVariables>;
+export type GetSceneSelectAttributeOptionsQueryResult = ApolloReactCommon.QueryResult<GetSceneSelectAttributeOptionsQuery, GetSceneSelectAttributeOptionsQueryVariables>;
 export const UpdateUserDocument = gql`
     mutation updateUser($name: String!) {
   updateUser(editDTO: {name: $name}) {
@@ -2881,7 +2799,7 @@ export const UpdateUserDocument = gql`
   }
 }
     `;
-export type UpdateUserMutationFn = Apollo.MutationFunction<UpdateUserMutation, UpdateUserMutationVariables>;
+export type UpdateUserMutationFn = ApolloReactCommon.MutationFunction<UpdateUserMutation, UpdateUserMutationVariables>;
 
 /**
  * __useUpdateUserMutation__
@@ -2900,13 +2818,13 @@ export type UpdateUserMutationFn = Apollo.MutationFunction<UpdateUserMutation, U
  *   },
  * });
  */
-export function useUpdateUserMutation(baseOptions?: Apollo.MutationHookOptions<UpdateUserMutation, UpdateUserMutationVariables>) {
+export function useUpdateUserMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateUserMutation, UpdateUserMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<UpdateUserMutation, UpdateUserMutationVariables>(UpdateUserDocument, options);
+        return ApolloReactHooks.useMutation<UpdateUserMutation, UpdateUserMutationVariables>(UpdateUserDocument, options);
       }
 export type UpdateUserMutationHookResult = ReturnType<typeof useUpdateUserMutation>;
-export type UpdateUserMutationResult = Apollo.MutationResult<UpdateUserMutation>;
-export type UpdateUserMutationOptions = Apollo.BaseMutationOptions<UpdateUserMutation, UpdateUserMutationVariables>;
+export type UpdateUserMutationResult = ApolloReactCommon.MutationResult<UpdateUserMutation>;
+export type UpdateUserMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateUserMutation, UpdateUserMutationVariables>;
 export const SetHowDidYourHearReasonDocument = gql`
     mutation setHowDidYourHearReason($reason: String!) {
   howDidYourHearReason(reason: $reason) {
@@ -2914,7 +2832,7 @@ export const SetHowDidYourHearReasonDocument = gql`
   }
 }
     `;
-export type SetHowDidYourHearReasonMutationFn = Apollo.MutationFunction<SetHowDidYourHearReasonMutation, SetHowDidYourHearReasonMutationVariables>;
+export type SetHowDidYourHearReasonMutationFn = ApolloReactCommon.MutationFunction<SetHowDidYourHearReasonMutation, SetHowDidYourHearReasonMutationVariables>;
 
 /**
  * __useSetHowDidYourHearReasonMutation__
@@ -2933,13 +2851,13 @@ export type SetHowDidYourHearReasonMutationFn = Apollo.MutationFunction<SetHowDi
  *   },
  * });
  */
-export function useSetHowDidYourHearReasonMutation(baseOptions?: Apollo.MutationHookOptions<SetHowDidYourHearReasonMutation, SetHowDidYourHearReasonMutationVariables>) {
+export function useSetHowDidYourHearReasonMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<SetHowDidYourHearReasonMutation, SetHowDidYourHearReasonMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<SetHowDidYourHearReasonMutation, SetHowDidYourHearReasonMutationVariables>(SetHowDidYourHearReasonDocument, options);
+        return ApolloReactHooks.useMutation<SetHowDidYourHearReasonMutation, SetHowDidYourHearReasonMutationVariables>(SetHowDidYourHearReasonDocument, options);
       }
 export type SetHowDidYourHearReasonMutationHookResult = ReturnType<typeof useSetHowDidYourHearReasonMutation>;
-export type SetHowDidYourHearReasonMutationResult = Apollo.MutationResult<SetHowDidYourHearReasonMutation>;
-export type SetHowDidYourHearReasonMutationOptions = Apollo.BaseMutationOptions<SetHowDidYourHearReasonMutation, SetHowDidYourHearReasonMutationVariables>;
+export type SetHowDidYourHearReasonMutationResult = ApolloReactCommon.MutationResult<SetHowDidYourHearReasonMutation>;
+export type SetHowDidYourHearReasonMutationOptions = ApolloReactCommon.BaseMutationOptions<SetHowDidYourHearReasonMutation, SetHowDidYourHearReasonMutationVariables>;
 export const PendingCollaborationsDocument = gql`
     query pendingCollaborations {
   pendingCollaborations {
@@ -2972,25 +2890,25 @@ export const PendingCollaborationsDocument = gql`
  *   },
  * });
  */
-export function usePendingCollaborationsQuery(baseOptions?: Apollo.QueryHookOptions<PendingCollaborationsQuery, PendingCollaborationsQueryVariables>) {
+export function usePendingCollaborationsQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<PendingCollaborationsQuery, PendingCollaborationsQueryVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useQuery<PendingCollaborationsQuery, PendingCollaborationsQueryVariables>(PendingCollaborationsDocument, options);
+        return ApolloReactHooks.useQuery<PendingCollaborationsQuery, PendingCollaborationsQueryVariables>(PendingCollaborationsDocument, options);
       }
-export function usePendingCollaborationsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<PendingCollaborationsQuery, PendingCollaborationsQueryVariables>) {
+export function usePendingCollaborationsLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<PendingCollaborationsQuery, PendingCollaborationsQueryVariables>) {
           const options = {...defaultOptions, ...baseOptions}
-          return Apollo.useLazyQuery<PendingCollaborationsQuery, PendingCollaborationsQueryVariables>(PendingCollaborationsDocument, options);
+          return ApolloReactHooks.useLazyQuery<PendingCollaborationsQuery, PendingCollaborationsQueryVariables>(PendingCollaborationsDocument, options);
         }
 // @ts-ignore
-export function usePendingCollaborationsSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<PendingCollaborationsQuery, PendingCollaborationsQueryVariables>): Apollo.UseSuspenseQueryResult<PendingCollaborationsQuery, PendingCollaborationsQueryVariables>;
-export function usePendingCollaborationsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<PendingCollaborationsQuery, PendingCollaborationsQueryVariables>): Apollo.UseSuspenseQueryResult<PendingCollaborationsQuery | undefined, PendingCollaborationsQueryVariables>;
-export function usePendingCollaborationsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<PendingCollaborationsQuery, PendingCollaborationsQueryVariables>) {
-          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return Apollo.useSuspenseQuery<PendingCollaborationsQuery, PendingCollaborationsQueryVariables>(PendingCollaborationsDocument, options);
+export function usePendingCollaborationsSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<PendingCollaborationsQuery, PendingCollaborationsQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<PendingCollaborationsQuery, PendingCollaborationsQueryVariables>;
+export function usePendingCollaborationsSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<PendingCollaborationsQuery, PendingCollaborationsQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<PendingCollaborationsQuery | undefined, PendingCollaborationsQueryVariables>;
+export function usePendingCollaborationsSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<PendingCollaborationsQuery, PendingCollaborationsQueryVariables>) {
+          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return ApolloReactHooks.useSuspenseQuery<PendingCollaborationsQuery, PendingCollaborationsQueryVariables>(PendingCollaborationsDocument, options);
         }
 export type PendingCollaborationsQueryHookResult = ReturnType<typeof usePendingCollaborationsQuery>;
 export type PendingCollaborationsLazyQueryHookResult = ReturnType<typeof usePendingCollaborationsLazyQuery>;
 export type PendingCollaborationsSuspenseQueryHookResult = ReturnType<typeof usePendingCollaborationsSuspenseQuery>;
-export type PendingCollaborationsQueryResult = Apollo.QueryResult<PendingCollaborationsQuery, PendingCollaborationsQueryVariables>;
+export type PendingCollaborationsQueryResult = ApolloReactCommon.QueryResult<PendingCollaborationsQuery, PendingCollaborationsQueryVariables>;
 export const AcceptOrDeclineCollaborationDocument = gql`
     mutation acceptOrDeclineCollaboration($collaborationId: String!, $newState: CollaborationState!) {
   acceptOrDeclineCollaboration(
@@ -3007,7 +2925,7 @@ export const AcceptOrDeclineCollaborationDocument = gql`
   }
 }
     `;
-export type AcceptOrDeclineCollaborationMutationFn = Apollo.MutationFunction<AcceptOrDeclineCollaborationMutation, AcceptOrDeclineCollaborationMutationVariables>;
+export type AcceptOrDeclineCollaborationMutationFn = ApolloReactCommon.MutationFunction<AcceptOrDeclineCollaborationMutation, AcceptOrDeclineCollaborationMutationVariables>;
 
 /**
  * __useAcceptOrDeclineCollaborationMutation__
@@ -3027,13 +2945,13 @@ export type AcceptOrDeclineCollaborationMutationFn = Apollo.MutationFunction<Acc
  *   },
  * });
  */
-export function useAcceptOrDeclineCollaborationMutation(baseOptions?: Apollo.MutationHookOptions<AcceptOrDeclineCollaborationMutation, AcceptOrDeclineCollaborationMutationVariables>) {
+export function useAcceptOrDeclineCollaborationMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<AcceptOrDeclineCollaborationMutation, AcceptOrDeclineCollaborationMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<AcceptOrDeclineCollaborationMutation, AcceptOrDeclineCollaborationMutationVariables>(AcceptOrDeclineCollaborationDocument, options);
+        return ApolloReactHooks.useMutation<AcceptOrDeclineCollaborationMutation, AcceptOrDeclineCollaborationMutationVariables>(AcceptOrDeclineCollaborationDocument, options);
       }
 export type AcceptOrDeclineCollaborationMutationHookResult = ReturnType<typeof useAcceptOrDeclineCollaborationMutation>;
-export type AcceptOrDeclineCollaborationMutationResult = Apollo.MutationResult<AcceptOrDeclineCollaborationMutation>;
-export type AcceptOrDeclineCollaborationMutationOptions = Apollo.BaseMutationOptions<AcceptOrDeclineCollaborationMutation, AcceptOrDeclineCollaborationMutationVariables>;
+export type AcceptOrDeclineCollaborationMutationResult = ApolloReactCommon.MutationResult<AcceptOrDeclineCollaborationMutation>;
+export type AcceptOrDeclineCollaborationMutationOptions = ApolloReactCommon.BaseMutationOptions<AcceptOrDeclineCollaborationMutation, AcceptOrDeclineCollaborationMutationVariables>;
 export const BlockUserDocument = gql`
     mutation blockUser($userId: String!) {
   updateUserBlocking(blockDTO: {userId: $userId, isBlocked: true}) {
@@ -3041,7 +2959,7 @@ export const BlockUserDocument = gql`
   }
 }
     `;
-export type BlockUserMutationFn = Apollo.MutationFunction<BlockUserMutation, BlockUserMutationVariables>;
+export type BlockUserMutationFn = ApolloReactCommon.MutationFunction<BlockUserMutation, BlockUserMutationVariables>;
 
 /**
  * __useBlockUserMutation__
@@ -3060,19 +2978,19 @@ export type BlockUserMutationFn = Apollo.MutationFunction<BlockUserMutation, Blo
  *   },
  * });
  */
-export function useBlockUserMutation(baseOptions?: Apollo.MutationHookOptions<BlockUserMutation, BlockUserMutationVariables>) {
+export function useBlockUserMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<BlockUserMutation, BlockUserMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<BlockUserMutation, BlockUserMutationVariables>(BlockUserDocument, options);
+        return ApolloReactHooks.useMutation<BlockUserMutation, BlockUserMutationVariables>(BlockUserDocument, options);
       }
 export type BlockUserMutationHookResult = ReturnType<typeof useBlockUserMutation>;
-export type BlockUserMutationResult = Apollo.MutationResult<BlockUserMutation>;
-export type BlockUserMutationOptions = Apollo.BaseMutationOptions<BlockUserMutation, BlockUserMutationVariables>;
+export type BlockUserMutationResult = ApolloReactCommon.MutationResult<BlockUserMutation>;
+export type BlockUserMutationOptions = ApolloReactCommon.BaseMutationOptions<BlockUserMutation, BlockUserMutationVariables>;
 export const TriggerPasswordResetDocument = gql`
     mutation triggerPasswordReset {
   triggerPasswordReset
 }
     `;
-export type TriggerPasswordResetMutationFn = Apollo.MutationFunction<TriggerPasswordResetMutation, TriggerPasswordResetMutationVariables>;
+export type TriggerPasswordResetMutationFn = ApolloReactCommon.MutationFunction<TriggerPasswordResetMutation, TriggerPasswordResetMutationVariables>;
 
 /**
  * __useTriggerPasswordResetMutation__
@@ -3090,13 +3008,13 @@ export type TriggerPasswordResetMutationFn = Apollo.MutationFunction<TriggerPass
  *   },
  * });
  */
-export function useTriggerPasswordResetMutation(baseOptions?: Apollo.MutationHookOptions<TriggerPasswordResetMutation, TriggerPasswordResetMutationVariables>) {
+export function useTriggerPasswordResetMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<TriggerPasswordResetMutation, TriggerPasswordResetMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<TriggerPasswordResetMutation, TriggerPasswordResetMutationVariables>(TriggerPasswordResetDocument, options);
+        return ApolloReactHooks.useMutation<TriggerPasswordResetMutation, TriggerPasswordResetMutationVariables>(TriggerPasswordResetDocument, options);
       }
 export type TriggerPasswordResetMutationHookResult = ReturnType<typeof useTriggerPasswordResetMutation>;
-export type TriggerPasswordResetMutationResult = Apollo.MutationResult<TriggerPasswordResetMutation>;
-export type TriggerPasswordResetMutationOptions = Apollo.BaseMutationOptions<TriggerPasswordResetMutation, TriggerPasswordResetMutationVariables>;
+export type TriggerPasswordResetMutationResult = ApolloReactCommon.MutationResult<TriggerPasswordResetMutation>;
+export type TriggerPasswordResetMutationOptions = ApolloReactCommon.BaseMutationOptions<TriggerPasswordResetMutation, TriggerPasswordResetMutationVariables>;
 export const DeleteUserDocument = gql`
     mutation deleteUser {
   deleteUser {
@@ -3104,7 +3022,7 @@ export const DeleteUserDocument = gql`
   }
 }
     `;
-export type DeleteUserMutationFn = Apollo.MutationFunction<DeleteUserMutation, DeleteUserMutationVariables>;
+export type DeleteUserMutationFn = ApolloReactCommon.MutationFunction<DeleteUserMutation, DeleteUserMutationVariables>;
 
 /**
  * __useDeleteUserMutation__
@@ -3122,13 +3040,13 @@ export type DeleteUserMutationFn = Apollo.MutationFunction<DeleteUserMutation, D
  *   },
  * });
  */
-export function useDeleteUserMutation(baseOptions?: Apollo.MutationHookOptions<DeleteUserMutation, DeleteUserMutationVariables>) {
+export function useDeleteUserMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<DeleteUserMutation, DeleteUserMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<DeleteUserMutation, DeleteUserMutationVariables>(DeleteUserDocument, options);
+        return ApolloReactHooks.useMutation<DeleteUserMutation, DeleteUserMutationVariables>(DeleteUserDocument, options);
       }
 export type DeleteUserMutationHookResult = ReturnType<typeof useDeleteUserMutation>;
-export type DeleteUserMutationResult = Apollo.MutationResult<DeleteUserMutation>;
-export type DeleteUserMutationOptions = Apollo.BaseMutationOptions<DeleteUserMutation, DeleteUserMutationVariables>;
+export type DeleteUserMutationResult = ApolloReactCommon.MutationResult<DeleteUserMutation>;
+export type DeleteUserMutationOptions = ApolloReactCommon.BaseMutationOptions<DeleteUserMutation, DeleteUserMutationVariables>;
 export const UnblockUserDocument = gql`
     mutation unblockUser($userId: String!) {
   updateUserBlocking(blockDTO: {userId: $userId, isBlocked: false}) {
@@ -3136,7 +3054,7 @@ export const UnblockUserDocument = gql`
   }
 }
     `;
-export type UnblockUserMutationFn = Apollo.MutationFunction<UnblockUserMutation, UnblockUserMutationVariables>;
+export type UnblockUserMutationFn = ApolloReactCommon.MutationFunction<UnblockUserMutation, UnblockUserMutationVariables>;
 
 /**
  * __useUnblockUserMutation__
@@ -3155,13 +3073,13 @@ export type UnblockUserMutationFn = Apollo.MutationFunction<UnblockUserMutation,
  *   },
  * });
  */
-export function useUnblockUserMutation(baseOptions?: Apollo.MutationHookOptions<UnblockUserMutation, UnblockUserMutationVariables>) {
+export function useUnblockUserMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UnblockUserMutation, UnblockUserMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<UnblockUserMutation, UnblockUserMutationVariables>(UnblockUserDocument, options);
+        return ApolloReactHooks.useMutation<UnblockUserMutation, UnblockUserMutationVariables>(UnblockUserDocument, options);
       }
 export type UnblockUserMutationHookResult = ReturnType<typeof useUnblockUserMutation>;
-export type UnblockUserMutationResult = Apollo.MutationResult<UnblockUserMutation>;
-export type UnblockUserMutationOptions = Apollo.BaseMutationOptions<UnblockUserMutation, UnblockUserMutationVariables>;
+export type UnblockUserMutationResult = ApolloReactCommon.MutationResult<UnblockUserMutation>;
+export type UnblockUserMutationOptions = ApolloReactCommon.BaseMutationOptions<UnblockUserMutation, UnblockUserMutationVariables>;
 export const CreateShotlistDocument = gql`
     mutation createShotlist($name: String!, $templateId: String) {
   createShotlist(createDTO: {name: $name, templateId: $templateId}) {
@@ -3169,7 +3087,7 @@ export const CreateShotlistDocument = gql`
   }
 }
     `;
-export type CreateShotlistMutationFn = Apollo.MutationFunction<CreateShotlistMutation, CreateShotlistMutationVariables>;
+export type CreateShotlistMutationFn = ApolloReactCommon.MutationFunction<CreateShotlistMutation, CreateShotlistMutationVariables>;
 
 /**
  * __useCreateShotlistMutation__
@@ -3189,13 +3107,13 @@ export type CreateShotlistMutationFn = Apollo.MutationFunction<CreateShotlistMut
  *   },
  * });
  */
-export function useCreateShotlistMutation(baseOptions?: Apollo.MutationHookOptions<CreateShotlistMutation, CreateShotlistMutationVariables>) {
+export function useCreateShotlistMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<CreateShotlistMutation, CreateShotlistMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<CreateShotlistMutation, CreateShotlistMutationVariables>(CreateShotlistDocument, options);
+        return ApolloReactHooks.useMutation<CreateShotlistMutation, CreateShotlistMutationVariables>(CreateShotlistDocument, options);
       }
 export type CreateShotlistMutationHookResult = ReturnType<typeof useCreateShotlistMutation>;
-export type CreateShotlistMutationResult = Apollo.MutationResult<CreateShotlistMutation>;
-export type CreateShotlistMutationOptions = Apollo.BaseMutationOptions<CreateShotlistMutation, CreateShotlistMutationVariables>;
+export type CreateShotlistMutationResult = ApolloReactCommon.MutationResult<CreateShotlistMutation>;
+export type CreateShotlistMutationOptions = ApolloReactCommon.BaseMutationOptions<CreateShotlistMutation, CreateShotlistMutationVariables>;
 export const CreateTemplateDocument = gql`
     mutation createTemplate($name: String!) {
   createTemplate(createDTO: {name: $name}) {
@@ -3203,7 +3121,7 @@ export const CreateTemplateDocument = gql`
   }
 }
     `;
-export type CreateTemplateMutationFn = Apollo.MutationFunction<CreateTemplateMutation, CreateTemplateMutationVariables>;
+export type CreateTemplateMutationFn = ApolloReactCommon.MutationFunction<CreateTemplateMutation, CreateTemplateMutationVariables>;
 
 /**
  * __useCreateTemplateMutation__
@@ -3222,13 +3140,13 @@ export type CreateTemplateMutationFn = Apollo.MutationFunction<CreateTemplateMut
  *   },
  * });
  */
-export function useCreateTemplateMutation(baseOptions?: Apollo.MutationHookOptions<CreateTemplateMutation, CreateTemplateMutationVariables>) {
+export function useCreateTemplateMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<CreateTemplateMutation, CreateTemplateMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<CreateTemplateMutation, CreateTemplateMutationVariables>(CreateTemplateDocument, options);
+        return ApolloReactHooks.useMutation<CreateTemplateMutation, CreateTemplateMutationVariables>(CreateTemplateDocument, options);
       }
 export type CreateTemplateMutationHookResult = ReturnType<typeof useCreateTemplateMutation>;
-export type CreateTemplateMutationResult = Apollo.MutationResult<CreateTemplateMutation>;
-export type CreateTemplateMutationOptions = Apollo.BaseMutationOptions<CreateTemplateMutation, CreateTemplateMutationVariables>;
+export type CreateTemplateMutationResult = ApolloReactCommon.MutationResult<CreateTemplateMutation>;
+export type CreateTemplateMutationOptions = ApolloReactCommon.BaseMutationOptions<CreateTemplateMutation, CreateTemplateMutationVariables>;
 export const CreateShotAttributeDefinitionDocument = gql`
     mutation createShotAttributeDefinition($shotlistId: String!, $attributeType: ShotAttributeType!) {
   createShotAttributeDefinition(
@@ -3240,7 +3158,7 @@ export const CreateShotAttributeDefinitionDocument = gql`
   }
 }
     `;
-export type CreateShotAttributeDefinitionMutationFn = Apollo.MutationFunction<CreateShotAttributeDefinitionMutation, CreateShotAttributeDefinitionMutationVariables>;
+export type CreateShotAttributeDefinitionMutationFn = ApolloReactCommon.MutationFunction<CreateShotAttributeDefinitionMutation, CreateShotAttributeDefinitionMutationVariables>;
 
 /**
  * __useCreateShotAttributeDefinitionMutation__
@@ -3260,13 +3178,13 @@ export type CreateShotAttributeDefinitionMutationFn = Apollo.MutationFunction<Cr
  *   },
  * });
  */
-export function useCreateShotAttributeDefinitionMutation(baseOptions?: Apollo.MutationHookOptions<CreateShotAttributeDefinitionMutation, CreateShotAttributeDefinitionMutationVariables>) {
+export function useCreateShotAttributeDefinitionMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<CreateShotAttributeDefinitionMutation, CreateShotAttributeDefinitionMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<CreateShotAttributeDefinitionMutation, CreateShotAttributeDefinitionMutationVariables>(CreateShotAttributeDefinitionDocument, options);
+        return ApolloReactHooks.useMutation<CreateShotAttributeDefinitionMutation, CreateShotAttributeDefinitionMutationVariables>(CreateShotAttributeDefinitionDocument, options);
       }
 export type CreateShotAttributeDefinitionMutationHookResult = ReturnType<typeof useCreateShotAttributeDefinitionMutation>;
-export type CreateShotAttributeDefinitionMutationResult = Apollo.MutationResult<CreateShotAttributeDefinitionMutation>;
-export type CreateShotAttributeDefinitionMutationOptions = Apollo.BaseMutationOptions<CreateShotAttributeDefinitionMutation, CreateShotAttributeDefinitionMutationVariables>;
+export type CreateShotAttributeDefinitionMutationResult = ApolloReactCommon.MutationResult<CreateShotAttributeDefinitionMutation>;
+export type CreateShotAttributeDefinitionMutationOptions = ApolloReactCommon.BaseMutationOptions<CreateShotAttributeDefinitionMutation, CreateShotAttributeDefinitionMutationVariables>;
 export const UpdateShotDefinitionDocument = gql`
     mutation updateShotDefinition($id: BigInteger!, $position: Int!) {
   updateShotAttributeDefinition(editDTO: {id: $id, position: $position}) {
@@ -3275,7 +3193,7 @@ export const UpdateShotDefinitionDocument = gql`
   }
 }
     `;
-export type UpdateShotDefinitionMutationFn = Apollo.MutationFunction<UpdateShotDefinitionMutation, UpdateShotDefinitionMutationVariables>;
+export type UpdateShotDefinitionMutationFn = ApolloReactCommon.MutationFunction<UpdateShotDefinitionMutation, UpdateShotDefinitionMutationVariables>;
 
 /**
  * __useUpdateShotDefinitionMutation__
@@ -3295,13 +3213,13 @@ export type UpdateShotDefinitionMutationFn = Apollo.MutationFunction<UpdateShotD
  *   },
  * });
  */
-export function useUpdateShotDefinitionMutation(baseOptions?: Apollo.MutationHookOptions<UpdateShotDefinitionMutation, UpdateShotDefinitionMutationVariables>) {
+export function useUpdateShotDefinitionMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateShotDefinitionMutation, UpdateShotDefinitionMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<UpdateShotDefinitionMutation, UpdateShotDefinitionMutationVariables>(UpdateShotDefinitionDocument, options);
+        return ApolloReactHooks.useMutation<UpdateShotDefinitionMutation, UpdateShotDefinitionMutationVariables>(UpdateShotDefinitionDocument, options);
       }
 export type UpdateShotDefinitionMutationHookResult = ReturnType<typeof useUpdateShotDefinitionMutation>;
-export type UpdateShotDefinitionMutationResult = Apollo.MutationResult<UpdateShotDefinitionMutation>;
-export type UpdateShotDefinitionMutationOptions = Apollo.BaseMutationOptions<UpdateShotDefinitionMutation, UpdateShotDefinitionMutationVariables>;
+export type UpdateShotDefinitionMutationResult = ApolloReactCommon.MutationResult<UpdateShotDefinitionMutation>;
+export type UpdateShotDefinitionMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateShotDefinitionMutation, UpdateShotDefinitionMutationVariables>;
 export const CreateSceneAttributeDefinitionDocument = gql`
     mutation createSceneAttributeDefinition($shotlistId: String!, $attributeType: SceneAttributeType!) {
   createSceneAttributeDefinition(
@@ -3313,7 +3231,7 @@ export const CreateSceneAttributeDefinitionDocument = gql`
   }
 }
     `;
-export type CreateSceneAttributeDefinitionMutationFn = Apollo.MutationFunction<CreateSceneAttributeDefinitionMutation, CreateSceneAttributeDefinitionMutationVariables>;
+export type CreateSceneAttributeDefinitionMutationFn = ApolloReactCommon.MutationFunction<CreateSceneAttributeDefinitionMutation, CreateSceneAttributeDefinitionMutationVariables>;
 
 /**
  * __useCreateSceneAttributeDefinitionMutation__
@@ -3333,13 +3251,13 @@ export type CreateSceneAttributeDefinitionMutationFn = Apollo.MutationFunction<C
  *   },
  * });
  */
-export function useCreateSceneAttributeDefinitionMutation(baseOptions?: Apollo.MutationHookOptions<CreateSceneAttributeDefinitionMutation, CreateSceneAttributeDefinitionMutationVariables>) {
+export function useCreateSceneAttributeDefinitionMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<CreateSceneAttributeDefinitionMutation, CreateSceneAttributeDefinitionMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<CreateSceneAttributeDefinitionMutation, CreateSceneAttributeDefinitionMutationVariables>(CreateSceneAttributeDefinitionDocument, options);
+        return ApolloReactHooks.useMutation<CreateSceneAttributeDefinitionMutation, CreateSceneAttributeDefinitionMutationVariables>(CreateSceneAttributeDefinitionDocument, options);
       }
 export type CreateSceneAttributeDefinitionMutationHookResult = ReturnType<typeof useCreateSceneAttributeDefinitionMutation>;
-export type CreateSceneAttributeDefinitionMutationResult = Apollo.MutationResult<CreateSceneAttributeDefinitionMutation>;
-export type CreateSceneAttributeDefinitionMutationOptions = Apollo.BaseMutationOptions<CreateSceneAttributeDefinitionMutation, CreateSceneAttributeDefinitionMutationVariables>;
+export type CreateSceneAttributeDefinitionMutationResult = ApolloReactCommon.MutationResult<CreateSceneAttributeDefinitionMutation>;
+export type CreateSceneAttributeDefinitionMutationOptions = ApolloReactCommon.BaseMutationOptions<CreateSceneAttributeDefinitionMutation, CreateSceneAttributeDefinitionMutationVariables>;
 export const UpdateSceneDefinitionDocument = gql`
     mutation updateSceneDefinition($id: BigInteger!, $position: Int!) {
   updateSceneAttributeDefinition(editDTO: {id: $id, position: $position}) {
@@ -3348,7 +3266,7 @@ export const UpdateSceneDefinitionDocument = gql`
   }
 }
     `;
-export type UpdateSceneDefinitionMutationFn = Apollo.MutationFunction<UpdateSceneDefinitionMutation, UpdateSceneDefinitionMutationVariables>;
+export type UpdateSceneDefinitionMutationFn = ApolloReactCommon.MutationFunction<UpdateSceneDefinitionMutation, UpdateSceneDefinitionMutationVariables>;
 
 /**
  * __useUpdateSceneDefinitionMutation__
@@ -3368,13 +3286,13 @@ export type UpdateSceneDefinitionMutationFn = Apollo.MutationFunction<UpdateScen
  *   },
  * });
  */
-export function useUpdateSceneDefinitionMutation(baseOptions?: Apollo.MutationHookOptions<UpdateSceneDefinitionMutation, UpdateSceneDefinitionMutationVariables>) {
+export function useUpdateSceneDefinitionMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateSceneDefinitionMutation, UpdateSceneDefinitionMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<UpdateSceneDefinitionMutation, UpdateSceneDefinitionMutationVariables>(UpdateSceneDefinitionDocument, options);
+        return ApolloReactHooks.useMutation<UpdateSceneDefinitionMutation, UpdateSceneDefinitionMutationVariables>(UpdateSceneDefinitionDocument, options);
       }
 export type UpdateSceneDefinitionMutationHookResult = ReturnType<typeof useUpdateSceneDefinitionMutation>;
-export type UpdateSceneDefinitionMutationResult = Apollo.MutationResult<UpdateSceneDefinitionMutation>;
-export type UpdateSceneDefinitionMutationOptions = Apollo.BaseMutationOptions<UpdateSceneDefinitionMutation, UpdateSceneDefinitionMutationVariables>;
+export type UpdateSceneDefinitionMutationResult = ApolloReactCommon.MutationResult<UpdateSceneDefinitionMutation>;
+export type UpdateSceneDefinitionMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateSceneDefinitionMutation, UpdateSceneDefinitionMutationVariables>;
 export const UpdateSceneAttributeDefinitionDocument = gql`
     mutation updateSceneAttributeDefinition($id: BigInteger!, $name: String!) {
   updateSceneAttributeDefinition(editDTO: {id: $id, name: $name}) {
@@ -3382,7 +3300,7 @@ export const UpdateSceneAttributeDefinitionDocument = gql`
   }
 }
     `;
-export type UpdateSceneAttributeDefinitionMutationFn = Apollo.MutationFunction<UpdateSceneAttributeDefinitionMutation, UpdateSceneAttributeDefinitionMutationVariables>;
+export type UpdateSceneAttributeDefinitionMutationFn = ApolloReactCommon.MutationFunction<UpdateSceneAttributeDefinitionMutation, UpdateSceneAttributeDefinitionMutationVariables>;
 
 /**
  * __useUpdateSceneAttributeDefinitionMutation__
@@ -3402,13 +3320,13 @@ export type UpdateSceneAttributeDefinitionMutationFn = Apollo.MutationFunction<U
  *   },
  * });
  */
-export function useUpdateSceneAttributeDefinitionMutation(baseOptions?: Apollo.MutationHookOptions<UpdateSceneAttributeDefinitionMutation, UpdateSceneAttributeDefinitionMutationVariables>) {
+export function useUpdateSceneAttributeDefinitionMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateSceneAttributeDefinitionMutation, UpdateSceneAttributeDefinitionMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<UpdateSceneAttributeDefinitionMutation, UpdateSceneAttributeDefinitionMutationVariables>(UpdateSceneAttributeDefinitionDocument, options);
+        return ApolloReactHooks.useMutation<UpdateSceneAttributeDefinitionMutation, UpdateSceneAttributeDefinitionMutationVariables>(UpdateSceneAttributeDefinitionDocument, options);
       }
 export type UpdateSceneAttributeDefinitionMutationHookResult = ReturnType<typeof useUpdateSceneAttributeDefinitionMutation>;
-export type UpdateSceneAttributeDefinitionMutationResult = Apollo.MutationResult<UpdateSceneAttributeDefinitionMutation>;
-export type UpdateSceneAttributeDefinitionMutationOptions = Apollo.BaseMutationOptions<UpdateSceneAttributeDefinitionMutation, UpdateSceneAttributeDefinitionMutationVariables>;
+export type UpdateSceneAttributeDefinitionMutationResult = ApolloReactCommon.MutationResult<UpdateSceneAttributeDefinitionMutation>;
+export type UpdateSceneAttributeDefinitionMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateSceneAttributeDefinitionMutation, UpdateSceneAttributeDefinitionMutationVariables>;
 export const DeleteSceneAttributeDefinitionDocument = gql`
     mutation deleteSceneAttributeDefinition($definitionId: BigInteger!) {
   deleteSceneAttributeDefinition(id: $definitionId) {
@@ -3416,7 +3334,7 @@ export const DeleteSceneAttributeDefinitionDocument = gql`
   }
 }
     `;
-export type DeleteSceneAttributeDefinitionMutationFn = Apollo.MutationFunction<DeleteSceneAttributeDefinitionMutation, DeleteSceneAttributeDefinitionMutationVariables>;
+export type DeleteSceneAttributeDefinitionMutationFn = ApolloReactCommon.MutationFunction<DeleteSceneAttributeDefinitionMutation, DeleteSceneAttributeDefinitionMutationVariables>;
 
 /**
  * __useDeleteSceneAttributeDefinitionMutation__
@@ -3435,13 +3353,13 @@ export type DeleteSceneAttributeDefinitionMutationFn = Apollo.MutationFunction<D
  *   },
  * });
  */
-export function useDeleteSceneAttributeDefinitionMutation(baseOptions?: Apollo.MutationHookOptions<DeleteSceneAttributeDefinitionMutation, DeleteSceneAttributeDefinitionMutationVariables>) {
+export function useDeleteSceneAttributeDefinitionMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<DeleteSceneAttributeDefinitionMutation, DeleteSceneAttributeDefinitionMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<DeleteSceneAttributeDefinitionMutation, DeleteSceneAttributeDefinitionMutationVariables>(DeleteSceneAttributeDefinitionDocument, options);
+        return ApolloReactHooks.useMutation<DeleteSceneAttributeDefinitionMutation, DeleteSceneAttributeDefinitionMutationVariables>(DeleteSceneAttributeDefinitionDocument, options);
       }
 export type DeleteSceneAttributeDefinitionMutationHookResult = ReturnType<typeof useDeleteSceneAttributeDefinitionMutation>;
-export type DeleteSceneAttributeDefinitionMutationResult = Apollo.MutationResult<DeleteSceneAttributeDefinitionMutation>;
-export type DeleteSceneAttributeDefinitionMutationOptions = Apollo.BaseMutationOptions<DeleteSceneAttributeDefinitionMutation, DeleteSceneAttributeDefinitionMutationVariables>;
+export type DeleteSceneAttributeDefinitionMutationResult = ApolloReactCommon.MutationResult<DeleteSceneAttributeDefinitionMutation>;
+export type DeleteSceneAttributeDefinitionMutationOptions = ApolloReactCommon.BaseMutationOptions<DeleteSceneAttributeDefinitionMutation, DeleteSceneAttributeDefinitionMutationVariables>;
 export const CreateSceneSelectAttributeOptionDocument = gql`
     mutation createSceneSelectAttributeOption($definitionId: BigInteger!) {
   createSceneSelectAttributeOption(
@@ -3452,7 +3370,7 @@ export const CreateSceneSelectAttributeOptionDocument = gql`
   }
 }
     `;
-export type CreateSceneSelectAttributeOptionMutationFn = Apollo.MutationFunction<CreateSceneSelectAttributeOptionMutation, CreateSceneSelectAttributeOptionMutationVariables>;
+export type CreateSceneSelectAttributeOptionMutationFn = ApolloReactCommon.MutationFunction<CreateSceneSelectAttributeOptionMutation, CreateSceneSelectAttributeOptionMutationVariables>;
 
 /**
  * __useCreateSceneSelectAttributeOptionMutation__
@@ -3471,13 +3389,13 @@ export type CreateSceneSelectAttributeOptionMutationFn = Apollo.MutationFunction
  *   },
  * });
  */
-export function useCreateSceneSelectAttributeOptionMutation(baseOptions?: Apollo.MutationHookOptions<CreateSceneSelectAttributeOptionMutation, CreateSceneSelectAttributeOptionMutationVariables>) {
+export function useCreateSceneSelectAttributeOptionMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<CreateSceneSelectAttributeOptionMutation, CreateSceneSelectAttributeOptionMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<CreateSceneSelectAttributeOptionMutation, CreateSceneSelectAttributeOptionMutationVariables>(CreateSceneSelectAttributeOptionDocument, options);
+        return ApolloReactHooks.useMutation<CreateSceneSelectAttributeOptionMutation, CreateSceneSelectAttributeOptionMutationVariables>(CreateSceneSelectAttributeOptionDocument, options);
       }
 export type CreateSceneSelectAttributeOptionMutationHookResult = ReturnType<typeof useCreateSceneSelectAttributeOptionMutation>;
-export type CreateSceneSelectAttributeOptionMutationResult = Apollo.MutationResult<CreateSceneSelectAttributeOptionMutation>;
-export type CreateSceneSelectAttributeOptionMutationOptions = Apollo.BaseMutationOptions<CreateSceneSelectAttributeOptionMutation, CreateSceneSelectAttributeOptionMutationVariables>;
+export type CreateSceneSelectAttributeOptionMutationResult = ApolloReactCommon.MutationResult<CreateSceneSelectAttributeOptionMutation>;
+export type CreateSceneSelectAttributeOptionMutationOptions = ApolloReactCommon.BaseMutationOptions<CreateSceneSelectAttributeOptionMutation, CreateSceneSelectAttributeOptionMutationVariables>;
 export const DeleteSceneSelectAttributeOptionDocument = gql`
     mutation deleteSceneSelectAttributeOption($optionId: BigInteger!) {
   deleteSceneSelectAttributeOption(id: $optionId) {
@@ -3485,7 +3403,7 @@ export const DeleteSceneSelectAttributeOptionDocument = gql`
   }
 }
     `;
-export type DeleteSceneSelectAttributeOptionMutationFn = Apollo.MutationFunction<DeleteSceneSelectAttributeOptionMutation, DeleteSceneSelectAttributeOptionMutationVariables>;
+export type DeleteSceneSelectAttributeOptionMutationFn = ApolloReactCommon.MutationFunction<DeleteSceneSelectAttributeOptionMutation, DeleteSceneSelectAttributeOptionMutationVariables>;
 
 /**
  * __useDeleteSceneSelectAttributeOptionMutation__
@@ -3504,13 +3422,13 @@ export type DeleteSceneSelectAttributeOptionMutationFn = Apollo.MutationFunction
  *   },
  * });
  */
-export function useDeleteSceneSelectAttributeOptionMutation(baseOptions?: Apollo.MutationHookOptions<DeleteSceneSelectAttributeOptionMutation, DeleteSceneSelectAttributeOptionMutationVariables>) {
+export function useDeleteSceneSelectAttributeOptionMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<DeleteSceneSelectAttributeOptionMutation, DeleteSceneSelectAttributeOptionMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<DeleteSceneSelectAttributeOptionMutation, DeleteSceneSelectAttributeOptionMutationVariables>(DeleteSceneSelectAttributeOptionDocument, options);
+        return ApolloReactHooks.useMutation<DeleteSceneSelectAttributeOptionMutation, DeleteSceneSelectAttributeOptionMutationVariables>(DeleteSceneSelectAttributeOptionDocument, options);
       }
 export type DeleteSceneSelectAttributeOptionMutationHookResult = ReturnType<typeof useDeleteSceneSelectAttributeOptionMutation>;
-export type DeleteSceneSelectAttributeOptionMutationResult = Apollo.MutationResult<DeleteSceneSelectAttributeOptionMutation>;
-export type DeleteSceneSelectAttributeOptionMutationOptions = Apollo.BaseMutationOptions<DeleteSceneSelectAttributeOptionMutation, DeleteSceneSelectAttributeOptionMutationVariables>;
+export type DeleteSceneSelectAttributeOptionMutationResult = ApolloReactCommon.MutationResult<DeleteSceneSelectAttributeOptionMutation>;
+export type DeleteSceneSelectAttributeOptionMutationOptions = ApolloReactCommon.BaseMutationOptions<DeleteSceneSelectAttributeOptionMutation, DeleteSceneSelectAttributeOptionMutationVariables>;
 export const UpdateSceneSelectAttributeOptionDocument = gql`
     mutation updateSceneSelectAttributeOption($id: BigInteger!, $name: String!) {
   updateSceneSelectAttributeOption(editDTO: {id: $id, name: $name}) {
@@ -3518,7 +3436,7 @@ export const UpdateSceneSelectAttributeOptionDocument = gql`
   }
 }
     `;
-export type UpdateSceneSelectAttributeOptionMutationFn = Apollo.MutationFunction<UpdateSceneSelectAttributeOptionMutation, UpdateSceneSelectAttributeOptionMutationVariables>;
+export type UpdateSceneSelectAttributeOptionMutationFn = ApolloReactCommon.MutationFunction<UpdateSceneSelectAttributeOptionMutation, UpdateSceneSelectAttributeOptionMutationVariables>;
 
 /**
  * __useUpdateSceneSelectAttributeOptionMutation__
@@ -3538,13 +3456,13 @@ export type UpdateSceneSelectAttributeOptionMutationFn = Apollo.MutationFunction
  *   },
  * });
  */
-export function useUpdateSceneSelectAttributeOptionMutation(baseOptions?: Apollo.MutationHookOptions<UpdateSceneSelectAttributeOptionMutation, UpdateSceneSelectAttributeOptionMutationVariables>) {
+export function useUpdateSceneSelectAttributeOptionMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateSceneSelectAttributeOptionMutation, UpdateSceneSelectAttributeOptionMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<UpdateSceneSelectAttributeOptionMutation, UpdateSceneSelectAttributeOptionMutationVariables>(UpdateSceneSelectAttributeOptionDocument, options);
+        return ApolloReactHooks.useMutation<UpdateSceneSelectAttributeOptionMutation, UpdateSceneSelectAttributeOptionMutationVariables>(UpdateSceneSelectAttributeOptionDocument, options);
       }
 export type UpdateSceneSelectAttributeOptionMutationHookResult = ReturnType<typeof useUpdateSceneSelectAttributeOptionMutation>;
-export type UpdateSceneSelectAttributeOptionMutationResult = Apollo.MutationResult<UpdateSceneSelectAttributeOptionMutation>;
-export type UpdateSceneSelectAttributeOptionMutationOptions = Apollo.BaseMutationOptions<UpdateSceneSelectAttributeOptionMutation, UpdateSceneSelectAttributeOptionMutationVariables>;
+export type UpdateSceneSelectAttributeOptionMutationResult = ApolloReactCommon.MutationResult<UpdateSceneSelectAttributeOptionMutation>;
+export type UpdateSceneSelectAttributeOptionMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateSceneSelectAttributeOptionMutation, UpdateSceneSelectAttributeOptionMutationVariables>;
 export const UpdateShotAttributeDefinitionDocument = gql`
     mutation updateShotAttributeDefinition($id: BigInteger!, $name: String!) {
   updateShotAttributeDefinition(editDTO: {id: $id, name: $name}) {
@@ -3552,7 +3470,7 @@ export const UpdateShotAttributeDefinitionDocument = gql`
   }
 }
     `;
-export type UpdateShotAttributeDefinitionMutationFn = Apollo.MutationFunction<UpdateShotAttributeDefinitionMutation, UpdateShotAttributeDefinitionMutationVariables>;
+export type UpdateShotAttributeDefinitionMutationFn = ApolloReactCommon.MutationFunction<UpdateShotAttributeDefinitionMutation, UpdateShotAttributeDefinitionMutationVariables>;
 
 /**
  * __useUpdateShotAttributeDefinitionMutation__
@@ -3572,13 +3490,13 @@ export type UpdateShotAttributeDefinitionMutationFn = Apollo.MutationFunction<Up
  *   },
  * });
  */
-export function useUpdateShotAttributeDefinitionMutation(baseOptions?: Apollo.MutationHookOptions<UpdateShotAttributeDefinitionMutation, UpdateShotAttributeDefinitionMutationVariables>) {
+export function useUpdateShotAttributeDefinitionMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateShotAttributeDefinitionMutation, UpdateShotAttributeDefinitionMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<UpdateShotAttributeDefinitionMutation, UpdateShotAttributeDefinitionMutationVariables>(UpdateShotAttributeDefinitionDocument, options);
+        return ApolloReactHooks.useMutation<UpdateShotAttributeDefinitionMutation, UpdateShotAttributeDefinitionMutationVariables>(UpdateShotAttributeDefinitionDocument, options);
       }
 export type UpdateShotAttributeDefinitionMutationHookResult = ReturnType<typeof useUpdateShotAttributeDefinitionMutation>;
-export type UpdateShotAttributeDefinitionMutationResult = Apollo.MutationResult<UpdateShotAttributeDefinitionMutation>;
-export type UpdateShotAttributeDefinitionMutationOptions = Apollo.BaseMutationOptions<UpdateShotAttributeDefinitionMutation, UpdateShotAttributeDefinitionMutationVariables>;
+export type UpdateShotAttributeDefinitionMutationResult = ApolloReactCommon.MutationResult<UpdateShotAttributeDefinitionMutation>;
+export type UpdateShotAttributeDefinitionMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateShotAttributeDefinitionMutation, UpdateShotAttributeDefinitionMutationVariables>;
 export const DeleteShotAttributeDefinitionDocument = gql`
     mutation deleteShotAttributeDefinition($definitionId: BigInteger!) {
   deleteShotAttributeDefinition(id: $definitionId) {
@@ -3586,7 +3504,7 @@ export const DeleteShotAttributeDefinitionDocument = gql`
   }
 }
     `;
-export type DeleteShotAttributeDefinitionMutationFn = Apollo.MutationFunction<DeleteShotAttributeDefinitionMutation, DeleteShotAttributeDefinitionMutationVariables>;
+export type DeleteShotAttributeDefinitionMutationFn = ApolloReactCommon.MutationFunction<DeleteShotAttributeDefinitionMutation, DeleteShotAttributeDefinitionMutationVariables>;
 
 /**
  * __useDeleteShotAttributeDefinitionMutation__
@@ -3605,13 +3523,13 @@ export type DeleteShotAttributeDefinitionMutationFn = Apollo.MutationFunction<De
  *   },
  * });
  */
-export function useDeleteShotAttributeDefinitionMutation(baseOptions?: Apollo.MutationHookOptions<DeleteShotAttributeDefinitionMutation, DeleteShotAttributeDefinitionMutationVariables>) {
+export function useDeleteShotAttributeDefinitionMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<DeleteShotAttributeDefinitionMutation, DeleteShotAttributeDefinitionMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<DeleteShotAttributeDefinitionMutation, DeleteShotAttributeDefinitionMutationVariables>(DeleteShotAttributeDefinitionDocument, options);
+        return ApolloReactHooks.useMutation<DeleteShotAttributeDefinitionMutation, DeleteShotAttributeDefinitionMutationVariables>(DeleteShotAttributeDefinitionDocument, options);
       }
 export type DeleteShotAttributeDefinitionMutationHookResult = ReturnType<typeof useDeleteShotAttributeDefinitionMutation>;
-export type DeleteShotAttributeDefinitionMutationResult = Apollo.MutationResult<DeleteShotAttributeDefinitionMutation>;
-export type DeleteShotAttributeDefinitionMutationOptions = Apollo.BaseMutationOptions<DeleteShotAttributeDefinitionMutation, DeleteShotAttributeDefinitionMutationVariables>;
+export type DeleteShotAttributeDefinitionMutationResult = ApolloReactCommon.MutationResult<DeleteShotAttributeDefinitionMutation>;
+export type DeleteShotAttributeDefinitionMutationOptions = ApolloReactCommon.BaseMutationOptions<DeleteShotAttributeDefinitionMutation, DeleteShotAttributeDefinitionMutationVariables>;
 export const CreateShotSelectAttributeOptionDocument = gql`
     mutation createShotSelectAttributeOption($definitionId: BigInteger!) {
   createShotSelectAttributeOption(
@@ -3622,7 +3540,7 @@ export const CreateShotSelectAttributeOptionDocument = gql`
   }
 }
     `;
-export type CreateShotSelectAttributeOptionMutationFn = Apollo.MutationFunction<CreateShotSelectAttributeOptionMutation, CreateShotSelectAttributeOptionMutationVariables>;
+export type CreateShotSelectAttributeOptionMutationFn = ApolloReactCommon.MutationFunction<CreateShotSelectAttributeOptionMutation, CreateShotSelectAttributeOptionMutationVariables>;
 
 /**
  * __useCreateShotSelectAttributeOptionMutation__
@@ -3641,13 +3559,13 @@ export type CreateShotSelectAttributeOptionMutationFn = Apollo.MutationFunction<
  *   },
  * });
  */
-export function useCreateShotSelectAttributeOptionMutation(baseOptions?: Apollo.MutationHookOptions<CreateShotSelectAttributeOptionMutation, CreateShotSelectAttributeOptionMutationVariables>) {
+export function useCreateShotSelectAttributeOptionMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<CreateShotSelectAttributeOptionMutation, CreateShotSelectAttributeOptionMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<CreateShotSelectAttributeOptionMutation, CreateShotSelectAttributeOptionMutationVariables>(CreateShotSelectAttributeOptionDocument, options);
+        return ApolloReactHooks.useMutation<CreateShotSelectAttributeOptionMutation, CreateShotSelectAttributeOptionMutationVariables>(CreateShotSelectAttributeOptionDocument, options);
       }
 export type CreateShotSelectAttributeOptionMutationHookResult = ReturnType<typeof useCreateShotSelectAttributeOptionMutation>;
-export type CreateShotSelectAttributeOptionMutationResult = Apollo.MutationResult<CreateShotSelectAttributeOptionMutation>;
-export type CreateShotSelectAttributeOptionMutationOptions = Apollo.BaseMutationOptions<CreateShotSelectAttributeOptionMutation, CreateShotSelectAttributeOptionMutationVariables>;
+export type CreateShotSelectAttributeOptionMutationResult = ApolloReactCommon.MutationResult<CreateShotSelectAttributeOptionMutation>;
+export type CreateShotSelectAttributeOptionMutationOptions = ApolloReactCommon.BaseMutationOptions<CreateShotSelectAttributeOptionMutation, CreateShotSelectAttributeOptionMutationVariables>;
 export const DeleteShotSelectAttributeOptionDocument = gql`
     mutation deleteShotSelectAttributeOption($optionId: BigInteger!) {
   deleteShotSelectAttributeOption(id: $optionId) {
@@ -3655,7 +3573,7 @@ export const DeleteShotSelectAttributeOptionDocument = gql`
   }
 }
     `;
-export type DeleteShotSelectAttributeOptionMutationFn = Apollo.MutationFunction<DeleteShotSelectAttributeOptionMutation, DeleteShotSelectAttributeOptionMutationVariables>;
+export type DeleteShotSelectAttributeOptionMutationFn = ApolloReactCommon.MutationFunction<DeleteShotSelectAttributeOptionMutation, DeleteShotSelectAttributeOptionMutationVariables>;
 
 /**
  * __useDeleteShotSelectAttributeOptionMutation__
@@ -3674,13 +3592,13 @@ export type DeleteShotSelectAttributeOptionMutationFn = Apollo.MutationFunction<
  *   },
  * });
  */
-export function useDeleteShotSelectAttributeOptionMutation(baseOptions?: Apollo.MutationHookOptions<DeleteShotSelectAttributeOptionMutation, DeleteShotSelectAttributeOptionMutationVariables>) {
+export function useDeleteShotSelectAttributeOptionMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<DeleteShotSelectAttributeOptionMutation, DeleteShotSelectAttributeOptionMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<DeleteShotSelectAttributeOptionMutation, DeleteShotSelectAttributeOptionMutationVariables>(DeleteShotSelectAttributeOptionDocument, options);
+        return ApolloReactHooks.useMutation<DeleteShotSelectAttributeOptionMutation, DeleteShotSelectAttributeOptionMutationVariables>(DeleteShotSelectAttributeOptionDocument, options);
       }
 export type DeleteShotSelectAttributeOptionMutationHookResult = ReturnType<typeof useDeleteShotSelectAttributeOptionMutation>;
-export type DeleteShotSelectAttributeOptionMutationResult = Apollo.MutationResult<DeleteShotSelectAttributeOptionMutation>;
-export type DeleteShotSelectAttributeOptionMutationOptions = Apollo.BaseMutationOptions<DeleteShotSelectAttributeOptionMutation, DeleteShotSelectAttributeOptionMutationVariables>;
+export type DeleteShotSelectAttributeOptionMutationResult = ApolloReactCommon.MutationResult<DeleteShotSelectAttributeOptionMutation>;
+export type DeleteShotSelectAttributeOptionMutationOptions = ApolloReactCommon.BaseMutationOptions<DeleteShotSelectAttributeOptionMutation, DeleteShotSelectAttributeOptionMutationVariables>;
 export const UpdateShotSelectAttributeOptionDocument = gql`
     mutation updateShotSelectAttributeOption($id: BigInteger!, $name: String!) {
   updateShotSelectAttributeOption(editDTO: {id: $id, name: $name}) {
@@ -3688,7 +3606,7 @@ export const UpdateShotSelectAttributeOptionDocument = gql`
   }
 }
     `;
-export type UpdateShotSelectAttributeOptionMutationFn = Apollo.MutationFunction<UpdateShotSelectAttributeOptionMutation, UpdateShotSelectAttributeOptionMutationVariables>;
+export type UpdateShotSelectAttributeOptionMutationFn = ApolloReactCommon.MutationFunction<UpdateShotSelectAttributeOptionMutation, UpdateShotSelectAttributeOptionMutationVariables>;
 
 /**
  * __useUpdateShotSelectAttributeOptionMutation__
@@ -3708,13 +3626,13 @@ export type UpdateShotSelectAttributeOptionMutationFn = Apollo.MutationFunction<
  *   },
  * });
  */
-export function useUpdateShotSelectAttributeOptionMutation(baseOptions?: Apollo.MutationHookOptions<UpdateShotSelectAttributeOptionMutation, UpdateShotSelectAttributeOptionMutationVariables>) {
+export function useUpdateShotSelectAttributeOptionMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateShotSelectAttributeOptionMutation, UpdateShotSelectAttributeOptionMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<UpdateShotSelectAttributeOptionMutation, UpdateShotSelectAttributeOptionMutationVariables>(UpdateShotSelectAttributeOptionDocument, options);
+        return ApolloReactHooks.useMutation<UpdateShotSelectAttributeOptionMutation, UpdateShotSelectAttributeOptionMutationVariables>(UpdateShotSelectAttributeOptionDocument, options);
       }
 export type UpdateShotSelectAttributeOptionMutationHookResult = ReturnType<typeof useUpdateShotSelectAttributeOptionMutation>;
-export type UpdateShotSelectAttributeOptionMutationResult = Apollo.MutationResult<UpdateShotSelectAttributeOptionMutation>;
-export type UpdateShotSelectAttributeOptionMutationOptions = Apollo.BaseMutationOptions<UpdateShotSelectAttributeOptionMutation, UpdateShotSelectAttributeOptionMutationVariables>;
+export type UpdateShotSelectAttributeOptionMutationResult = ApolloReactCommon.MutationResult<UpdateShotSelectAttributeOptionMutation>;
+export type UpdateShotSelectAttributeOptionMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateShotSelectAttributeOptionMutation, UpdateShotSelectAttributeOptionMutationVariables>;
 export const AddCollaborationDocument = gql`
     mutation addCollaboration($shotlistId: String!, $email: String!) {
   addCollaboration(createDTO: {shotlistId: $shotlistId, email: $email}) {
@@ -3730,7 +3648,7 @@ export const AddCollaborationDocument = gql`
   }
 }
     `;
-export type AddCollaborationMutationFn = Apollo.MutationFunction<AddCollaborationMutation, AddCollaborationMutationVariables>;
+export type AddCollaborationMutationFn = ApolloReactCommon.MutationFunction<AddCollaborationMutation, AddCollaborationMutationVariables>;
 
 /**
  * __useAddCollaborationMutation__
@@ -3750,13 +3668,13 @@ export type AddCollaborationMutationFn = Apollo.MutationFunction<AddCollaboratio
  *   },
  * });
  */
-export function useAddCollaborationMutation(baseOptions?: Apollo.MutationHookOptions<AddCollaborationMutation, AddCollaborationMutationVariables>) {
+export function useAddCollaborationMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<AddCollaborationMutation, AddCollaborationMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<AddCollaborationMutation, AddCollaborationMutationVariables>(AddCollaborationDocument, options);
+        return ApolloReactHooks.useMutation<AddCollaborationMutation, AddCollaborationMutationVariables>(AddCollaborationDocument, options);
       }
 export type AddCollaborationMutationHookResult = ReturnType<typeof useAddCollaborationMutation>;
-export type AddCollaborationMutationResult = Apollo.MutationResult<AddCollaborationMutation>;
-export type AddCollaborationMutationOptions = Apollo.BaseMutationOptions<AddCollaborationMutation, AddCollaborationMutationVariables>;
+export type AddCollaborationMutationResult = ApolloReactCommon.MutationResult<AddCollaborationMutation>;
+export type AddCollaborationMutationOptions = ApolloReactCommon.BaseMutationOptions<AddCollaborationMutation, AddCollaborationMutationVariables>;
 export const UpdateCollaborationDocument = gql`
     mutation updateCollaboration($collaborationId: String!, $collaborationType: CollaborationType!) {
   editCollaboration(
@@ -3767,7 +3685,7 @@ export const UpdateCollaborationDocument = gql`
   }
 }
     `;
-export type UpdateCollaborationMutationFn = Apollo.MutationFunction<UpdateCollaborationMutation, UpdateCollaborationMutationVariables>;
+export type UpdateCollaborationMutationFn = ApolloReactCommon.MutationFunction<UpdateCollaborationMutation, UpdateCollaborationMutationVariables>;
 
 /**
  * __useUpdateCollaborationMutation__
@@ -3787,13 +3705,13 @@ export type UpdateCollaborationMutationFn = Apollo.MutationFunction<UpdateCollab
  *   },
  * });
  */
-export function useUpdateCollaborationMutation(baseOptions?: Apollo.MutationHookOptions<UpdateCollaborationMutation, UpdateCollaborationMutationVariables>) {
+export function useUpdateCollaborationMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateCollaborationMutation, UpdateCollaborationMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<UpdateCollaborationMutation, UpdateCollaborationMutationVariables>(UpdateCollaborationDocument, options);
+        return ApolloReactHooks.useMutation<UpdateCollaborationMutation, UpdateCollaborationMutationVariables>(UpdateCollaborationDocument, options);
       }
 export type UpdateCollaborationMutationHookResult = ReturnType<typeof useUpdateCollaborationMutation>;
-export type UpdateCollaborationMutationResult = Apollo.MutationResult<UpdateCollaborationMutation>;
-export type UpdateCollaborationMutationOptions = Apollo.BaseMutationOptions<UpdateCollaborationMutation, UpdateCollaborationMutationVariables>;
+export type UpdateCollaborationMutationResult = ApolloReactCommon.MutationResult<UpdateCollaborationMutation>;
+export type UpdateCollaborationMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateCollaborationMutation, UpdateCollaborationMutationVariables>;
 export const DeleteCollaborationDocument = gql`
     mutation deleteCollaboration($collaborationId: String!) {
   deleteCollaboration(id: $collaborationId) {
@@ -3801,7 +3719,7 @@ export const DeleteCollaborationDocument = gql`
   }
 }
     `;
-export type DeleteCollaborationMutationFn = Apollo.MutationFunction<DeleteCollaborationMutation, DeleteCollaborationMutationVariables>;
+export type DeleteCollaborationMutationFn = ApolloReactCommon.MutationFunction<DeleteCollaborationMutation, DeleteCollaborationMutationVariables>;
 
 /**
  * __useDeleteCollaborationMutation__
@@ -3820,13 +3738,13 @@ export type DeleteCollaborationMutationFn = Apollo.MutationFunction<DeleteCollab
  *   },
  * });
  */
-export function useDeleteCollaborationMutation(baseOptions?: Apollo.MutationHookOptions<DeleteCollaborationMutation, DeleteCollaborationMutationVariables>) {
+export function useDeleteCollaborationMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<DeleteCollaborationMutation, DeleteCollaborationMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<DeleteCollaborationMutation, DeleteCollaborationMutationVariables>(DeleteCollaborationDocument, options);
+        return ApolloReactHooks.useMutation<DeleteCollaborationMutation, DeleteCollaborationMutationVariables>(DeleteCollaborationDocument, options);
       }
 export type DeleteCollaborationMutationHookResult = ReturnType<typeof useDeleteCollaborationMutation>;
-export type DeleteCollaborationMutationResult = Apollo.MutationResult<DeleteCollaborationMutation>;
-export type DeleteCollaborationMutationOptions = Apollo.BaseMutationOptions<DeleteCollaborationMutation, DeleteCollaborationMutationVariables>;
+export type DeleteCollaborationMutationResult = ApolloReactCommon.MutationResult<DeleteCollaborationMutation>;
+export type DeleteCollaborationMutationOptions = ApolloReactCommon.BaseMutationOptions<DeleteCollaborationMutation, DeleteCollaborationMutationVariables>;
 export const RefreshCollaborationDocument = gql`
     mutation refreshCollaboration($collaborationId: String!) {
   refreshCollaboration(id: $collaborationId) {
@@ -3834,7 +3752,7 @@ export const RefreshCollaborationDocument = gql`
   }
 }
     `;
-export type RefreshCollaborationMutationFn = Apollo.MutationFunction<RefreshCollaborationMutation, RefreshCollaborationMutationVariables>;
+export type RefreshCollaborationMutationFn = ApolloReactCommon.MutationFunction<RefreshCollaborationMutation, RefreshCollaborationMutationVariables>;
 
 /**
  * __useRefreshCollaborationMutation__
@@ -3853,13 +3771,13 @@ export type RefreshCollaborationMutationFn = Apollo.MutationFunction<RefreshColl
  *   },
  * });
  */
-export function useRefreshCollaborationMutation(baseOptions?: Apollo.MutationHookOptions<RefreshCollaborationMutation, RefreshCollaborationMutationVariables>) {
+export function useRefreshCollaborationMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<RefreshCollaborationMutation, RefreshCollaborationMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<RefreshCollaborationMutation, RefreshCollaborationMutationVariables>(RefreshCollaborationDocument, options);
+        return ApolloReactHooks.useMutation<RefreshCollaborationMutation, RefreshCollaborationMutationVariables>(RefreshCollaborationDocument, options);
       }
 export type RefreshCollaborationMutationHookResult = ReturnType<typeof useRefreshCollaborationMutation>;
-export type RefreshCollaborationMutationResult = Apollo.MutationResult<RefreshCollaborationMutation>;
-export type RefreshCollaborationMutationOptions = Apollo.BaseMutationOptions<RefreshCollaborationMutation, RefreshCollaborationMutationVariables>;
+export type RefreshCollaborationMutationResult = ApolloReactCommon.MutationResult<RefreshCollaborationMutation>;
+export type RefreshCollaborationMutationOptions = ApolloReactCommon.BaseMutationOptions<RefreshCollaborationMutation, RefreshCollaborationMutationVariables>;
 export const LeaveCollaborationDocument = gql`
     mutation leaveCollaboration($shotlistId: String!) {
   leaveCollaboration(shotlistId: $shotlistId) {
@@ -3867,7 +3785,7 @@ export const LeaveCollaborationDocument = gql`
   }
 }
     `;
-export type LeaveCollaborationMutationFn = Apollo.MutationFunction<LeaveCollaborationMutation, LeaveCollaborationMutationVariables>;
+export type LeaveCollaborationMutationFn = ApolloReactCommon.MutationFunction<LeaveCollaborationMutation, LeaveCollaborationMutationVariables>;
 
 /**
  * __useLeaveCollaborationMutation__
@@ -3886,13 +3804,13 @@ export type LeaveCollaborationMutationFn = Apollo.MutationFunction<LeaveCollabor
  *   },
  * });
  */
-export function useLeaveCollaborationMutation(baseOptions?: Apollo.MutationHookOptions<LeaveCollaborationMutation, LeaveCollaborationMutationVariables>) {
+export function useLeaveCollaborationMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<LeaveCollaborationMutation, LeaveCollaborationMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<LeaveCollaborationMutation, LeaveCollaborationMutationVariables>(LeaveCollaborationDocument, options);
+        return ApolloReactHooks.useMutation<LeaveCollaborationMutation, LeaveCollaborationMutationVariables>(LeaveCollaborationDocument, options);
       }
 export type LeaveCollaborationMutationHookResult = ReturnType<typeof useLeaveCollaborationMutation>;
-export type LeaveCollaborationMutationResult = Apollo.MutationResult<LeaveCollaborationMutation>;
-export type LeaveCollaborationMutationOptions = Apollo.BaseMutationOptions<LeaveCollaborationMutation, LeaveCollaborationMutationVariables>;
+export type LeaveCollaborationMutationResult = ApolloReactCommon.MutationResult<LeaveCollaborationMutation>;
+export type LeaveCollaborationMutationOptions = ApolloReactCommon.BaseMutationOptions<LeaveCollaborationMutation, LeaveCollaborationMutationVariables>;
 export const ShotlistForExportDocument = gql`
     query shotlistForExport($id: String!) {
   shotlist(id: $id) {
@@ -3979,25 +3897,25 @@ export const ShotlistForExportDocument = gql`
  *   },
  * });
  */
-export function useShotlistForExportQuery(baseOptions: Apollo.QueryHookOptions<ShotlistForExportQuery, ShotlistForExportQueryVariables> & ({ variables: ShotlistForExportQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+export function useShotlistForExportQuery(baseOptions: ApolloReactHooks.QueryHookOptions<ShotlistForExportQuery, ShotlistForExportQueryVariables> & ({ variables: ShotlistForExportQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useQuery<ShotlistForExportQuery, ShotlistForExportQueryVariables>(ShotlistForExportDocument, options);
+        return ApolloReactHooks.useQuery<ShotlistForExportQuery, ShotlistForExportQueryVariables>(ShotlistForExportDocument, options);
       }
-export function useShotlistForExportLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<ShotlistForExportQuery, ShotlistForExportQueryVariables>) {
+export function useShotlistForExportLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<ShotlistForExportQuery, ShotlistForExportQueryVariables>) {
           const options = {...defaultOptions, ...baseOptions}
-          return Apollo.useLazyQuery<ShotlistForExportQuery, ShotlistForExportQueryVariables>(ShotlistForExportDocument, options);
+          return ApolloReactHooks.useLazyQuery<ShotlistForExportQuery, ShotlistForExportQueryVariables>(ShotlistForExportDocument, options);
         }
 // @ts-ignore
-export function useShotlistForExportSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<ShotlistForExportQuery, ShotlistForExportQueryVariables>): Apollo.UseSuspenseQueryResult<ShotlistForExportQuery, ShotlistForExportQueryVariables>;
-export function useShotlistForExportSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<ShotlistForExportQuery, ShotlistForExportQueryVariables>): Apollo.UseSuspenseQueryResult<ShotlistForExportQuery | undefined, ShotlistForExportQueryVariables>;
-export function useShotlistForExportSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<ShotlistForExportQuery, ShotlistForExportQueryVariables>) {
-          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return Apollo.useSuspenseQuery<ShotlistForExportQuery, ShotlistForExportQueryVariables>(ShotlistForExportDocument, options);
+export function useShotlistForExportSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<ShotlistForExportQuery, ShotlistForExportQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<ShotlistForExportQuery, ShotlistForExportQueryVariables>;
+export function useShotlistForExportSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<ShotlistForExportQuery, ShotlistForExportQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<ShotlistForExportQuery | undefined, ShotlistForExportQueryVariables>;
+export function useShotlistForExportSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<ShotlistForExportQuery, ShotlistForExportQueryVariables>) {
+          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return ApolloReactHooks.useSuspenseQuery<ShotlistForExportQuery, ShotlistForExportQueryVariables>(ShotlistForExportDocument, options);
         }
 export type ShotlistForExportQueryHookResult = ReturnType<typeof useShotlistForExportQuery>;
 export type ShotlistForExportLazyQueryHookResult = ReturnType<typeof useShotlistForExportLazyQuery>;
 export type ShotlistForExportSuspenseQueryHookResult = ReturnType<typeof useShotlistForExportSuspenseQuery>;
-export type ShotlistForExportQueryResult = Apollo.QueryResult<ShotlistForExportQuery, ShotlistForExportQueryVariables>;
+export type ShotlistForExportQueryResult = ApolloReactCommon.QueryResult<ShotlistForExportQuery, ShotlistForExportQueryVariables>;
 export const UpdateShotlistNameDocument = gql`
     mutation updateShotlistName($shotlistId: String!, $name: String!) {
   updateShotlist(editDTO: {id: $shotlistId, name: $name}) {
@@ -4006,7 +3924,7 @@ export const UpdateShotlistNameDocument = gql`
   }
 }
     `;
-export type UpdateShotlistNameMutationFn = Apollo.MutationFunction<UpdateShotlistNameMutation, UpdateShotlistNameMutationVariables>;
+export type UpdateShotlistNameMutationFn = ApolloReactCommon.MutationFunction<UpdateShotlistNameMutation, UpdateShotlistNameMutationVariables>;
 
 /**
  * __useUpdateShotlistNameMutation__
@@ -4026,13 +3944,13 @@ export type UpdateShotlistNameMutationFn = Apollo.MutationFunction<UpdateShotlis
  *   },
  * });
  */
-export function useUpdateShotlistNameMutation(baseOptions?: Apollo.MutationHookOptions<UpdateShotlistNameMutation, UpdateShotlistNameMutationVariables>) {
+export function useUpdateShotlistNameMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateShotlistNameMutation, UpdateShotlistNameMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<UpdateShotlistNameMutation, UpdateShotlistNameMutationVariables>(UpdateShotlistNameDocument, options);
+        return ApolloReactHooks.useMutation<UpdateShotlistNameMutation, UpdateShotlistNameMutationVariables>(UpdateShotlistNameDocument, options);
       }
 export type UpdateShotlistNameMutationHookResult = ReturnType<typeof useUpdateShotlistNameMutation>;
-export type UpdateShotlistNameMutationResult = Apollo.MutationResult<UpdateShotlistNameMutation>;
-export type UpdateShotlistNameMutationOptions = Apollo.BaseMutationOptions<UpdateShotlistNameMutation, UpdateShotlistNameMutationVariables>;
+export type UpdateShotlistNameMutationResult = ApolloReactCommon.MutationResult<UpdateShotlistNameMutation>;
+export type UpdateShotlistNameMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateShotlistNameMutation, UpdateShotlistNameMutationVariables>;
 export const DeleteShotlistDocument = gql`
     mutation deleteShotlist($id: String!) {
   deleteShotlist(id: $id) {
@@ -4040,7 +3958,7 @@ export const DeleteShotlistDocument = gql`
   }
 }
     `;
-export type DeleteShotlistMutationFn = Apollo.MutationFunction<DeleteShotlistMutation, DeleteShotlistMutationVariables>;
+export type DeleteShotlistMutationFn = ApolloReactCommon.MutationFunction<DeleteShotlistMutation, DeleteShotlistMutationVariables>;
 
 /**
  * __useDeleteShotlistMutation__
@@ -4059,13 +3977,13 @@ export type DeleteShotlistMutationFn = Apollo.MutationFunction<DeleteShotlistMut
  *   },
  * });
  */
-export function useDeleteShotlistMutation(baseOptions?: Apollo.MutationHookOptions<DeleteShotlistMutation, DeleteShotlistMutationVariables>) {
+export function useDeleteShotlistMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<DeleteShotlistMutation, DeleteShotlistMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<DeleteShotlistMutation, DeleteShotlistMutationVariables>(DeleteShotlistDocument, options);
+        return ApolloReactHooks.useMutation<DeleteShotlistMutation, DeleteShotlistMutationVariables>(DeleteShotlistDocument, options);
       }
 export type DeleteShotlistMutationHookResult = ReturnType<typeof useDeleteShotlistMutation>;
-export type DeleteShotlistMutationResult = Apollo.MutationResult<DeleteShotlistMutation>;
-export type DeleteShotlistMutationOptions = Apollo.BaseMutationOptions<DeleteShotlistMutation, DeleteShotlistMutationVariables>;
+export type DeleteShotlistMutationResult = ApolloReactCommon.MutationResult<DeleteShotlistMutation>;
+export type DeleteShotlistMutationOptions = ApolloReactCommon.BaseMutationOptions<DeleteShotlistMutation, DeleteShotlistMutationVariables>;
 export const ArchiveShotlistDocument = gql`
     mutation archiveShotlist($id: String!, $isArchived: Boolean!) {
   updateShotlistAsOwner(editDTO: {id: $id, isArchived: $isArchived}) {
@@ -4073,7 +3991,7 @@ export const ArchiveShotlistDocument = gql`
   }
 }
     `;
-export type ArchiveShotlistMutationFn = Apollo.MutationFunction<ArchiveShotlistMutation, ArchiveShotlistMutationVariables>;
+export type ArchiveShotlistMutationFn = ApolloReactCommon.MutationFunction<ArchiveShotlistMutation, ArchiveShotlistMutationVariables>;
 
 /**
  * __useArchiveShotlistMutation__
@@ -4093,13 +4011,13 @@ export type ArchiveShotlistMutationFn = Apollo.MutationFunction<ArchiveShotlistM
  *   },
  * });
  */
-export function useArchiveShotlistMutation(baseOptions?: Apollo.MutationHookOptions<ArchiveShotlistMutation, ArchiveShotlistMutationVariables>) {
+export function useArchiveShotlistMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<ArchiveShotlistMutation, ArchiveShotlistMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<ArchiveShotlistMutation, ArchiveShotlistMutationVariables>(ArchiveShotlistDocument, options);
+        return ApolloReactHooks.useMutation<ArchiveShotlistMutation, ArchiveShotlistMutationVariables>(ArchiveShotlistDocument, options);
       }
 export type ArchiveShotlistMutationHookResult = ReturnType<typeof useArchiveShotlistMutation>;
-export type ArchiveShotlistMutationResult = Apollo.MutationResult<ArchiveShotlistMutation>;
-export type ArchiveShotlistMutationOptions = Apollo.BaseMutationOptions<ArchiveShotlistMutation, ArchiveShotlistMutationVariables>;
+export type ArchiveShotlistMutationResult = ApolloReactCommon.MutationResult<ArchiveShotlistMutation>;
+export type ArchiveShotlistMutationOptions = ApolloReactCommon.BaseMutationOptions<ArchiveShotlistMutation, ArchiveShotlistMutationVariables>;
 export const DataDocument = gql`
     query data($shotlistId: String!) {
   shotlist(id: $shotlistId) {
@@ -4203,25 +4121,25 @@ export const DataDocument = gql`
  *   },
  * });
  */
-export function useDataQuery(baseOptions: Apollo.QueryHookOptions<DataQuery, DataQueryVariables> & ({ variables: DataQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+export function useDataQuery(baseOptions: ApolloReactHooks.QueryHookOptions<DataQuery, DataQueryVariables> & ({ variables: DataQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useQuery<DataQuery, DataQueryVariables>(DataDocument, options);
+        return ApolloReactHooks.useQuery<DataQuery, DataQueryVariables>(DataDocument, options);
       }
-export function useDataLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<DataQuery, DataQueryVariables>) {
+export function useDataLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<DataQuery, DataQueryVariables>) {
           const options = {...defaultOptions, ...baseOptions}
-          return Apollo.useLazyQuery<DataQuery, DataQueryVariables>(DataDocument, options);
+          return ApolloReactHooks.useLazyQuery<DataQuery, DataQueryVariables>(DataDocument, options);
         }
 // @ts-ignore
-export function useDataSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<DataQuery, DataQueryVariables>): Apollo.UseSuspenseQueryResult<DataQuery, DataQueryVariables>;
-export function useDataSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<DataQuery, DataQueryVariables>): Apollo.UseSuspenseQueryResult<DataQuery | undefined, DataQueryVariables>;
-export function useDataSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<DataQuery, DataQueryVariables>) {
-          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return Apollo.useSuspenseQuery<DataQuery, DataQueryVariables>(DataDocument, options);
+export function useDataSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<DataQuery, DataQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<DataQuery, DataQueryVariables>;
+export function useDataSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<DataQuery, DataQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<DataQuery | undefined, DataQueryVariables>;
+export function useDataSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<DataQuery, DataQueryVariables>) {
+          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return ApolloReactHooks.useSuspenseQuery<DataQuery, DataQueryVariables>(DataDocument, options);
         }
 export type DataQueryHookResult = ReturnType<typeof useDataQuery>;
 export type DataLazyQueryHookResult = ReturnType<typeof useDataLazyQuery>;
 export type DataSuspenseQueryHookResult = ReturnType<typeof useDataSuspenseQuery>;
-export type DataQueryResult = Apollo.QueryResult<DataQuery, DataQueryVariables>;
+export type DataQueryResult = ApolloReactCommon.QueryResult<DataQuery, DataQueryVariables>;
 export const DeleteSceneDocument = gql`
     mutation deleteScene($sceneId: String!) {
   deleteScene(id: $sceneId) {
@@ -4229,7 +4147,7 @@ export const DeleteSceneDocument = gql`
   }
 }
     `;
-export type DeleteSceneMutationFn = Apollo.MutationFunction<DeleteSceneMutation, DeleteSceneMutationVariables>;
+export type DeleteSceneMutationFn = ApolloReactCommon.MutationFunction<DeleteSceneMutation, DeleteSceneMutationVariables>;
 
 /**
  * __useDeleteSceneMutation__
@@ -4248,13 +4166,13 @@ export type DeleteSceneMutationFn = Apollo.MutationFunction<DeleteSceneMutation,
  *   },
  * });
  */
-export function useDeleteSceneMutation(baseOptions?: Apollo.MutationHookOptions<DeleteSceneMutation, DeleteSceneMutationVariables>) {
+export function useDeleteSceneMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<DeleteSceneMutation, DeleteSceneMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<DeleteSceneMutation, DeleteSceneMutationVariables>(DeleteSceneDocument, options);
+        return ApolloReactHooks.useMutation<DeleteSceneMutation, DeleteSceneMutationVariables>(DeleteSceneDocument, options);
       }
 export type DeleteSceneMutationHookResult = ReturnType<typeof useDeleteSceneMutation>;
-export type DeleteSceneMutationResult = Apollo.MutationResult<DeleteSceneMutation>;
-export type DeleteSceneMutationOptions = Apollo.BaseMutationOptions<DeleteSceneMutation, DeleteSceneMutationVariables>;
+export type DeleteSceneMutationResult = ApolloReactCommon.MutationResult<DeleteSceneMutation>;
+export type DeleteSceneMutationOptions = ApolloReactCommon.BaseMutationOptions<DeleteSceneMutation, DeleteSceneMutationVariables>;
 export const CreateSceneOptionDocument = gql`
     mutation createSceneOption($definitionId: BigInteger!, $name: String!) {
   createSceneSelectAttributeOption(
@@ -4265,7 +4183,7 @@ export const CreateSceneOptionDocument = gql`
   }
 }
     `;
-export type CreateSceneOptionMutationFn = Apollo.MutationFunction<CreateSceneOptionMutation, CreateSceneOptionMutationVariables>;
+export type CreateSceneOptionMutationFn = ApolloReactCommon.MutationFunction<CreateSceneOptionMutation, CreateSceneOptionMutationVariables>;
 
 /**
  * __useCreateSceneOptionMutation__
@@ -4285,13 +4203,13 @@ export type CreateSceneOptionMutationFn = Apollo.MutationFunction<CreateSceneOpt
  *   },
  * });
  */
-export function useCreateSceneOptionMutation(baseOptions?: Apollo.MutationHookOptions<CreateSceneOptionMutation, CreateSceneOptionMutationVariables>) {
+export function useCreateSceneOptionMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<CreateSceneOptionMutation, CreateSceneOptionMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<CreateSceneOptionMutation, CreateSceneOptionMutationVariables>(CreateSceneOptionDocument, options);
+        return ApolloReactHooks.useMutation<CreateSceneOptionMutation, CreateSceneOptionMutationVariables>(CreateSceneOptionDocument, options);
       }
 export type CreateSceneOptionMutationHookResult = ReturnType<typeof useCreateSceneOptionMutation>;
-export type CreateSceneOptionMutationResult = Apollo.MutationResult<CreateSceneOptionMutation>;
-export type CreateSceneOptionMutationOptions = Apollo.BaseMutationOptions<CreateSceneOptionMutation, CreateSceneOptionMutationVariables>;
+export type CreateSceneOptionMutationResult = ApolloReactCommon.MutationResult<CreateSceneOptionMutation>;
+export type CreateSceneOptionMutationOptions = ApolloReactCommon.BaseMutationOptions<CreateSceneOptionMutation, CreateSceneOptionMutationVariables>;
 export const UpdateSceneAttributeDocument = gql`
     mutation updateSceneAttribute($id: BigInteger!, $textValue: String, $singleSelectValue: BigInteger, $multiSelectValue: [BigInteger]) {
   updateSceneAttribute(
@@ -4301,7 +4219,7 @@ export const UpdateSceneAttributeDocument = gql`
   }
 }
     `;
-export type UpdateSceneAttributeMutationFn = Apollo.MutationFunction<UpdateSceneAttributeMutation, UpdateSceneAttributeMutationVariables>;
+export type UpdateSceneAttributeMutationFn = ApolloReactCommon.MutationFunction<UpdateSceneAttributeMutation, UpdateSceneAttributeMutationVariables>;
 
 /**
  * __useUpdateSceneAttributeMutation__
@@ -4323,13 +4241,13 @@ export type UpdateSceneAttributeMutationFn = Apollo.MutationFunction<UpdateScene
  *   },
  * });
  */
-export function useUpdateSceneAttributeMutation(baseOptions?: Apollo.MutationHookOptions<UpdateSceneAttributeMutation, UpdateSceneAttributeMutationVariables>) {
+export function useUpdateSceneAttributeMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateSceneAttributeMutation, UpdateSceneAttributeMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<UpdateSceneAttributeMutation, UpdateSceneAttributeMutationVariables>(UpdateSceneAttributeDocument, options);
+        return ApolloReactHooks.useMutation<UpdateSceneAttributeMutation, UpdateSceneAttributeMutationVariables>(UpdateSceneAttributeDocument, options);
       }
 export type UpdateSceneAttributeMutationHookResult = ReturnType<typeof useUpdateSceneAttributeMutation>;
-export type UpdateSceneAttributeMutationResult = Apollo.MutationResult<UpdateSceneAttributeMutation>;
-export type UpdateSceneAttributeMutationOptions = Apollo.BaseMutationOptions<UpdateSceneAttributeMutation, UpdateSceneAttributeMutationVariables>;
+export type UpdateSceneAttributeMutationResult = ApolloReactCommon.MutationResult<UpdateSceneAttributeMutation>;
+export type UpdateSceneAttributeMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateSceneAttributeMutation, UpdateSceneAttributeMutationVariables>;
 export const UpdateSceneDocument = gql`
     mutation updateScene($id: String!, $position: Int!) {
   updateScene(editDTO: {id: $id, position: $position}) {
@@ -4338,7 +4256,7 @@ export const UpdateSceneDocument = gql`
   }
 }
     `;
-export type UpdateSceneMutationFn = Apollo.MutationFunction<UpdateSceneMutation, UpdateSceneMutationVariables>;
+export type UpdateSceneMutationFn = ApolloReactCommon.MutationFunction<UpdateSceneMutation, UpdateSceneMutationVariables>;
 
 /**
  * __useUpdateSceneMutation__
@@ -4358,13 +4276,13 @@ export type UpdateSceneMutationFn = Apollo.MutationFunction<UpdateSceneMutation,
  *   },
  * });
  */
-export function useUpdateSceneMutation(baseOptions?: Apollo.MutationHookOptions<UpdateSceneMutation, UpdateSceneMutationVariables>) {
+export function useUpdateSceneMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateSceneMutation, UpdateSceneMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<UpdateSceneMutation, UpdateSceneMutationVariables>(UpdateSceneDocument, options);
+        return ApolloReactHooks.useMutation<UpdateSceneMutation, UpdateSceneMutationVariables>(UpdateSceneDocument, options);
       }
 export type UpdateSceneMutationHookResult = ReturnType<typeof useUpdateSceneMutation>;
-export type UpdateSceneMutationResult = Apollo.MutationResult<UpdateSceneMutation>;
-export type UpdateSceneMutationOptions = Apollo.BaseMutationOptions<UpdateSceneMutation, UpdateSceneMutationVariables>;
+export type UpdateSceneMutationResult = ApolloReactCommon.MutationResult<UpdateSceneMutation>;
+export type UpdateSceneMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateSceneMutation, UpdateSceneMutationVariables>;
 export const CreateSceneDocument = gql`
     mutation createScene($shotlistId: String!) {
   createScene(shotlistId: $shotlistId) {
@@ -4396,7 +4314,7 @@ export const CreateSceneDocument = gql`
   }
 }
     `;
-export type CreateSceneMutationFn = Apollo.MutationFunction<CreateSceneMutation, CreateSceneMutationVariables>;
+export type CreateSceneMutationFn = ApolloReactCommon.MutationFunction<CreateSceneMutation, CreateSceneMutationVariables>;
 
 /**
  * __useCreateSceneMutation__
@@ -4415,13 +4333,13 @@ export type CreateSceneMutationFn = Apollo.MutationFunction<CreateSceneMutation,
  *   },
  * });
  */
-export function useCreateSceneMutation(baseOptions?: Apollo.MutationHookOptions<CreateSceneMutation, CreateSceneMutationVariables>) {
+export function useCreateSceneMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<CreateSceneMutation, CreateSceneMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<CreateSceneMutation, CreateSceneMutationVariables>(CreateSceneDocument, options);
+        return ApolloReactHooks.useMutation<CreateSceneMutation, CreateSceneMutationVariables>(CreateSceneDocument, options);
       }
 export type CreateSceneMutationHookResult = ReturnType<typeof useCreateSceneMutation>;
-export type CreateSceneMutationResult = Apollo.MutationResult<CreateSceneMutation>;
-export type CreateSceneMutationOptions = Apollo.BaseMutationOptions<CreateSceneMutation, CreateSceneMutationVariables>;
+export type CreateSceneMutationResult = ApolloReactCommon.MutationResult<CreateSceneMutation>;
+export type CreateSceneMutationOptions = ApolloReactCommon.BaseMutationOptions<CreateSceneMutation, CreateSceneMutationVariables>;
 export const UpdateShotlistDocument = gql`
     mutation updateShotlist($shotlistId: String!, $name: String!) {
   updateShotlist(editDTO: {id: $shotlistId, name: $name}) {
@@ -4430,7 +4348,7 @@ export const UpdateShotlistDocument = gql`
   }
 }
     `;
-export type UpdateShotlistMutationFn = Apollo.MutationFunction<UpdateShotlistMutation, UpdateShotlistMutationVariables>;
+export type UpdateShotlistMutationFn = ApolloReactCommon.MutationFunction<UpdateShotlistMutation, UpdateShotlistMutationVariables>;
 
 /**
  * __useUpdateShotlistMutation__
@@ -4450,13 +4368,13 @@ export type UpdateShotlistMutationFn = Apollo.MutationFunction<UpdateShotlistMut
  *   },
  * });
  */
-export function useUpdateShotlistMutation(baseOptions?: Apollo.MutationHookOptions<UpdateShotlistMutation, UpdateShotlistMutationVariables>) {
+export function useUpdateShotlistMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateShotlistMutation, UpdateShotlistMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<UpdateShotlistMutation, UpdateShotlistMutationVariables>(UpdateShotlistDocument, options);
+        return ApolloReactHooks.useMutation<UpdateShotlistMutation, UpdateShotlistMutationVariables>(UpdateShotlistDocument, options);
       }
 export type UpdateShotlistMutationHookResult = ReturnType<typeof useUpdateShotlistMutation>;
-export type UpdateShotlistMutationResult = Apollo.MutationResult<UpdateShotlistMutation>;
-export type UpdateShotlistMutationOptions = Apollo.BaseMutationOptions<UpdateShotlistMutation, UpdateShotlistMutationVariables>;
+export type UpdateShotlistMutationResult = ApolloReactCommon.MutationResult<UpdateShotlistMutation>;
+export type UpdateShotlistMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateShotlistMutation, UpdateShotlistMutationVariables>;
 export const UpdateShotAttributeDocument = gql`
     mutation updateShotAttribute($id: BigInteger!, $textValue: String, $singleSelectValue: BigInteger, $multiSelectValue: [BigInteger]) {
   updateShotAttribute(
@@ -4466,7 +4384,7 @@ export const UpdateShotAttributeDocument = gql`
   }
 }
     `;
-export type UpdateShotAttributeMutationFn = Apollo.MutationFunction<UpdateShotAttributeMutation, UpdateShotAttributeMutationVariables>;
+export type UpdateShotAttributeMutationFn = ApolloReactCommon.MutationFunction<UpdateShotAttributeMutation, UpdateShotAttributeMutationVariables>;
 
 /**
  * __useUpdateShotAttributeMutation__
@@ -4488,13 +4406,13 @@ export type UpdateShotAttributeMutationFn = Apollo.MutationFunction<UpdateShotAt
  *   },
  * });
  */
-export function useUpdateShotAttributeMutation(baseOptions?: Apollo.MutationHookOptions<UpdateShotAttributeMutation, UpdateShotAttributeMutationVariables>) {
+export function useUpdateShotAttributeMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateShotAttributeMutation, UpdateShotAttributeMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<UpdateShotAttributeMutation, UpdateShotAttributeMutationVariables>(UpdateShotAttributeDocument, options);
+        return ApolloReactHooks.useMutation<UpdateShotAttributeMutation, UpdateShotAttributeMutationVariables>(UpdateShotAttributeDocument, options);
       }
 export type UpdateShotAttributeMutationHookResult = ReturnType<typeof useUpdateShotAttributeMutation>;
-export type UpdateShotAttributeMutationResult = Apollo.MutationResult<UpdateShotAttributeMutation>;
-export type UpdateShotAttributeMutationOptions = Apollo.BaseMutationOptions<UpdateShotAttributeMutation, UpdateShotAttributeMutationVariables>;
+export type UpdateShotAttributeMutationResult = ApolloReactCommon.MutationResult<UpdateShotAttributeMutation>;
+export type UpdateShotAttributeMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateShotAttributeMutation, UpdateShotAttributeMutationVariables>;
 export const UpdateCommentDocument = gql`
     mutation updateComment($id: String!, $text: String!) {
   updateComment(updateDTO: {id: $id, text: $text}) {
@@ -4502,7 +4420,7 @@ export const UpdateCommentDocument = gql`
   }
 }
     `;
-export type UpdateCommentMutationFn = Apollo.MutationFunction<UpdateCommentMutation, UpdateCommentMutationVariables>;
+export type UpdateCommentMutationFn = ApolloReactCommon.MutationFunction<UpdateCommentMutation, UpdateCommentMutationVariables>;
 
 /**
  * __useUpdateCommentMutation__
@@ -4522,13 +4440,13 @@ export type UpdateCommentMutationFn = Apollo.MutationFunction<UpdateCommentMutat
  *   },
  * });
  */
-export function useUpdateCommentMutation(baseOptions?: Apollo.MutationHookOptions<UpdateCommentMutation, UpdateCommentMutationVariables>) {
+export function useUpdateCommentMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateCommentMutation, UpdateCommentMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<UpdateCommentMutation, UpdateCommentMutationVariables>(UpdateCommentDocument, options);
+        return ApolloReactHooks.useMutation<UpdateCommentMutation, UpdateCommentMutationVariables>(UpdateCommentDocument, options);
       }
 export type UpdateCommentMutationHookResult = ReturnType<typeof useUpdateCommentMutation>;
-export type UpdateCommentMutationResult = Apollo.MutationResult<UpdateCommentMutation>;
-export type UpdateCommentMutationOptions = Apollo.BaseMutationOptions<UpdateCommentMutation, UpdateCommentMutationVariables>;
+export type UpdateCommentMutationResult = ApolloReactCommon.MutationResult<UpdateCommentMutation>;
+export type UpdateCommentMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateCommentMutation, UpdateCommentMutationVariables>;
 export const ArchiveCommentDocument = gql`
     mutation archiveComment($id: String!) {
   updateComment(updateDTO: {id: $id, isArchived: true}) {
@@ -4536,7 +4454,7 @@ export const ArchiveCommentDocument = gql`
   }
 }
     `;
-export type ArchiveCommentMutationFn = Apollo.MutationFunction<ArchiveCommentMutation, ArchiveCommentMutationVariables>;
+export type ArchiveCommentMutationFn = ApolloReactCommon.MutationFunction<ArchiveCommentMutation, ArchiveCommentMutationVariables>;
 
 /**
  * __useArchiveCommentMutation__
@@ -4555,13 +4473,13 @@ export type ArchiveCommentMutationFn = Apollo.MutationFunction<ArchiveCommentMut
  *   },
  * });
  */
-export function useArchiveCommentMutation(baseOptions?: Apollo.MutationHookOptions<ArchiveCommentMutation, ArchiveCommentMutationVariables>) {
+export function useArchiveCommentMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<ArchiveCommentMutation, ArchiveCommentMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<ArchiveCommentMutation, ArchiveCommentMutationVariables>(ArchiveCommentDocument, options);
+        return ApolloReactHooks.useMutation<ArchiveCommentMutation, ArchiveCommentMutationVariables>(ArchiveCommentDocument, options);
       }
 export type ArchiveCommentMutationHookResult = ReturnType<typeof useArchiveCommentMutation>;
-export type ArchiveCommentMutationResult = Apollo.MutationResult<ArchiveCommentMutation>;
-export type ArchiveCommentMutationOptions = Apollo.BaseMutationOptions<ArchiveCommentMutation, ArchiveCommentMutationVariables>;
+export type ArchiveCommentMutationResult = ApolloReactCommon.MutationResult<ArchiveCommentMutation>;
+export type ArchiveCommentMutationOptions = ApolloReactCommon.BaseMutationOptions<ArchiveCommentMutation, ArchiveCommentMutationVariables>;
 export const AddCommentDocument = gql`
     mutation addComment($id: String!, $shotId: String!, $text: String!) {
   addComment(createDTO: {id: $id, shotId: $shotId, text: $text}) {
@@ -4569,7 +4487,7 @@ export const AddCommentDocument = gql`
   }
 }
     `;
-export type AddCommentMutationFn = Apollo.MutationFunction<AddCommentMutation, AddCommentMutationVariables>;
+export type AddCommentMutationFn = ApolloReactCommon.MutationFunction<AddCommentMutation, AddCommentMutationVariables>;
 
 /**
  * __useAddCommentMutation__
@@ -4590,13 +4508,13 @@ export type AddCommentMutationFn = Apollo.MutationFunction<AddCommentMutation, A
  *   },
  * });
  */
-export function useAddCommentMutation(baseOptions?: Apollo.MutationHookOptions<AddCommentMutation, AddCommentMutationVariables>) {
+export function useAddCommentMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<AddCommentMutation, AddCommentMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<AddCommentMutation, AddCommentMutationVariables>(AddCommentDocument, options);
+        return ApolloReactHooks.useMutation<AddCommentMutation, AddCommentMutationVariables>(AddCommentDocument, options);
       }
 export type AddCommentMutationHookResult = ReturnType<typeof useAddCommentMutation>;
-export type AddCommentMutationResult = Apollo.MutationResult<AddCommentMutation>;
-export type AddCommentMutationOptions = Apollo.BaseMutationOptions<AddCommentMutation, AddCommentMutationVariables>;
+export type AddCommentMutationResult = ApolloReactCommon.MutationResult<AddCommentMutation>;
+export type AddCommentMutationOptions = ApolloReactCommon.BaseMutationOptions<AddCommentMutation, AddCommentMutationVariables>;
 export const CreateShotOptionDocument = gql`
     mutation createShotOption($definitionId: BigInteger!, $name: String!) {
   createShotSelectAttributeOption(
@@ -4607,7 +4525,7 @@ export const CreateShotOptionDocument = gql`
   }
 }
     `;
-export type CreateShotOptionMutationFn = Apollo.MutationFunction<CreateShotOptionMutation, CreateShotOptionMutationVariables>;
+export type CreateShotOptionMutationFn = ApolloReactCommon.MutationFunction<CreateShotOptionMutation, CreateShotOptionMutationVariables>;
 
 /**
  * __useCreateShotOptionMutation__
@@ -4627,13 +4545,13 @@ export type CreateShotOptionMutationFn = Apollo.MutationFunction<CreateShotOptio
  *   },
  * });
  */
-export function useCreateShotOptionMutation(baseOptions?: Apollo.MutationHookOptions<CreateShotOptionMutation, CreateShotOptionMutationVariables>) {
+export function useCreateShotOptionMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<CreateShotOptionMutation, CreateShotOptionMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<CreateShotOptionMutation, CreateShotOptionMutationVariables>(CreateShotOptionDocument, options);
+        return ApolloReactHooks.useMutation<CreateShotOptionMutation, CreateShotOptionMutationVariables>(CreateShotOptionDocument, options);
       }
 export type CreateShotOptionMutationHookResult = ReturnType<typeof useCreateShotOptionMutation>;
-export type CreateShotOptionMutationResult = Apollo.MutationResult<CreateShotOptionMutation>;
-export type CreateShotOptionMutationOptions = Apollo.BaseMutationOptions<CreateShotOptionMutation, CreateShotOptionMutationVariables>;
+export type CreateShotOptionMutationResult = ApolloReactCommon.MutationResult<CreateShotOptionMutation>;
+export type CreateShotOptionMutationOptions = ApolloReactCommon.BaseMutationOptions<CreateShotOptionMutation, CreateShotOptionMutationVariables>;
 export const DeleteShotDocument = gql`
     mutation deleteShot($shotId: String!) {
   deleteShot(id: $shotId) {
@@ -4641,7 +4559,7 @@ export const DeleteShotDocument = gql`
   }
 }
     `;
-export type DeleteShotMutationFn = Apollo.MutationFunction<DeleteShotMutation, DeleteShotMutationVariables>;
+export type DeleteShotMutationFn = ApolloReactCommon.MutationFunction<DeleteShotMutation, DeleteShotMutationVariables>;
 
 /**
  * __useDeleteShotMutation__
@@ -4660,13 +4578,13 @@ export type DeleteShotMutationFn = Apollo.MutationFunction<DeleteShotMutation, D
  *   },
  * });
  */
-export function useDeleteShotMutation(baseOptions?: Apollo.MutationHookOptions<DeleteShotMutation, DeleteShotMutationVariables>) {
+export function useDeleteShotMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<DeleteShotMutation, DeleteShotMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<DeleteShotMutation, DeleteShotMutationVariables>(DeleteShotDocument, options);
+        return ApolloReactHooks.useMutation<DeleteShotMutation, DeleteShotMutationVariables>(DeleteShotDocument, options);
       }
 export type DeleteShotMutationHookResult = ReturnType<typeof useDeleteShotMutation>;
-export type DeleteShotMutationResult = Apollo.MutationResult<DeleteShotMutation>;
-export type DeleteShotMutationOptions = Apollo.BaseMutationOptions<DeleteShotMutation, DeleteShotMutationVariables>;
+export type DeleteShotMutationResult = ApolloReactCommon.MutationResult<DeleteShotMutation>;
+export type DeleteShotMutationOptions = ApolloReactCommon.BaseMutationOptions<DeleteShotMutation, DeleteShotMutationVariables>;
 export const ShotsDocument = gql`
     query shots($sceneId: String!) {
   shots(sceneId: $sceneId) {
@@ -4727,25 +4645,25 @@ export const ShotsDocument = gql`
  *   },
  * });
  */
-export function useShotsQuery(baseOptions: Apollo.QueryHookOptions<ShotsQuery, ShotsQueryVariables> & ({ variables: ShotsQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+export function useShotsQuery(baseOptions: ApolloReactHooks.QueryHookOptions<ShotsQuery, ShotsQueryVariables> & ({ variables: ShotsQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useQuery<ShotsQuery, ShotsQueryVariables>(ShotsDocument, options);
+        return ApolloReactHooks.useQuery<ShotsQuery, ShotsQueryVariables>(ShotsDocument, options);
       }
-export function useShotsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<ShotsQuery, ShotsQueryVariables>) {
+export function useShotsLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<ShotsQuery, ShotsQueryVariables>) {
           const options = {...defaultOptions, ...baseOptions}
-          return Apollo.useLazyQuery<ShotsQuery, ShotsQueryVariables>(ShotsDocument, options);
+          return ApolloReactHooks.useLazyQuery<ShotsQuery, ShotsQueryVariables>(ShotsDocument, options);
         }
 // @ts-ignore
-export function useShotsSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<ShotsQuery, ShotsQueryVariables>): Apollo.UseSuspenseQueryResult<ShotsQuery, ShotsQueryVariables>;
-export function useShotsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<ShotsQuery, ShotsQueryVariables>): Apollo.UseSuspenseQueryResult<ShotsQuery | undefined, ShotsQueryVariables>;
-export function useShotsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<ShotsQuery, ShotsQueryVariables>) {
-          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return Apollo.useSuspenseQuery<ShotsQuery, ShotsQueryVariables>(ShotsDocument, options);
+export function useShotsSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<ShotsQuery, ShotsQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<ShotsQuery, ShotsQueryVariables>;
+export function useShotsSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<ShotsQuery, ShotsQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<ShotsQuery | undefined, ShotsQueryVariables>;
+export function useShotsSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<ShotsQuery, ShotsQueryVariables>) {
+          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return ApolloReactHooks.useSuspenseQuery<ShotsQuery, ShotsQueryVariables>(ShotsDocument, options);
         }
 export type ShotsQueryHookResult = ReturnType<typeof useShotsQuery>;
 export type ShotsLazyQueryHookResult = ReturnType<typeof useShotsLazyQuery>;
 export type ShotsSuspenseQueryHookResult = ReturnType<typeof useShotsSuspenseQuery>;
-export type ShotsQueryResult = Apollo.QueryResult<ShotsQuery, ShotsQueryVariables>;
+export type ShotsQueryResult = ApolloReactCommon.QueryResult<ShotsQuery, ShotsQueryVariables>;
 export const CreateShotDocument = gql`
     mutation createShot($sceneId: String!) {
   createShot(sceneId: $sceneId) {
@@ -4777,7 +4695,7 @@ export const CreateShotDocument = gql`
   }
 }
     `;
-export type CreateShotMutationFn = Apollo.MutationFunction<CreateShotMutation, CreateShotMutationVariables>;
+export type CreateShotMutationFn = ApolloReactCommon.MutationFunction<CreateShotMutation, CreateShotMutationVariables>;
 
 /**
  * __useCreateShotMutation__
@@ -4796,13 +4714,13 @@ export type CreateShotMutationFn = Apollo.MutationFunction<CreateShotMutation, C
  *   },
  * });
  */
-export function useCreateShotMutation(baseOptions?: Apollo.MutationHookOptions<CreateShotMutation, CreateShotMutationVariables>) {
+export function useCreateShotMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<CreateShotMutation, CreateShotMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<CreateShotMutation, CreateShotMutationVariables>(CreateShotDocument, options);
+        return ApolloReactHooks.useMutation<CreateShotMutation, CreateShotMutationVariables>(CreateShotDocument, options);
       }
 export type CreateShotMutationHookResult = ReturnType<typeof useCreateShotMutation>;
-export type CreateShotMutationResult = Apollo.MutationResult<CreateShotMutation>;
-export type CreateShotMutationOptions = Apollo.BaseMutationOptions<CreateShotMutation, CreateShotMutationVariables>;
+export type CreateShotMutationResult = ApolloReactCommon.MutationResult<CreateShotMutation>;
+export type CreateShotMutationOptions = ApolloReactCommon.BaseMutationOptions<CreateShotMutation, CreateShotMutationVariables>;
 export const UpdateShotDocument = gql`
     mutation updateShot($id: String!, $position: Int!) {
   updateShot(editDTO: {id: $id, position: $position}) {
@@ -4811,7 +4729,7 @@ export const UpdateShotDocument = gql`
   }
 }
     `;
-export type UpdateShotMutationFn = Apollo.MutationFunction<UpdateShotMutation, UpdateShotMutationVariables>;
+export type UpdateShotMutationFn = ApolloReactCommon.MutationFunction<UpdateShotMutation, UpdateShotMutationVariables>;
 
 /**
  * __useUpdateShotMutation__
@@ -4831,13 +4749,13 @@ export type UpdateShotMutationFn = Apollo.MutationFunction<UpdateShotMutation, U
  *   },
  * });
  */
-export function useUpdateShotMutation(baseOptions?: Apollo.MutationHookOptions<UpdateShotMutation, UpdateShotMutationVariables>) {
+export function useUpdateShotMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateShotMutation, UpdateShotMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<UpdateShotMutation, UpdateShotMutationVariables>(UpdateShotDocument, options);
+        return ApolloReactHooks.useMutation<UpdateShotMutation, UpdateShotMutationVariables>(UpdateShotDocument, options);
       }
 export type UpdateShotMutationHookResult = ReturnType<typeof useUpdateShotMutation>;
-export type UpdateShotMutationResult = Apollo.MutationResult<UpdateShotMutation>;
-export type UpdateShotMutationOptions = Apollo.BaseMutationOptions<UpdateShotMutation, UpdateShotMutationVariables>;
+export type UpdateShotMutationResult = ApolloReactCommon.MutationResult<UpdateShotMutation>;
+export type UpdateShotMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateShotMutation, UpdateShotMutationVariables>;
 export const CreateSceneAttributeTemplateDocument = gql`
     mutation createSceneAttributeTemplate($templateId: String!, $attributeType: SceneAttributeType!) {
   createSceneAttributeTemplate(
@@ -4849,7 +4767,7 @@ export const CreateSceneAttributeTemplateDocument = gql`
   }
 }
     `;
-export type CreateSceneAttributeTemplateMutationFn = Apollo.MutationFunction<CreateSceneAttributeTemplateMutation, CreateSceneAttributeTemplateMutationVariables>;
+export type CreateSceneAttributeTemplateMutationFn = ApolloReactCommon.MutationFunction<CreateSceneAttributeTemplateMutation, CreateSceneAttributeTemplateMutationVariables>;
 
 /**
  * __useCreateSceneAttributeTemplateMutation__
@@ -4869,13 +4787,13 @@ export type CreateSceneAttributeTemplateMutationFn = Apollo.MutationFunction<Cre
  *   },
  * });
  */
-export function useCreateSceneAttributeTemplateMutation(baseOptions?: Apollo.MutationHookOptions<CreateSceneAttributeTemplateMutation, CreateSceneAttributeTemplateMutationVariables>) {
+export function useCreateSceneAttributeTemplateMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<CreateSceneAttributeTemplateMutation, CreateSceneAttributeTemplateMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<CreateSceneAttributeTemplateMutation, CreateSceneAttributeTemplateMutationVariables>(CreateSceneAttributeTemplateDocument, options);
+        return ApolloReactHooks.useMutation<CreateSceneAttributeTemplateMutation, CreateSceneAttributeTemplateMutationVariables>(CreateSceneAttributeTemplateDocument, options);
       }
 export type CreateSceneAttributeTemplateMutationHookResult = ReturnType<typeof useCreateSceneAttributeTemplateMutation>;
-export type CreateSceneAttributeTemplateMutationResult = Apollo.MutationResult<CreateSceneAttributeTemplateMutation>;
-export type CreateSceneAttributeTemplateMutationOptions = Apollo.BaseMutationOptions<CreateSceneAttributeTemplateMutation, CreateSceneAttributeTemplateMutationVariables>;
+export type CreateSceneAttributeTemplateMutationResult = ApolloReactCommon.MutationResult<CreateSceneAttributeTemplateMutation>;
+export type CreateSceneAttributeTemplateMutationOptions = ApolloReactCommon.BaseMutationOptions<CreateSceneAttributeTemplateMutation, CreateSceneAttributeTemplateMutationVariables>;
 export const CreateShotAttributeTemplateDocument = gql`
     mutation createShotAttributeTemplate($templateId: String!, $attributeType: ShotAttributeType!) {
   createShotAttributeTemplate(
@@ -4887,7 +4805,7 @@ export const CreateShotAttributeTemplateDocument = gql`
   }
 }
     `;
-export type CreateShotAttributeTemplateMutationFn = Apollo.MutationFunction<CreateShotAttributeTemplateMutation, CreateShotAttributeTemplateMutationVariables>;
+export type CreateShotAttributeTemplateMutationFn = ApolloReactCommon.MutationFunction<CreateShotAttributeTemplateMutation, CreateShotAttributeTemplateMutationVariables>;
 
 /**
  * __useCreateShotAttributeTemplateMutation__
@@ -4907,13 +4825,13 @@ export type CreateShotAttributeTemplateMutationFn = Apollo.MutationFunction<Crea
  *   },
  * });
  */
-export function useCreateShotAttributeTemplateMutation(baseOptions?: Apollo.MutationHookOptions<CreateShotAttributeTemplateMutation, CreateShotAttributeTemplateMutationVariables>) {
+export function useCreateShotAttributeTemplateMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<CreateShotAttributeTemplateMutation, CreateShotAttributeTemplateMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<CreateShotAttributeTemplateMutation, CreateShotAttributeTemplateMutationVariables>(CreateShotAttributeTemplateDocument, options);
+        return ApolloReactHooks.useMutation<CreateShotAttributeTemplateMutation, CreateShotAttributeTemplateMutationVariables>(CreateShotAttributeTemplateDocument, options);
       }
 export type CreateShotAttributeTemplateMutationHookResult = ReturnType<typeof useCreateShotAttributeTemplateMutation>;
-export type CreateShotAttributeTemplateMutationResult = Apollo.MutationResult<CreateShotAttributeTemplateMutation>;
-export type CreateShotAttributeTemplateMutationOptions = Apollo.BaseMutationOptions<CreateShotAttributeTemplateMutation, CreateShotAttributeTemplateMutationVariables>;
+export type CreateShotAttributeTemplateMutationResult = ApolloReactCommon.MutationResult<CreateShotAttributeTemplateMutation>;
+export type CreateShotAttributeTemplateMutationOptions = ApolloReactCommon.BaseMutationOptions<CreateShotAttributeTemplateMutation, CreateShotAttributeTemplateMutationVariables>;
 export const UpdateSceneAttributeTemplateNameDocument = gql`
     mutation updateSceneAttributeTemplateName($id: BigInteger!, $name: String!) {
   updateSceneAttributeTemplate(editDTO: {id: $id, name: $name}) {
@@ -4921,7 +4839,7 @@ export const UpdateSceneAttributeTemplateNameDocument = gql`
   }
 }
     `;
-export type UpdateSceneAttributeTemplateNameMutationFn = Apollo.MutationFunction<UpdateSceneAttributeTemplateNameMutation, UpdateSceneAttributeTemplateNameMutationVariables>;
+export type UpdateSceneAttributeTemplateNameMutationFn = ApolloReactCommon.MutationFunction<UpdateSceneAttributeTemplateNameMutation, UpdateSceneAttributeTemplateNameMutationVariables>;
 
 /**
  * __useUpdateSceneAttributeTemplateNameMutation__
@@ -4941,13 +4859,13 @@ export type UpdateSceneAttributeTemplateNameMutationFn = Apollo.MutationFunction
  *   },
  * });
  */
-export function useUpdateSceneAttributeTemplateNameMutation(baseOptions?: Apollo.MutationHookOptions<UpdateSceneAttributeTemplateNameMutation, UpdateSceneAttributeTemplateNameMutationVariables>) {
+export function useUpdateSceneAttributeTemplateNameMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateSceneAttributeTemplateNameMutation, UpdateSceneAttributeTemplateNameMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<UpdateSceneAttributeTemplateNameMutation, UpdateSceneAttributeTemplateNameMutationVariables>(UpdateSceneAttributeTemplateNameDocument, options);
+        return ApolloReactHooks.useMutation<UpdateSceneAttributeTemplateNameMutation, UpdateSceneAttributeTemplateNameMutationVariables>(UpdateSceneAttributeTemplateNameDocument, options);
       }
 export type UpdateSceneAttributeTemplateNameMutationHookResult = ReturnType<typeof useUpdateSceneAttributeTemplateNameMutation>;
-export type UpdateSceneAttributeTemplateNameMutationResult = Apollo.MutationResult<UpdateSceneAttributeTemplateNameMutation>;
-export type UpdateSceneAttributeTemplateNameMutationOptions = Apollo.BaseMutationOptions<UpdateSceneAttributeTemplateNameMutation, UpdateSceneAttributeTemplateNameMutationVariables>;
+export type UpdateSceneAttributeTemplateNameMutationResult = ApolloReactCommon.MutationResult<UpdateSceneAttributeTemplateNameMutation>;
+export type UpdateSceneAttributeTemplateNameMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateSceneAttributeTemplateNameMutation, UpdateSceneAttributeTemplateNameMutationVariables>;
 export const DeleteSceneAttributeTemplateDocument = gql`
     mutation deleteSceneAttributeTemplate($definitionId: BigInteger!) {
   deleteSceneAttributeTemplate(id: $definitionId) {
@@ -4955,7 +4873,7 @@ export const DeleteSceneAttributeTemplateDocument = gql`
   }
 }
     `;
-export type DeleteSceneAttributeTemplateMutationFn = Apollo.MutationFunction<DeleteSceneAttributeTemplateMutation, DeleteSceneAttributeTemplateMutationVariables>;
+export type DeleteSceneAttributeTemplateMutationFn = ApolloReactCommon.MutationFunction<DeleteSceneAttributeTemplateMutation, DeleteSceneAttributeTemplateMutationVariables>;
 
 /**
  * __useDeleteSceneAttributeTemplateMutation__
@@ -4974,13 +4892,13 @@ export type DeleteSceneAttributeTemplateMutationFn = Apollo.MutationFunction<Del
  *   },
  * });
  */
-export function useDeleteSceneAttributeTemplateMutation(baseOptions?: Apollo.MutationHookOptions<DeleteSceneAttributeTemplateMutation, DeleteSceneAttributeTemplateMutationVariables>) {
+export function useDeleteSceneAttributeTemplateMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<DeleteSceneAttributeTemplateMutation, DeleteSceneAttributeTemplateMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<DeleteSceneAttributeTemplateMutation, DeleteSceneAttributeTemplateMutationVariables>(DeleteSceneAttributeTemplateDocument, options);
+        return ApolloReactHooks.useMutation<DeleteSceneAttributeTemplateMutation, DeleteSceneAttributeTemplateMutationVariables>(DeleteSceneAttributeTemplateDocument, options);
       }
 export type DeleteSceneAttributeTemplateMutationHookResult = ReturnType<typeof useDeleteSceneAttributeTemplateMutation>;
-export type DeleteSceneAttributeTemplateMutationResult = Apollo.MutationResult<DeleteSceneAttributeTemplateMutation>;
-export type DeleteSceneAttributeTemplateMutationOptions = Apollo.BaseMutationOptions<DeleteSceneAttributeTemplateMutation, DeleteSceneAttributeTemplateMutationVariables>;
+export type DeleteSceneAttributeTemplateMutationResult = ApolloReactCommon.MutationResult<DeleteSceneAttributeTemplateMutation>;
+export type DeleteSceneAttributeTemplateMutationOptions = ApolloReactCommon.BaseMutationOptions<DeleteSceneAttributeTemplateMutation, DeleteSceneAttributeTemplateMutationVariables>;
 export const CreateSceneSelectAttributeOptionTemplateDocument = gql`
     mutation createSceneSelectAttributeOptionTemplate($templateId: BigInteger!) {
   createSceneSelectAttributeOptionTemplate(attributeTemplateId: $templateId) {
@@ -4989,7 +4907,7 @@ export const CreateSceneSelectAttributeOptionTemplateDocument = gql`
   }
 }
     `;
-export type CreateSceneSelectAttributeOptionTemplateMutationFn = Apollo.MutationFunction<CreateSceneSelectAttributeOptionTemplateMutation, CreateSceneSelectAttributeOptionTemplateMutationVariables>;
+export type CreateSceneSelectAttributeOptionTemplateMutationFn = ApolloReactCommon.MutationFunction<CreateSceneSelectAttributeOptionTemplateMutation, CreateSceneSelectAttributeOptionTemplateMutationVariables>;
 
 /**
  * __useCreateSceneSelectAttributeOptionTemplateMutation__
@@ -5008,13 +4926,13 @@ export type CreateSceneSelectAttributeOptionTemplateMutationFn = Apollo.Mutation
  *   },
  * });
  */
-export function useCreateSceneSelectAttributeOptionTemplateMutation(baseOptions?: Apollo.MutationHookOptions<CreateSceneSelectAttributeOptionTemplateMutation, CreateSceneSelectAttributeOptionTemplateMutationVariables>) {
+export function useCreateSceneSelectAttributeOptionTemplateMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<CreateSceneSelectAttributeOptionTemplateMutation, CreateSceneSelectAttributeOptionTemplateMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<CreateSceneSelectAttributeOptionTemplateMutation, CreateSceneSelectAttributeOptionTemplateMutationVariables>(CreateSceneSelectAttributeOptionTemplateDocument, options);
+        return ApolloReactHooks.useMutation<CreateSceneSelectAttributeOptionTemplateMutation, CreateSceneSelectAttributeOptionTemplateMutationVariables>(CreateSceneSelectAttributeOptionTemplateDocument, options);
       }
 export type CreateSceneSelectAttributeOptionTemplateMutationHookResult = ReturnType<typeof useCreateSceneSelectAttributeOptionTemplateMutation>;
-export type CreateSceneSelectAttributeOptionTemplateMutationResult = Apollo.MutationResult<CreateSceneSelectAttributeOptionTemplateMutation>;
-export type CreateSceneSelectAttributeOptionTemplateMutationOptions = Apollo.BaseMutationOptions<CreateSceneSelectAttributeOptionTemplateMutation, CreateSceneSelectAttributeOptionTemplateMutationVariables>;
+export type CreateSceneSelectAttributeOptionTemplateMutationResult = ApolloReactCommon.MutationResult<CreateSceneSelectAttributeOptionTemplateMutation>;
+export type CreateSceneSelectAttributeOptionTemplateMutationOptions = ApolloReactCommon.BaseMutationOptions<CreateSceneSelectAttributeOptionTemplateMutation, CreateSceneSelectAttributeOptionTemplateMutationVariables>;
 export const DeleteSceneSelectAttributeOptionTemplateDocument = gql`
     mutation deleteSceneSelectAttributeOptionTemplate($optionId: BigInteger!) {
   deleteSceneSelectAttributeOptionTemplate(id: $optionId) {
@@ -5022,7 +4940,7 @@ export const DeleteSceneSelectAttributeOptionTemplateDocument = gql`
   }
 }
     `;
-export type DeleteSceneSelectAttributeOptionTemplateMutationFn = Apollo.MutationFunction<DeleteSceneSelectAttributeOptionTemplateMutation, DeleteSceneSelectAttributeOptionTemplateMutationVariables>;
+export type DeleteSceneSelectAttributeOptionTemplateMutationFn = ApolloReactCommon.MutationFunction<DeleteSceneSelectAttributeOptionTemplateMutation, DeleteSceneSelectAttributeOptionTemplateMutationVariables>;
 
 /**
  * __useDeleteSceneSelectAttributeOptionTemplateMutation__
@@ -5041,13 +4959,13 @@ export type DeleteSceneSelectAttributeOptionTemplateMutationFn = Apollo.Mutation
  *   },
  * });
  */
-export function useDeleteSceneSelectAttributeOptionTemplateMutation(baseOptions?: Apollo.MutationHookOptions<DeleteSceneSelectAttributeOptionTemplateMutation, DeleteSceneSelectAttributeOptionTemplateMutationVariables>) {
+export function useDeleteSceneSelectAttributeOptionTemplateMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<DeleteSceneSelectAttributeOptionTemplateMutation, DeleteSceneSelectAttributeOptionTemplateMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<DeleteSceneSelectAttributeOptionTemplateMutation, DeleteSceneSelectAttributeOptionTemplateMutationVariables>(DeleteSceneSelectAttributeOptionTemplateDocument, options);
+        return ApolloReactHooks.useMutation<DeleteSceneSelectAttributeOptionTemplateMutation, DeleteSceneSelectAttributeOptionTemplateMutationVariables>(DeleteSceneSelectAttributeOptionTemplateDocument, options);
       }
 export type DeleteSceneSelectAttributeOptionTemplateMutationHookResult = ReturnType<typeof useDeleteSceneSelectAttributeOptionTemplateMutation>;
-export type DeleteSceneSelectAttributeOptionTemplateMutationResult = Apollo.MutationResult<DeleteSceneSelectAttributeOptionTemplateMutation>;
-export type DeleteSceneSelectAttributeOptionTemplateMutationOptions = Apollo.BaseMutationOptions<DeleteSceneSelectAttributeOptionTemplateMutation, DeleteSceneSelectAttributeOptionTemplateMutationVariables>;
+export type DeleteSceneSelectAttributeOptionTemplateMutationResult = ApolloReactCommon.MutationResult<DeleteSceneSelectAttributeOptionTemplateMutation>;
+export type DeleteSceneSelectAttributeOptionTemplateMutationOptions = ApolloReactCommon.BaseMutationOptions<DeleteSceneSelectAttributeOptionTemplateMutation, DeleteSceneSelectAttributeOptionTemplateMutationVariables>;
 export const UpdateSceneSelectAttributeOptionTemplateDocument = gql`
     mutation updateSceneSelectAttributeOptionTemplate($id: BigInteger!, $name: String!) {
   updateSceneSelectAttributeOptionTemplate(editDTO: {id: $id, name: $name}) {
@@ -5055,7 +4973,7 @@ export const UpdateSceneSelectAttributeOptionTemplateDocument = gql`
   }
 }
     `;
-export type UpdateSceneSelectAttributeOptionTemplateMutationFn = Apollo.MutationFunction<UpdateSceneSelectAttributeOptionTemplateMutation, UpdateSceneSelectAttributeOptionTemplateMutationVariables>;
+export type UpdateSceneSelectAttributeOptionTemplateMutationFn = ApolloReactCommon.MutationFunction<UpdateSceneSelectAttributeOptionTemplateMutation, UpdateSceneSelectAttributeOptionTemplateMutationVariables>;
 
 /**
  * __useUpdateSceneSelectAttributeOptionTemplateMutation__
@@ -5075,13 +4993,13 @@ export type UpdateSceneSelectAttributeOptionTemplateMutationFn = Apollo.Mutation
  *   },
  * });
  */
-export function useUpdateSceneSelectAttributeOptionTemplateMutation(baseOptions?: Apollo.MutationHookOptions<UpdateSceneSelectAttributeOptionTemplateMutation, UpdateSceneSelectAttributeOptionTemplateMutationVariables>) {
+export function useUpdateSceneSelectAttributeOptionTemplateMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateSceneSelectAttributeOptionTemplateMutation, UpdateSceneSelectAttributeOptionTemplateMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<UpdateSceneSelectAttributeOptionTemplateMutation, UpdateSceneSelectAttributeOptionTemplateMutationVariables>(UpdateSceneSelectAttributeOptionTemplateDocument, options);
+        return ApolloReactHooks.useMutation<UpdateSceneSelectAttributeOptionTemplateMutation, UpdateSceneSelectAttributeOptionTemplateMutationVariables>(UpdateSceneSelectAttributeOptionTemplateDocument, options);
       }
 export type UpdateSceneSelectAttributeOptionTemplateMutationHookResult = ReturnType<typeof useUpdateSceneSelectAttributeOptionTemplateMutation>;
-export type UpdateSceneSelectAttributeOptionTemplateMutationResult = Apollo.MutationResult<UpdateSceneSelectAttributeOptionTemplateMutation>;
-export type UpdateSceneSelectAttributeOptionTemplateMutationOptions = Apollo.BaseMutationOptions<UpdateSceneSelectAttributeOptionTemplateMutation, UpdateSceneSelectAttributeOptionTemplateMutationVariables>;
+export type UpdateSceneSelectAttributeOptionTemplateMutationResult = ApolloReactCommon.MutationResult<UpdateSceneSelectAttributeOptionTemplateMutation>;
+export type UpdateSceneSelectAttributeOptionTemplateMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateSceneSelectAttributeOptionTemplateMutation, UpdateSceneSelectAttributeOptionTemplateMutationVariables>;
 export const UpdateShotAttributeTemplateNameDocument = gql`
     mutation updateShotAttributeTemplateName($id: BigInteger!, $name: String!) {
   updateShotAttributeTemplate(editDTO: {id: $id, name: $name}) {
@@ -5089,7 +5007,7 @@ export const UpdateShotAttributeTemplateNameDocument = gql`
   }
 }
     `;
-export type UpdateShotAttributeTemplateNameMutationFn = Apollo.MutationFunction<UpdateShotAttributeTemplateNameMutation, UpdateShotAttributeTemplateNameMutationVariables>;
+export type UpdateShotAttributeTemplateNameMutationFn = ApolloReactCommon.MutationFunction<UpdateShotAttributeTemplateNameMutation, UpdateShotAttributeTemplateNameMutationVariables>;
 
 /**
  * __useUpdateShotAttributeTemplateNameMutation__
@@ -5109,13 +5027,13 @@ export type UpdateShotAttributeTemplateNameMutationFn = Apollo.MutationFunction<
  *   },
  * });
  */
-export function useUpdateShotAttributeTemplateNameMutation(baseOptions?: Apollo.MutationHookOptions<UpdateShotAttributeTemplateNameMutation, UpdateShotAttributeTemplateNameMutationVariables>) {
+export function useUpdateShotAttributeTemplateNameMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateShotAttributeTemplateNameMutation, UpdateShotAttributeTemplateNameMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<UpdateShotAttributeTemplateNameMutation, UpdateShotAttributeTemplateNameMutationVariables>(UpdateShotAttributeTemplateNameDocument, options);
+        return ApolloReactHooks.useMutation<UpdateShotAttributeTemplateNameMutation, UpdateShotAttributeTemplateNameMutationVariables>(UpdateShotAttributeTemplateNameDocument, options);
       }
 export type UpdateShotAttributeTemplateNameMutationHookResult = ReturnType<typeof useUpdateShotAttributeTemplateNameMutation>;
-export type UpdateShotAttributeTemplateNameMutationResult = Apollo.MutationResult<UpdateShotAttributeTemplateNameMutation>;
-export type UpdateShotAttributeTemplateNameMutationOptions = Apollo.BaseMutationOptions<UpdateShotAttributeTemplateNameMutation, UpdateShotAttributeTemplateNameMutationVariables>;
+export type UpdateShotAttributeTemplateNameMutationResult = ApolloReactCommon.MutationResult<UpdateShotAttributeTemplateNameMutation>;
+export type UpdateShotAttributeTemplateNameMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateShotAttributeTemplateNameMutation, UpdateShotAttributeTemplateNameMutationVariables>;
 export const DeleteShotAttributeTemplateDocument = gql`
     mutation deleteShotAttributeTemplate($definitionId: BigInteger!) {
   deleteShotAttributeTemplate(id: $definitionId) {
@@ -5123,7 +5041,7 @@ export const DeleteShotAttributeTemplateDocument = gql`
   }
 }
     `;
-export type DeleteShotAttributeTemplateMutationFn = Apollo.MutationFunction<DeleteShotAttributeTemplateMutation, DeleteShotAttributeTemplateMutationVariables>;
+export type DeleteShotAttributeTemplateMutationFn = ApolloReactCommon.MutationFunction<DeleteShotAttributeTemplateMutation, DeleteShotAttributeTemplateMutationVariables>;
 
 /**
  * __useDeleteShotAttributeTemplateMutation__
@@ -5142,13 +5060,13 @@ export type DeleteShotAttributeTemplateMutationFn = Apollo.MutationFunction<Dele
  *   },
  * });
  */
-export function useDeleteShotAttributeTemplateMutation(baseOptions?: Apollo.MutationHookOptions<DeleteShotAttributeTemplateMutation, DeleteShotAttributeTemplateMutationVariables>) {
+export function useDeleteShotAttributeTemplateMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<DeleteShotAttributeTemplateMutation, DeleteShotAttributeTemplateMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<DeleteShotAttributeTemplateMutation, DeleteShotAttributeTemplateMutationVariables>(DeleteShotAttributeTemplateDocument, options);
+        return ApolloReactHooks.useMutation<DeleteShotAttributeTemplateMutation, DeleteShotAttributeTemplateMutationVariables>(DeleteShotAttributeTemplateDocument, options);
       }
 export type DeleteShotAttributeTemplateMutationHookResult = ReturnType<typeof useDeleteShotAttributeTemplateMutation>;
-export type DeleteShotAttributeTemplateMutationResult = Apollo.MutationResult<DeleteShotAttributeTemplateMutation>;
-export type DeleteShotAttributeTemplateMutationOptions = Apollo.BaseMutationOptions<DeleteShotAttributeTemplateMutation, DeleteShotAttributeTemplateMutationVariables>;
+export type DeleteShotAttributeTemplateMutationResult = ApolloReactCommon.MutationResult<DeleteShotAttributeTemplateMutation>;
+export type DeleteShotAttributeTemplateMutationOptions = ApolloReactCommon.BaseMutationOptions<DeleteShotAttributeTemplateMutation, DeleteShotAttributeTemplateMutationVariables>;
 export const CreateShotSelectAttributeOptionTemplateDocument = gql`
     mutation createShotSelectAttributeOptionTemplate($templateId: BigInteger!) {
   createShotSelectAttributeOptionTemplate(attributeTemplateId: $templateId) {
@@ -5157,7 +5075,7 @@ export const CreateShotSelectAttributeOptionTemplateDocument = gql`
   }
 }
     `;
-export type CreateShotSelectAttributeOptionTemplateMutationFn = Apollo.MutationFunction<CreateShotSelectAttributeOptionTemplateMutation, CreateShotSelectAttributeOptionTemplateMutationVariables>;
+export type CreateShotSelectAttributeOptionTemplateMutationFn = ApolloReactCommon.MutationFunction<CreateShotSelectAttributeOptionTemplateMutation, CreateShotSelectAttributeOptionTemplateMutationVariables>;
 
 /**
  * __useCreateShotSelectAttributeOptionTemplateMutation__
@@ -5176,13 +5094,13 @@ export type CreateShotSelectAttributeOptionTemplateMutationFn = Apollo.MutationF
  *   },
  * });
  */
-export function useCreateShotSelectAttributeOptionTemplateMutation(baseOptions?: Apollo.MutationHookOptions<CreateShotSelectAttributeOptionTemplateMutation, CreateShotSelectAttributeOptionTemplateMutationVariables>) {
+export function useCreateShotSelectAttributeOptionTemplateMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<CreateShotSelectAttributeOptionTemplateMutation, CreateShotSelectAttributeOptionTemplateMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<CreateShotSelectAttributeOptionTemplateMutation, CreateShotSelectAttributeOptionTemplateMutationVariables>(CreateShotSelectAttributeOptionTemplateDocument, options);
+        return ApolloReactHooks.useMutation<CreateShotSelectAttributeOptionTemplateMutation, CreateShotSelectAttributeOptionTemplateMutationVariables>(CreateShotSelectAttributeOptionTemplateDocument, options);
       }
 export type CreateShotSelectAttributeOptionTemplateMutationHookResult = ReturnType<typeof useCreateShotSelectAttributeOptionTemplateMutation>;
-export type CreateShotSelectAttributeOptionTemplateMutationResult = Apollo.MutationResult<CreateShotSelectAttributeOptionTemplateMutation>;
-export type CreateShotSelectAttributeOptionTemplateMutationOptions = Apollo.BaseMutationOptions<CreateShotSelectAttributeOptionTemplateMutation, CreateShotSelectAttributeOptionTemplateMutationVariables>;
+export type CreateShotSelectAttributeOptionTemplateMutationResult = ApolloReactCommon.MutationResult<CreateShotSelectAttributeOptionTemplateMutation>;
+export type CreateShotSelectAttributeOptionTemplateMutationOptions = ApolloReactCommon.BaseMutationOptions<CreateShotSelectAttributeOptionTemplateMutation, CreateShotSelectAttributeOptionTemplateMutationVariables>;
 export const DeleteShotSelectAttributeOptionTemplateDocument = gql`
     mutation deleteShotSelectAttributeOptionTemplate($optionId: BigInteger!) {
   deleteShotSelectAttributeOptionTemplate(id: $optionId) {
@@ -5190,7 +5108,7 @@ export const DeleteShotSelectAttributeOptionTemplateDocument = gql`
   }
 }
     `;
-export type DeleteShotSelectAttributeOptionTemplateMutationFn = Apollo.MutationFunction<DeleteShotSelectAttributeOptionTemplateMutation, DeleteShotSelectAttributeOptionTemplateMutationVariables>;
+export type DeleteShotSelectAttributeOptionTemplateMutationFn = ApolloReactCommon.MutationFunction<DeleteShotSelectAttributeOptionTemplateMutation, DeleteShotSelectAttributeOptionTemplateMutationVariables>;
 
 /**
  * __useDeleteShotSelectAttributeOptionTemplateMutation__
@@ -5209,13 +5127,13 @@ export type DeleteShotSelectAttributeOptionTemplateMutationFn = Apollo.MutationF
  *   },
  * });
  */
-export function useDeleteShotSelectAttributeOptionTemplateMutation(baseOptions?: Apollo.MutationHookOptions<DeleteShotSelectAttributeOptionTemplateMutation, DeleteShotSelectAttributeOptionTemplateMutationVariables>) {
+export function useDeleteShotSelectAttributeOptionTemplateMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<DeleteShotSelectAttributeOptionTemplateMutation, DeleteShotSelectAttributeOptionTemplateMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<DeleteShotSelectAttributeOptionTemplateMutation, DeleteShotSelectAttributeOptionTemplateMutationVariables>(DeleteShotSelectAttributeOptionTemplateDocument, options);
+        return ApolloReactHooks.useMutation<DeleteShotSelectAttributeOptionTemplateMutation, DeleteShotSelectAttributeOptionTemplateMutationVariables>(DeleteShotSelectAttributeOptionTemplateDocument, options);
       }
 export type DeleteShotSelectAttributeOptionTemplateMutationHookResult = ReturnType<typeof useDeleteShotSelectAttributeOptionTemplateMutation>;
-export type DeleteShotSelectAttributeOptionTemplateMutationResult = Apollo.MutationResult<DeleteShotSelectAttributeOptionTemplateMutation>;
-export type DeleteShotSelectAttributeOptionTemplateMutationOptions = Apollo.BaseMutationOptions<DeleteShotSelectAttributeOptionTemplateMutation, DeleteShotSelectAttributeOptionTemplateMutationVariables>;
+export type DeleteShotSelectAttributeOptionTemplateMutationResult = ApolloReactCommon.MutationResult<DeleteShotSelectAttributeOptionTemplateMutation>;
+export type DeleteShotSelectAttributeOptionTemplateMutationOptions = ApolloReactCommon.BaseMutationOptions<DeleteShotSelectAttributeOptionTemplateMutation, DeleteShotSelectAttributeOptionTemplateMutationVariables>;
 export const UpdateShotSelectAttributeOptionTemplateDocument = gql`
     mutation updateShotSelectAttributeOptionTemplate($id: BigInteger!, $name: String!) {
   updateShotSelectAttributeOptionTemplate(editDTO: {id: $id, name: $name}) {
@@ -5223,7 +5141,7 @@ export const UpdateShotSelectAttributeOptionTemplateDocument = gql`
   }
 }
     `;
-export type UpdateShotSelectAttributeOptionTemplateMutationFn = Apollo.MutationFunction<UpdateShotSelectAttributeOptionTemplateMutation, UpdateShotSelectAttributeOptionTemplateMutationVariables>;
+export type UpdateShotSelectAttributeOptionTemplateMutationFn = ApolloReactCommon.MutationFunction<UpdateShotSelectAttributeOptionTemplateMutation, UpdateShotSelectAttributeOptionTemplateMutationVariables>;
 
 /**
  * __useUpdateShotSelectAttributeOptionTemplateMutation__
@@ -5243,13 +5161,13 @@ export type UpdateShotSelectAttributeOptionTemplateMutationFn = Apollo.MutationF
  *   },
  * });
  */
-export function useUpdateShotSelectAttributeOptionTemplateMutation(baseOptions?: Apollo.MutationHookOptions<UpdateShotSelectAttributeOptionTemplateMutation, UpdateShotSelectAttributeOptionTemplateMutationVariables>) {
+export function useUpdateShotSelectAttributeOptionTemplateMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<UpdateShotSelectAttributeOptionTemplateMutation, UpdateShotSelectAttributeOptionTemplateMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<UpdateShotSelectAttributeOptionTemplateMutation, UpdateShotSelectAttributeOptionTemplateMutationVariables>(UpdateShotSelectAttributeOptionTemplateDocument, options);
+        return ApolloReactHooks.useMutation<UpdateShotSelectAttributeOptionTemplateMutation, UpdateShotSelectAttributeOptionTemplateMutationVariables>(UpdateShotSelectAttributeOptionTemplateDocument, options);
       }
 export type UpdateShotSelectAttributeOptionTemplateMutationHookResult = ReturnType<typeof useUpdateShotSelectAttributeOptionTemplateMutation>;
-export type UpdateShotSelectAttributeOptionTemplateMutationResult = Apollo.MutationResult<UpdateShotSelectAttributeOptionTemplateMutation>;
-export type UpdateShotSelectAttributeOptionTemplateMutationOptions = Apollo.BaseMutationOptions<UpdateShotSelectAttributeOptionTemplateMutation, UpdateShotSelectAttributeOptionTemplateMutationVariables>;
+export type UpdateShotSelectAttributeOptionTemplateMutationResult = ApolloReactCommon.MutationResult<UpdateShotSelectAttributeOptionTemplateMutation>;
+export type UpdateShotSelectAttributeOptionTemplateMutationOptions = ApolloReactCommon.BaseMutationOptions<UpdateShotSelectAttributeOptionTemplateMutation, UpdateShotSelectAttributeOptionTemplateMutationVariables>;
 export const AppDocument = gql`
     query app {
   currentUser {
@@ -5294,25 +5212,25 @@ export const AppDocument = gql`
  *   },
  * });
  */
-export function useAppQuery(baseOptions?: Apollo.QueryHookOptions<AppQuery, AppQueryVariables>) {
+export function useAppQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<AppQuery, AppQueryVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useQuery<AppQuery, AppQueryVariables>(AppDocument, options);
+        return ApolloReactHooks.useQuery<AppQuery, AppQueryVariables>(AppDocument, options);
       }
-export function useAppLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<AppQuery, AppQueryVariables>) {
+export function useAppLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<AppQuery, AppQueryVariables>) {
           const options = {...defaultOptions, ...baseOptions}
-          return Apollo.useLazyQuery<AppQuery, AppQueryVariables>(AppDocument, options);
+          return ApolloReactHooks.useLazyQuery<AppQuery, AppQueryVariables>(AppDocument, options);
         }
 // @ts-ignore
-export function useAppSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<AppQuery, AppQueryVariables>): Apollo.UseSuspenseQueryResult<AppQuery, AppQueryVariables>;
-export function useAppSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<AppQuery, AppQueryVariables>): Apollo.UseSuspenseQueryResult<AppQuery | undefined, AppQueryVariables>;
-export function useAppSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<AppQuery, AppQueryVariables>) {
-          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return Apollo.useSuspenseQuery<AppQuery, AppQueryVariables>(AppDocument, options);
+export function useAppSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<AppQuery, AppQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<AppQuery, AppQueryVariables>;
+export function useAppSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<AppQuery, AppQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<AppQuery | undefined, AppQueryVariables>;
+export function useAppSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<AppQuery, AppQueryVariables>) {
+          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return ApolloReactHooks.useSuspenseQuery<AppQuery, AppQueryVariables>(AppDocument, options);
         }
 export type AppQueryHookResult = ReturnType<typeof useAppQuery>;
 export type AppLazyQueryHookResult = ReturnType<typeof useAppLazyQuery>;
 export type AppSuspenseQueryHookResult = ReturnType<typeof useAppSuspenseQuery>;
-export type AppQueryResult = Apollo.QueryResult<AppQuery, AppQueryVariables>;
+export type AppQueryResult = ApolloReactCommon.QueryResult<AppQuery, AppQueryVariables>;
 export const JsonExportDocument = gql`
     query jsonExport($id: String!) {
   shotlist(id: $id) {
@@ -5446,25 +5364,25 @@ export const JsonExportDocument = gql`
  *   },
  * });
  */
-export function useJsonExportQuery(baseOptions: Apollo.QueryHookOptions<JsonExportQuery, JsonExportQueryVariables> & ({ variables: JsonExportQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+export function useJsonExportQuery(baseOptions: ApolloReactHooks.QueryHookOptions<JsonExportQuery, JsonExportQueryVariables> & ({ variables: JsonExportQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useQuery<JsonExportQuery, JsonExportQueryVariables>(JsonExportDocument, options);
+        return ApolloReactHooks.useQuery<JsonExportQuery, JsonExportQueryVariables>(JsonExportDocument, options);
       }
-export function useJsonExportLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<JsonExportQuery, JsonExportQueryVariables>) {
+export function useJsonExportLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<JsonExportQuery, JsonExportQueryVariables>) {
           const options = {...defaultOptions, ...baseOptions}
-          return Apollo.useLazyQuery<JsonExportQuery, JsonExportQueryVariables>(JsonExportDocument, options);
+          return ApolloReactHooks.useLazyQuery<JsonExportQuery, JsonExportQueryVariables>(JsonExportDocument, options);
         }
 // @ts-ignore
-export function useJsonExportSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<JsonExportQuery, JsonExportQueryVariables>): Apollo.UseSuspenseQueryResult<JsonExportQuery, JsonExportQueryVariables>;
-export function useJsonExportSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<JsonExportQuery, JsonExportQueryVariables>): Apollo.UseSuspenseQueryResult<JsonExportQuery | undefined, JsonExportQueryVariables>;
-export function useJsonExportSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<JsonExportQuery, JsonExportQueryVariables>) {
-          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return Apollo.useSuspenseQuery<JsonExportQuery, JsonExportQueryVariables>(JsonExportDocument, options);
+export function useJsonExportSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<JsonExportQuery, JsonExportQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<JsonExportQuery, JsonExportQueryVariables>;
+export function useJsonExportSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<JsonExportQuery, JsonExportQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<JsonExportQuery | undefined, JsonExportQueryVariables>;
+export function useJsonExportSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<JsonExportQuery, JsonExportQueryVariables>) {
+          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return ApolloReactHooks.useSuspenseQuery<JsonExportQuery, JsonExportQueryVariables>(JsonExportDocument, options);
         }
 export type JsonExportQueryHookResult = ReturnType<typeof useJsonExportQuery>;
 export type JsonExportLazyQueryHookResult = ReturnType<typeof useJsonExportLazyQuery>;
 export type JsonExportSuspenseQueryHookResult = ReturnType<typeof useJsonExportSuspenseQuery>;
-export type JsonExportQueryResult = Apollo.QueryResult<JsonExportQuery, JsonExportQueryVariables>;
+export type JsonExportQueryResult = ApolloReactCommon.QueryResult<JsonExportQuery, JsonExportQueryVariables>;
 export const OnShotlistUpdateDocument = gql`
     subscription OnShotlistUpdate($shotlistId: String!, $userId: String!) {
   shotlistUpdates(shotlistId: $shotlistId, userId: $userId) {
@@ -5685,18 +5603,18 @@ export const OnShotlistUpdateDocument = gql`
  *   },
  * });
  */
-export function useOnShotlistUpdateSubscription(baseOptions: Apollo.SubscriptionHookOptions<OnShotlistUpdateSubscription, OnShotlistUpdateSubscriptionVariables> & ({ variables: OnShotlistUpdateSubscriptionVariables; skip?: boolean; } | { skip: boolean; }) ) {
+export function useOnShotlistUpdateSubscription(baseOptions: ApolloReactHooks.SubscriptionHookOptions<OnShotlistUpdateSubscription, OnShotlistUpdateSubscriptionVariables> & ({ variables: OnShotlistUpdateSubscriptionVariables; skip?: boolean; } | { skip: boolean; }) ) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useSubscription<OnShotlistUpdateSubscription, OnShotlistUpdateSubscriptionVariables>(OnShotlistUpdateDocument, options);
+        return ApolloReactHooks.useSubscription<OnShotlistUpdateSubscription, OnShotlistUpdateSubscriptionVariables>(OnShotlistUpdateDocument, options);
       }
 export type OnShotlistUpdateSubscriptionHookResult = ReturnType<typeof useOnShotlistUpdateSubscription>;
-export type OnShotlistUpdateSubscriptionResult = Apollo.SubscriptionResult<OnShotlistUpdateSubscription>;
+export type OnShotlistUpdateSubscriptionResult = ApolloReactCommon.SubscriptionResult<OnShotlistUpdateSubscription>;
 export const SyncShotlistOptionsUpdatedDocument = gql`
     mutation syncShotlistOptionsUpdated($shotlistId: String) {
   syncShotlistOptionsUpdated(shotlistId: $shotlistId)
 }
     `;
-export type SyncShotlistOptionsUpdatedMutationFn = Apollo.MutationFunction<SyncShotlistOptionsUpdatedMutation, SyncShotlistOptionsUpdatedMutationVariables>;
+export type SyncShotlistOptionsUpdatedMutationFn = ApolloReactCommon.MutationFunction<SyncShotlistOptionsUpdatedMutation, SyncShotlistOptionsUpdatedMutationVariables>;
 
 /**
  * __useSyncShotlistOptionsUpdatedMutation__
@@ -5715,19 +5633,19 @@ export type SyncShotlistOptionsUpdatedMutationFn = Apollo.MutationFunction<SyncS
  *   },
  * });
  */
-export function useSyncShotlistOptionsUpdatedMutation(baseOptions?: Apollo.MutationHookOptions<SyncShotlistOptionsUpdatedMutation, SyncShotlistOptionsUpdatedMutationVariables>) {
+export function useSyncShotlistOptionsUpdatedMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<SyncShotlistOptionsUpdatedMutation, SyncShotlistOptionsUpdatedMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<SyncShotlistOptionsUpdatedMutation, SyncShotlistOptionsUpdatedMutationVariables>(SyncShotlistOptionsUpdatedDocument, options);
+        return ApolloReactHooks.useMutation<SyncShotlistOptionsUpdatedMutation, SyncShotlistOptionsUpdatedMutationVariables>(SyncShotlistOptionsUpdatedDocument, options);
       }
 export type SyncShotlistOptionsUpdatedMutationHookResult = ReturnType<typeof useSyncShotlistOptionsUpdatedMutation>;
-export type SyncShotlistOptionsUpdatedMutationResult = Apollo.MutationResult<SyncShotlistOptionsUpdatedMutation>;
-export type SyncShotlistOptionsUpdatedMutationOptions = Apollo.BaseMutationOptions<SyncShotlistOptionsUpdatedMutation, SyncShotlistOptionsUpdatedMutationVariables>;
+export type SyncShotlistOptionsUpdatedMutationResult = ApolloReactCommon.MutationResult<SyncShotlistOptionsUpdatedMutation>;
+export type SyncShotlistOptionsUpdatedMutationOptions = ApolloReactCommon.BaseMutationOptions<SyncShotlistOptionsUpdatedMutation, SyncShotlistOptionsUpdatedMutationVariables>;
 export const SyncShotlistCellSelectedDocument = gql`
     mutation syncShotlistCellSelected($shotlistId: String, $payload: SelectedCellPayloadInput) {
   syncShotlistCellSelected(shotlistId: $shotlistId, payload: $payload)
 }
     `;
-export type SyncShotlistCellSelectedMutationFn = Apollo.MutationFunction<SyncShotlistCellSelectedMutation, SyncShotlistCellSelectedMutationVariables>;
+export type SyncShotlistCellSelectedMutationFn = ApolloReactCommon.MutationFunction<SyncShotlistCellSelectedMutation, SyncShotlistCellSelectedMutationVariables>;
 
 /**
  * __useSyncShotlistCellSelectedMutation__
@@ -5747,19 +5665,19 @@ export type SyncShotlistCellSelectedMutationFn = Apollo.MutationFunction<SyncSho
  *   },
  * });
  */
-export function useSyncShotlistCellSelectedMutation(baseOptions?: Apollo.MutationHookOptions<SyncShotlistCellSelectedMutation, SyncShotlistCellSelectedMutationVariables>) {
+export function useSyncShotlistCellSelectedMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<SyncShotlistCellSelectedMutation, SyncShotlistCellSelectedMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<SyncShotlistCellSelectedMutation, SyncShotlistCellSelectedMutationVariables>(SyncShotlistCellSelectedDocument, options);
+        return ApolloReactHooks.useMutation<SyncShotlistCellSelectedMutation, SyncShotlistCellSelectedMutationVariables>(SyncShotlistCellSelectedDocument, options);
       }
 export type SyncShotlistCellSelectedMutationHookResult = ReturnType<typeof useSyncShotlistCellSelectedMutation>;
-export type SyncShotlistCellSelectedMutationResult = Apollo.MutationResult<SyncShotlistCellSelectedMutation>;
-export type SyncShotlistCellSelectedMutationOptions = Apollo.BaseMutationOptions<SyncShotlistCellSelectedMutation, SyncShotlistCellSelectedMutationVariables>;
+export type SyncShotlistCellSelectedMutationResult = ApolloReactCommon.MutationResult<SyncShotlistCellSelectedMutation>;
+export type SyncShotlistCellSelectedMutationOptions = ApolloReactCommon.BaseMutationOptions<SyncShotlistCellSelectedMutation, SyncShotlistCellSelectedMutationVariables>;
 export const SyncShotlistSceneSelectedDocument = gql`
     mutation syncShotlistSceneSelected($shotlistId: String, $payload: SelectedScenePayloadInput) {
   syncShotlistSceneSelected(shotlistId: $shotlistId, payload: $payload)
 }
     `;
-export type SyncShotlistSceneSelectedMutationFn = Apollo.MutationFunction<SyncShotlistSceneSelectedMutation, SyncShotlistSceneSelectedMutationVariables>;
+export type SyncShotlistSceneSelectedMutationFn = ApolloReactCommon.MutationFunction<SyncShotlistSceneSelectedMutation, SyncShotlistSceneSelectedMutationVariables>;
 
 /**
  * __useSyncShotlistSceneSelectedMutation__
@@ -5779,19 +5697,19 @@ export type SyncShotlistSceneSelectedMutationFn = Apollo.MutationFunction<SyncSh
  *   },
  * });
  */
-export function useSyncShotlistSceneSelectedMutation(baseOptions?: Apollo.MutationHookOptions<SyncShotlistSceneSelectedMutation, SyncShotlistSceneSelectedMutationVariables>) {
+export function useSyncShotlistSceneSelectedMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<SyncShotlistSceneSelectedMutation, SyncShotlistSceneSelectedMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<SyncShotlistSceneSelectedMutation, SyncShotlistSceneSelectedMutationVariables>(SyncShotlistSceneSelectedDocument, options);
+        return ApolloReactHooks.useMutation<SyncShotlistSceneSelectedMutation, SyncShotlistSceneSelectedMutationVariables>(SyncShotlistSceneSelectedDocument, options);
       }
 export type SyncShotlistSceneSelectedMutationHookResult = ReturnType<typeof useSyncShotlistSceneSelectedMutation>;
-export type SyncShotlistSceneSelectedMutationResult = Apollo.MutationResult<SyncShotlistSceneSelectedMutation>;
-export type SyncShotlistSceneSelectedMutationOptions = Apollo.BaseMutationOptions<SyncShotlistSceneSelectedMutation, SyncShotlistSceneSelectedMutationVariables>;
+export type SyncShotlistSceneSelectedMutationResult = ApolloReactCommon.MutationResult<SyncShotlistSceneSelectedMutation>;
+export type SyncShotlistSceneSelectedMutationOptions = ApolloReactCommon.BaseMutationOptions<SyncShotlistSceneSelectedMutation, SyncShotlistSceneSelectedMutationVariables>;
 export const SyncShotlistSceneAttributeSelectedDocument = gql`
     mutation syncShotlistSceneAttributeSelected($shotlistId: String, $payload: SelectedSceneAttributePayloadInput) {
   syncShotlistSceneAttributeSelected(shotlistId: $shotlistId, payload: $payload)
 }
     `;
-export type SyncShotlistSceneAttributeSelectedMutationFn = Apollo.MutationFunction<SyncShotlistSceneAttributeSelectedMutation, SyncShotlistSceneAttributeSelectedMutationVariables>;
+export type SyncShotlistSceneAttributeSelectedMutationFn = ApolloReactCommon.MutationFunction<SyncShotlistSceneAttributeSelectedMutation, SyncShotlistSceneAttributeSelectedMutationVariables>;
 
 /**
  * __useSyncShotlistSceneAttributeSelectedMutation__
@@ -5811,10 +5729,10 @@ export type SyncShotlistSceneAttributeSelectedMutationFn = Apollo.MutationFuncti
  *   },
  * });
  */
-export function useSyncShotlistSceneAttributeSelectedMutation(baseOptions?: Apollo.MutationHookOptions<SyncShotlistSceneAttributeSelectedMutation, SyncShotlistSceneAttributeSelectedMutationVariables>) {
+export function useSyncShotlistSceneAttributeSelectedMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<SyncShotlistSceneAttributeSelectedMutation, SyncShotlistSceneAttributeSelectedMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useMutation<SyncShotlistSceneAttributeSelectedMutation, SyncShotlistSceneAttributeSelectedMutationVariables>(SyncShotlistSceneAttributeSelectedDocument, options);
+        return ApolloReactHooks.useMutation<SyncShotlistSceneAttributeSelectedMutation, SyncShotlistSceneAttributeSelectedMutationVariables>(SyncShotlistSceneAttributeSelectedDocument, options);
       }
 export type SyncShotlistSceneAttributeSelectedMutationHookResult = ReturnType<typeof useSyncShotlistSceneAttributeSelectedMutation>;
-export type SyncShotlistSceneAttributeSelectedMutationResult = Apollo.MutationResult<SyncShotlistSceneAttributeSelectedMutation>;
-export type SyncShotlistSceneAttributeSelectedMutationOptions = Apollo.BaseMutationOptions<SyncShotlistSceneAttributeSelectedMutation, SyncShotlistSceneAttributeSelectedMutationVariables>;
+export type SyncShotlistSceneAttributeSelectedMutationResult = ApolloReactCommon.MutationResult<SyncShotlistSceneAttributeSelectedMutation>;
+export type SyncShotlistSceneAttributeSelectedMutationOptions = ApolloReactCommon.BaseMutationOptions<SyncShotlistSceneAttributeSelectedMutation, SyncShotlistSceneAttributeSelectedMutationVariables>;

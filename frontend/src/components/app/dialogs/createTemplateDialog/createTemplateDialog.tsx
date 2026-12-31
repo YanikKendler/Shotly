@@ -2,7 +2,7 @@
 
 import React, {useEffect, useRef, useState} from 'react';
 import "./createTemplateDialog.scss"
-import {useApolloClient} from "@apollo/client"
+import {useApolloClient} from "@/utility/ApolloClient"
 import gql from "graphql-tag"
 import {useRouter} from "next/navigation"
 import TextField from "@/components/basic/textField/textField"

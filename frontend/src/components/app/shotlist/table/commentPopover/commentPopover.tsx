@@ -5,7 +5,7 @@ import {forwardRef, useContext, useEffect, useImperativeHandle, useRef, useState
 import {CollaborationType, CommentDto, Maybe, ShotDto} from "../../../../../../lib/graphql/generated"
 import Utils from "@/utility/Utils"
 import {wuConstants} from "@yanikkendler/web-utils/dist"
-import {useApolloClient} from "@apollo/client"
+import {useApolloClient} from "@/utility/ApolloClient"
 import {ShotlistContext} from "@/context/ShotlistContext"
 import gql from "graphql-tag"
 import {errorNotification} from "@/service/NotificationService"

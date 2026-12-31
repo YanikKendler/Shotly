@@ -1,7 +1,7 @@
 import React, {useState} from "react"
 import Radio, {RadioResult} from "@/components/basic/radio/radio"
 import {errorNotification} from "@/service/NotificationService"
-import {useApolloClient} from "@apollo/client"
+import {useApolloClient} from "@/utility/ApolloClient"
 import gql from "graphql-tag"
 
 export default function HowDidYouHearFloater({

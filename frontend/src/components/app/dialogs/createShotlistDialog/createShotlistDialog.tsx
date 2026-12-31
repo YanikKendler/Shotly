@@ -2,7 +2,7 @@
 
 import React, {useContext, useEffect, useRef, useState} from 'react';
 import "./createShotlistDialog.scss"
-import {useApolloClient} from "@apollo/client"
+import {useApolloClient} from "@/utility/ApolloClient"
 import gql from "graphql-tag"
 import TextField from "@/components/basic/textField/textField"
 import Loader from "@/components/app/feedback/loader/loader"

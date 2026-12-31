@@ -1,10 +1,11 @@
 "use client";
 
 import {from, HttpLink, split} from "@apollo/client";
+import {CombinedGraphQLErrors} from "@apollo/client/errors";
 import {ApolloClient, ApolloNextAppProvider, InMemoryCache,} from "@apollo/client-integration-nextjs";
 import auth from "@/Auth"
-import {setContext} from "@apollo/client/link/context"
-import {onError} from "@apollo/client/link/error"
+import {SetContextLink} from "@apollo/client/link/context"
+import {ErrorLink} from "@apollo/client/link/error"
 import Config from "@/Config"
 import {ShotlyErrorCode} from "@/utility/Types"
 import React from "react"
@@ -29,31 +30,32 @@ export function makeClient() {
         })
     );
 
-    const authLink = setContext(async (_, {headers}) => {
+    const authLink = new SetContextLink(async (prevContext) => {
         //AI generated - wait for an in-flight silent auth refresh so authenticated requests always carry a token
         await auth.waitForAuth()
         // return the headers to the context so httpLink can read them
         return {
             headers: {
-                ...headers,
+                ...prevContext.headers,
                 authorization: auth.getAuthorizationHeader() ?? "",
             }
         }
     })
 
-    const errorLink = onError(({ graphQLErrors, networkError }) => {
-        if (graphQLErrors) {
-            const error = graphQLErrors[0];
+    //AI generated - Apollo Client 4 exposes errors through a single error value instead of graphQLErrors/networkError
+    const errorLink = new ErrorLink(({ error }) => {
+        if (CombinedGraphQLErrors.is(error)) {
+            const graphQLError = error.errors[0];
 
-            if (error?.extensions?.type != 'SHOTLY_EXCEPTION') {
-                console.error("unknown exception", error)
+            if (graphQLError?.extensions?.type != 'SHOTLY_EXCEPTION') {
+                console.error("unknown exception", graphQLError)
                 /*errorNotification({
                     title: "unknown exception",
-                    message: error.message,
+                    message: graphQLError.message,
                 })*/
                 //redirectToServerError()
             } else {
-                switch (error?.extensions?.code as ShotlyErrorCode) {
+                switch (graphQLError?.extensions?.code as ShotlyErrorCode) {
                     case ShotlyErrorCode.ACCOUNT_DEACTIVATED:
                         if (window) {
                             window.location.href = '/userDeactivated'
@@ -68,13 +70,12 @@ export function makeClient() {
                         break
                 }
             }
-        }
-        if (networkError) {
-            if (networkError.name === 'AbortError') {
+        } else {
+            if (error.name === 'AbortError') {
                 redirectToServerError()
             }
 
-            if (networkError.message.includes("Failed to fetch") || (networkError as any).code === 'ECONNREFUSED') {
+            if (error.message.includes("Failed to fetch") || (error as any).code === 'ECONNREFUSED') {
                 redirectToServerError()
             }
         }

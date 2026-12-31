@@ -15,6 +15,9 @@ const config: CodegenConfig = {
                 withHOC: false,
                 withComponent: false,
                 reactApolloVersion: 3,
+                //AI generated - route generated Apollo Client 3 style imports through the Apollo Client 4 compatibility layer
+                apolloReactCommonImportFrom: './ApolloCompat',
+                apolloReactHooksImportFrom: './ApolloCompat',
             },
         },
     },

@@ -9,7 +9,7 @@ import {
     AnyShotAttributeDefinition,
 } from "@/utility/Types"
 import gql from "graphql-tag"
-import {useApolloClient} from "@apollo/client"
+import {useApolloClient} from "@/utility/ApolloClient"
 import {CollaborationDto, ShotlistDto, UserDto} from "../../../../../lib/graphql/generated"
 import {useRouter} from "next/navigation"
 import ExportTab from "@/components/app/dialogs/shotlistOptionsDialog/exportTab/exportTab"

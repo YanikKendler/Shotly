@@ -12,8 +12,8 @@
     "codegen:check": "graphql-codegen --config codegen.ts --check"
   },
   "dependencies": {
-    "@apollo/client": "^3.13.7",
-    "@apollo/client-integration-nextjs": "^0.12.2",
+    "@apollo/client": "^4.3.12",
+    "@apollo/client-integration-nextjs": "^0.14.5",
     "@dnd-kit/modifiers": "^9.0.0",
     "@dnd-kit/sortable": "^10.0.0",
     "@react-pdf/renderer": "^4.3.0",
@@ -37,6 +37,7 @@
     "react-resizable-panels": "^3.0.1",
     "react-select": "^5.10.1",
     "rehype-sanitize": "^6.0.0",
+    "rxjs": "^7.8.2",
     "sortablejs": "^1.15.6",
     "tinykeys": "^3.0.0",
     "xlsx-js-style": "^1.2.0"

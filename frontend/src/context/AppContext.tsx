@@ -1,7 +1,8 @@
 "use client";
 
 import React, {createContext, Dispatch, ReactNode, RefObject, SetStateAction, useEffect, useRef, useState} from "react"
-import {ApolloQueryResult, useApolloClient} from "@apollo/client"
+import {ApolloQueryResult} from "@/utility/ApolloTypes"
+import {useApolloClient} from "@/utility/ApolloClient"
 import {Query, UserDto, UserTier} from "../../lib/graphql/generated"
 import {usePathname} from "next/navigation"
 import gql from "graphql-tag"

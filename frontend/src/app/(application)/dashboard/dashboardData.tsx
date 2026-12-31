@@ -1,5 +1,5 @@
 //AI generated
-import { ApolloQueryResult } from "@apollo/client"
+import { ApolloQueryResult } from "@/utility/ApolloTypes"
 import { Query } from "../../../../lib/graphql/generated"
 import Utils from "@/utility/Utils"
 import { fetchDashboardData } from "./dashboardServer"

@@ -1,7 +1,7 @@
 "use client"
 
 import {Blocks, NotepadText, Plus} from "lucide-react"
-import {ApolloQueryResult} from "@apollo/client"
+import {ApolloQueryResult} from "@/utility/ApolloTypes"
 import { Query, ShotlistDto, TemplateDto} from "../../../../../../lib/graphql/generated"
 import Utils from "@/utility/Utils"
 import Separator from "@/components/basic/separator/separator"

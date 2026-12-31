@@ -27,3 +27,7 @@ For example: modifying a call with a `?? []` to catch null or undefined values, 
 In most cases a comment like `//AI generated` is sufficient, a bigger function or longer codeblock may require a more detailed comment explaining what was generated and why. But for one or two lines, the function calls themselves should be sufficient, only add further comments if the logic is complex or non-obvious.
 
 This is to ensure that future developers can distinguish between human-written and AI-generated code.
+
+## Testing changes
+
+If you are done with your changes or require any additional information to complete your task, pause the agent and ask for clarification / for me to test the changes. I will log in and click around the app and check if your task has been completed.

@@ -2,7 +2,7 @@
 
 //AI generated
 import React, { ReactNode } from "react"
-import { ApolloQueryResult } from "@apollo/client"
+import { ApolloQueryResult } from "@/utility/ApolloTypes"
 import { Query } from "../../../../lib/graphql/generated"
 import DashboardContent from "./dashboardContent"
 import { DashboardQueryConf } from "./dashboardContent"

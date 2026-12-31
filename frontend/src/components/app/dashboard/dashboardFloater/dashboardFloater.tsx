@@ -6,7 +6,7 @@ import {errorNotification, successNotification} from "@/service/NotificationServ
 import {wuAnimate, wuConstants} from "@yanikkendler/web-utils";
 import {Dispatch, SetStateAction, useContext, useRef, useState} from "react";
 import {RefreshCw} from "lucide-react";
-import {ApolloQueryResult} from "@apollo/client"
+import {ApolloQueryResult} from "@/utility/ApolloTypes"
 import {Query} from "../../../../../lib/graphql/generated"
 import ViewPortSwitcher from "@/components/utility/viewportSwitcher/viewPortSwitcher"
 import Separator from "@/components/basic/separator/separator";

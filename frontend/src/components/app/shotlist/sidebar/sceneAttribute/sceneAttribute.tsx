@@ -8,7 +8,7 @@ import {
 } from "@/utility/Types"
 import React, {forwardRef, useContext, useEffect, useImperativeHandle, useMemo, useRef, useState} from "react"
 import gql from "graphql-tag"
-import {useApolloClient} from "@apollo/client"
+import {useApolloClient} from "@/utility/ApolloClient"
 import './sceneAttribute.scss'
 import {wuConstants, wuGeneral} from "@yanikkendler/web-utils/dist"
 import {ShotlistContext} from "@/context/ShotlistContext"

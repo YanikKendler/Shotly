@@ -4,7 +4,7 @@
 
 import gql from "graphql-tag"
 import { Query } from "../../../../lib/graphql/generated"
-import { ApolloQueryResult } from "@apollo/client"
+import { ApolloQueryResult } from "@/utility/ApolloTypes"
 import { getServerIdToken, makeServerClient } from "@/wrapper/ApolloServer"
 
 export interface DashboardQueryConf {

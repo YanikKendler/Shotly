@@ -11,7 +11,7 @@ import {CSS} from '@dnd-kit/utilities';
 import {SceneAttributeDefinitionParser} from "@/utility/AttributeParser"
 import gql from "graphql-tag"
 import {useConfirmDialog} from "@/components/app/dialogs/confirmDialog/confirmDialog"
-import {useApolloClient} from "@apollo/client"
+import {useApolloClient} from "@/utility/ApolloClient"
 import { SceneSelectAttributeOptionDefinition} from "../../../../../../lib/graphql/generated"
 import { Popover } from "radix-ui"
 import {useEffect, useRef, useState} from "react"

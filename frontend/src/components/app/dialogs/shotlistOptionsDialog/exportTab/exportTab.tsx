@@ -9,7 +9,8 @@ import {
 import React, {Fragment, RefObject, useCallback, useContext, useEffect, useRef, useState} from "react"
 import gql from "graphql-tag"
 import {wuTime} from "@yanikkendler/web-utils"
-import {ApolloQueryResult, useApolloClient} from "@apollo/client"
+import {ApolloQueryResult} from "@/utility/ApolloTypes"
+import {useApolloClient} from "@/utility/ApolloClient"
 import {
     Query,
     SceneDto, SceneMultiSelectAttributeDto, SceneSelectAttributeOptionDefinition, SceneSingleSelectAttributeDto,

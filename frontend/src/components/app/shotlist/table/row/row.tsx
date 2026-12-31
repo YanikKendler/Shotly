@@ -21,7 +21,7 @@ import {
     MoveUp,
     Trash
 } from "lucide-react"
-import {useApolloClient} from "@apollo/client"
+import {useApolloClient} from "@/utility/ApolloClient"
 import gql from "graphql-tag"
 import {ShotlistContext} from "@/context/ShotlistContext"
 import {CommentDto, ShotDto} from "../../../../../../lib/graphql/generated"

@@ -8,7 +8,8 @@ import {
     ShotlistDto
 } from "../../../lib/graphql/generated"
 import {BUILD_INFO} from "../../../buildinfo"
-import {ApolloQueryResult, useApolloClient} from "@apollo/client"
+import {ApolloQueryResult} from "@/utility/ApolloTypes"
+import {useApolloClient} from "@/utility/ApolloClient"
 import gql from "graphql-tag"
 import {errorNotification} from "@/service/NotificationService"
 

@@ -11,7 +11,8 @@ import React, {
 } from "react"
 import gql from "graphql-tag"
 import {ShotlistContext} from "@/context/ShotlistContext";
-import {ApolloQueryResult, useApolloClient} from "@apollo/client"
+import {ApolloQueryResult} from "@/utility/ApolloTypes"
+import {useApolloClient} from "@/utility/ApolloClient"
 import ErrorDisplay from "@/components/app/feedback/errorDisplay/errorDisplay"
 import "./sheetManager.scss"
 import {

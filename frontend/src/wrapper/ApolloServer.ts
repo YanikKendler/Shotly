@@ -1,9 +1,10 @@
 //AI generated
 import { ApolloClient, InMemoryCache } from "@apollo/client-integration-nextjs"
 import { from, HttpLink } from "@apollo/client"
-import { setContext } from "@apollo/client/link/context"
+import { SetContextLink } from "@apollo/client/link/context"
 import { cookies, headers } from "next/headers"
 import Config from "@/Config"
+import { wrapApolloClient } from "@/utility/ApolloClient"
 
 /**
  * Reads the current user's ID token on the server from the auth cookie.
@@ -35,14 +36,14 @@ export function makeServerClient(token?: string) {
         uri: Config.backendURL + "/graphql",
     })
 
-    const authLink = setContext((_, { headers: headersFromContext }) => ({
+    const authLink = new SetContextLink((prevContext) => ({
         headers: {
-            ...headersFromContext,
+            ...prevContext.headers,
             ...(token ? { authorization: `Bearer ${token}` } : {}),
         },
     }))
 
-    return new ApolloClient({
+    return wrapApolloClient(new ApolloClient({
         link: from([authLink, httpLink]),
         cache: new InMemoryCache(),
         defaultOptions: {
@@ -50,5 +51,5 @@ export function makeServerClient(token?: string) {
             query: { errorPolicy: "all" },
             mutate: { errorPolicy: "all" },
         },
-    })
+    }))
 }

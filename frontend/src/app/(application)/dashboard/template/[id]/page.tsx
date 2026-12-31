@@ -2,7 +2,8 @@
 
 import "./template.scss"
 import {useParams, useRouter} from "next/navigation"
-import {ApolloQueryResult, useApolloClient} from "@apollo/client"
+import {ApolloQueryResult} from "@/utility/ApolloTypes"
+import {useApolloClient} from "@/utility/ApolloClient"
 import ErrorPage from "@/components/app/feedback/errorPage/errorPage"
 import React, {useContext, useEffect, useState} from "react"
 import {

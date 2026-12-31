@@ -2,7 +2,7 @@ import {SceneAttributeType, ShotAttributeType, ShotlistDto} from "../../../../..
 import {Popover, Separator, Tabs} from "radix-ui"
 import React, {RefObject, useContext, useRef} from "react"
 import gql from "graphql-tag"
-import {useApolloClient} from "@apollo/client"
+import {useApolloClient} from "@/utility/ApolloClient"
 import {useRouter} from "next/navigation"
 import "./attributeTab.scss"
 import {

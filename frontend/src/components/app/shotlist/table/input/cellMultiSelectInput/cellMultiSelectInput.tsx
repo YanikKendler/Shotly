@@ -8,7 +8,7 @@ import AttributeValueSelect, {
 } from "@/components/basic/attributeValueSelect/attributeValueSelect"
 import {List} from "lucide-react"
 import gql from "graphql-tag"
-import {useApolloClient} from "@apollo/client"
+import {useApolloClient} from "@/utility/ApolloClient"
 import {CellInputRef} from "@/components/app/shotlist/table/cell/valueCell"
 import {
     ShotlistOptionsDialogMainPage,

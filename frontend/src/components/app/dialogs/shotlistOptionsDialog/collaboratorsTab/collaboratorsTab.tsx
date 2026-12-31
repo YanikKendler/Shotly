@@ -1,5 +1,5 @@
 import React, {RefObject, useContext, useEffect, useState} from "react"
-import {useApolloClient} from "@apollo/client"
+import {useApolloClient} from "@/utility/ApolloClient"
 import {useConfirmDialog} from "@/components/app/dialogs/confirmDialog/confirmDialog"
 import "./collaboratorsTab.scss"
 import {

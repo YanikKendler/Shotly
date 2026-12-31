@@ -2,7 +2,7 @@
 
 //AI generated
 import React, { useContext, useEffect, useState } from "react"
-import { ApolloQueryResult } from "@apollo/client"
+import { ApolloQueryResult } from "@/utility/ApolloTypes"
 import { Query } from "../../../../lib/graphql/generated"
 import { usePathname } from "next/navigation"
 import { Panel, PanelGroup, PanelResizeHandle } from "react-resizable-panels"
