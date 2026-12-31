@@ -105,8 +105,7 @@ export default function RootLayout({
         <head>
             {/*has to be native "head" not nextJS "Head" or the darkmode query won't be run*/}
             {/*set the theme attribute (dark or light) based on the user preference (dark light or system)*/}
-            {/*AI generated - temporarily disabled inline scripts during instant-navigation work*/}
-            {/*<script dangerouslySetInnerHTML={{__html: `(() => {
+            <script dangerouslySetInnerHTML={{__html: `(() => {
                 let userPreference = localStorage.getItem('shotly-theme') || 'system';
                 if (userPreference === 'system') {
                     const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
@@ -115,7 +114,7 @@ export default function RootLayout({
                     document.documentElement.setAttribute('data-theme', userPreference);
                 }
             })()`}}/>
-            <script>
+            {/*<script>
                 {`window.sa_event=window.sa_event||function(){var a=[].slice.call(arguments);window.sa_event.q?window.sa_event.q.push(a):window.sa_event.q=[a]};`}
             </script>*/}
             <title>Shotly</title>
