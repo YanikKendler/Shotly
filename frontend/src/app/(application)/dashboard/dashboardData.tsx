@@ -1,4 +1,5 @@
 //AI generated
+import { unstable_rethrow } from "next/navigation"
 import { ApolloQueryResult } from "@/utility/ApolloTypes"
 import { Query } from "../../../../lib/graphql/generated"
 import Utils from "@/utility/Utils"
@@ -23,6 +24,8 @@ export default async function DashboardData({ children }: DashboardDataProps) {
             console.error('Dashboard layout fetch errors:', initialQuery.errors)
         }
     } catch (error) {
+        // Let Next.js handle prerender interruptions (e.g. cookies() rejecting during prerendering)
+        unstable_rethrow(error)
         console.error('Failed to fetch dashboard data:', error)
         // On error, return loading state to trigger the fallback UI
         initialQuery = Utils.defaultQueryResult
