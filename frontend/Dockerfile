@@ -1,4 +1,4 @@
-FROM node:20 AS builder
+FROM node:22-alpine AS builder
 
 ARG BUILD_FOR_PROD
 
@@ -21,7 +21,7 @@ RUN npm run build
 
 # --- Production Image ---
 # Use a smaller Node.js image for the production stage
-FROM node:22-alpine3.19 AS release
+FROM node:22-alpine AS release
 
 # Set the working directory for the production image
 WORKDIR /app
