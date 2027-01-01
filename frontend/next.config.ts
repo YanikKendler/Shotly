@@ -14,7 +14,7 @@ const nextConfig = {
     },
     cacheComponents: true,
     partialPrefetching: true,
-    devIndicators: false
+    devIndicators: true
 }
 
 export default nextConfig;

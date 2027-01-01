@@ -18,9 +18,13 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## Code guidelines
 
+*File organization*
+
+Keep data-fetching queries colocated with the component that displays them unless there is a good reason to separate them, such as reuse across multiple entry points or an established pattern that requires it.
+
 *AI notice*
 
-Whenever you write new code or modify existing code to a degree where it is no longer recognizable as the original and that spans more than one line/instruction (in case of formatting) - add a comment like `//AI generated` in front of the code block or if it is a new file, at the top of the file. 
+Whenever you write new code or modify existing code to a degree where it is no longer recognizable as the original and that spans more than one line/instruction (in case of formatting) - add a comment like `//AI generated` in front of the code block or if it is a new file, at the top of the file. If you only refactored existing code, make sure to specify that, either through a longer comment or `//AI refactored`.
 
 For example: modifying a call with a `?? []` to catch null or undefined values, or changing a `for` loop to a `forEach` loop do not require an AI notice. But a change that adds a new function, class, or significant logic should include the AI notice.
 
