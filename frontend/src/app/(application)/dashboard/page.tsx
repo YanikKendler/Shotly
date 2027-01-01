@@ -2,16 +2,16 @@
 
 import Link from "next/link"
 import "./dashboard.scss"
-import React, {useContext, useEffect, useState} from "react"
-import ErrorPage from "@/components/app/feedback/errorPage/errorPage"
+import React, {useContext, useEffect, useMemo} from "react"
+import ErrorDisplay from "@/components/app/feedback/errorDisplay/errorDisplay"
 import {ArrowRight, ChevronLeft, ChevronRight, Plus,} from "lucide-react"
 import {ShotlistDto, TemplateDto} from "../../../../lib/graphql/generated"
 import {useCreateShotlistDialog} from "@/components/app/dialogs/createShotlistDialog/createShotlistDialog"
 import Utils from "@/utility/Utils"
 import Config from "@/Config"
 import {useCreateTemplateDialog} from "@/components/app/dialogs/createTemplateDialog/createTemplateDialog"
-import Skeleton from "react-loading-skeleton"
 import {DashboardContext, DialogStep} from "@/context/DashboardContext"
+import OverviewSkeleton from "./overviewSkeleton"
 import DashboardGridShotlist from "@/components/app/dashboard/grid/dashboardGridItem/dashboardGridShotlist"
 import DashboardGridTemplate from "@/components/app/dashboard/grid/dashboardGridItem/dashboardGridTemplate"
 import DashboardGrid from "@/components/app/dashboard/grid/dashboardGrid/dashboardGrid"
@@ -21,8 +21,23 @@ import ViewPortSwitcher from "@/components/utility/viewportSwitcher/viewPortSwit
 export default function Overview() {
     const dashboardContext = useContext(DashboardContext)
 
-    const [shotlists, setShotlists] = useState<ShotlistDto[]>([])
-    const [templates, setTemplates] = useState<TemplateDto[]>([])
+    //AI refactored - derive shotlists and templates from the dashboard context instead of syncing local state
+    const shotlists = useMemo(() => {
+        const data = dashboardContext.query.data?.shotlists
+        if(!data) return []
+
+        return [...(data.personal ?? []), ...(data.shared ?? [])]
+            .filter((shotlist): shotlist is ShotlistDto => !!shotlist)
+            .sort(Utils.oderShotlistsByChangeDate)
+    }, [dashboardContext.query.data?.shotlists])
+
+    const templates = useMemo(
+        () => [...(dashboardContext.query.data?.templates ?? [])]
+            .filter((template): template is TemplateDto => !!template)
+            .sort(Utils.orderShotlistsOrTemplatesByName)
+            .slice(0, 8),
+        [dashboardContext.query.data?.templates]
+    )
 
     const createShotlistDialog = useCreateShotlistDialog()
     const createTemplateDialog = useCreateTemplateDialog()
@@ -72,52 +87,24 @@ export default function Overview() {
         }
     }, [dashboardContext.dialogStep])
 
-    useEffect(() => {
-        if(!dashboardContext.query || !dashboardContext.query.data || !dashboardContext.query.data.shotlists) return;
+    //AI refactored - show an inline error display instead of the full-page error
+    const queryError = dashboardContext.query.error
+        ?? (dashboardContext.query.errors?.length
+            ? new Error(dashboardContext.query.errors.map(e => e.message).join(", "))
+            : null)
 
-        const newShotlists = [
-            ...dashboardContext.query.data.shotlists.personal || [],
-            ...dashboardContext.query.data.shotlists.shared || []
-        ]
-
-        setShotlists((newShotlists as ShotlistDto[])?.sort(Utils.oderShotlistsByChangeDate))
-        setTemplates(dashboardContext.query.data.templates as TemplateDto[])
-    }, [dashboardContext.query]);
-
-    if(dashboardContext.query.error) return (
+    if(queryError) return (
         <main className="overview dashboardContent">
-            <ErrorPage
-                title='Data could not be loaded'
-                description={dashboardContext.query.error.message}
-                reload
-                noLink
-            />
-        </main>
-    )
-
-    if(dashboardContext.query.errors) return (
-        <main className="overview dashboardContent">
-            <ErrorPage
-                title='Data could not be loaded'
-                description={dashboardContext.query.errors.map(e => e.message).join(", ")}
-                reload
-                noLink
+            <ErrorDisplay
+                title="Shotlists and templates could not be loaded"
+                description={queryError.message}
             />
         </main>
     )
 
     if(dashboardContext.query.loading) return (
         <main className="overview dashboardContent">
-            <h2>Shotlists</h2>
-            <DashboardGrid>
-                <Skeleton height={125}/>
-                <Skeleton height={125}/>
-            </DashboardGrid>
-            <h2>Templates</h2>
-            <DashboardGrid>
-                <Skeleton height={125}/>
-                <Skeleton height={125}/>
-            </DashboardGrid>
+            <OverviewSkeleton/>
         </main>
     )
 
@@ -137,7 +124,7 @@ export default function Overview() {
             </DashboardGrid>
             <h2>Templates</h2>
             <DashboardGrid>
-                {templates?.slice(0, 8)?.sort(Utils.orderShotlistsOrTemplatesByName)?.map((template: TemplateDto) => (
+                {templates.map((template: TemplateDto) => (
                     <DashboardGridTemplate template={template} key={template.id}/>
                 ))}
                 <button className={"dashboardGridItem add template"} onClick={createTemplateDialog.open}>
