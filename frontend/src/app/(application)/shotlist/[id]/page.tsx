@@ -644,7 +644,12 @@ export default function Shotlist() {
 
                     <PanelResizeHandle className="PanelResizeHandle sidebarResize" hitAreaMargins={{fine: 5, coarse: 10}}/>
 
-                    <Panel className={`content ${reloadInProgress && "reloading"}`} id={"shotTable"} order={1}>
+                    <Panel
+                        className={`content ${reloadInProgress && "reloading"}`}
+                        id={"shotTable"}
+                        order={1}
+                        defaultSize={80}
+                    >
                         <ViewPortSwitcher breakpoint={600} under={
                             query.loading
                                 ?
