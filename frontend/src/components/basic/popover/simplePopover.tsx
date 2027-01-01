@@ -1,3 +1,5 @@
+'use client'
+
 import { Popover } from "radix-ui";
 import {forwardRef, ReactNode, useImperativeHandle, useState} from "react"
 import "./simplePopover.scss"

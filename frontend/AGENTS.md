@@ -36,6 +36,10 @@ DO NOT add an AI notice on top of a codeblock that is mostly unchanged from the 
 
 This is to ensure that future developers can distinguish between human-written and AI-generated code.
 
+## Suspense and server-side data loading
+
+For route-level read-only pages, follow the server-fetch + Suspense pattern established by the Archive pilot. See `docs/suspense-refactor.md` for the full process, file map, gotchas, and migration checklist. Key points: keep queries colocated with the display component; fetch server-side; keep the page skeleton as the Suspense fallback; render `ErrorDisplay` (not `ErrorPage`) for partial query failures; leave dialogs, popups, pagination, subscriptions, mutations, and refresh flows imperative.
+
 ## Testing changes
 
 If you are done with your changes or require any additional information to complete your task, pause the agent and ask for clarification / for me to test the changes. I will log in and click around the app and check if your task has been completed.

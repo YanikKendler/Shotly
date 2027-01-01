@@ -1,9 +1,10 @@
 'use client'
 
 //AI generated
-import React, { useContext, useEffect, useState } from "react"
+import React, { useContext, useEffect, useRef, useState } from "react"
 import { ApolloQueryResult } from "@/utility/ApolloTypes"
 import { Query } from "../../../../lib/graphql/generated"
+import { fetchDashboardData } from "./dashboardServer"
 import { usePathname } from "next/navigation"
 import { Panel, PanelGroup, PanelResizeHandle } from "react-resizable-panels"
 import { wuConstants } from "@yanikkendler/web-utils/dist"
@@ -32,16 +33,25 @@ export interface DashboardQueryConf {
     loadUser: boolean
 }
 
+//AI refactored - moved here from dashboardDataInjector.tsx so the dashboard shell and its data bridge live in one client module
+export function DashboardDataInjector({ initialQuery }: { initialQuery: ApolloQueryResult<Query> }) {
+    const { setQuery } = useContext(DashboardContext)
+
+    useEffect(() => {
+        setQuery(initialQuery)
+    }, [initialQuery, setQuery])
+
+    return null
+}
+
 interface DashboardContentProps {
     children: React.ReactNode
-    initialQuery: ApolloQueryResult<Query>
-    onReloadData: (conf: DashboardQueryConf) => Promise<ApolloQueryResult<Query>>
+    dataLoader: React.ReactNode
 }
 
 export default function DashboardContent({
     children,
-    initialQuery,
-    onReloadData
+    dataLoader
 }: DashboardContentProps) {
     const pathname = usePathname()
     const appContext = useContext(AppContext)
@@ -49,8 +59,9 @@ export default function DashboardContent({
     const createShotlistDialog = useCreateShotlistDialog()
     const createTemplateDialog = useCreateTemplateDialog()
 
-    const [query, setQuery] = useState<ApolloQueryResult<Query>>(initialQuery)
+    const [query, setQuery] = useState<ApolloQueryResult<Query>>(Utils.defaultQueryResult)
     const [dialogStep, setDialogStep] = useState(DialogStep.LOADING)
+    const initialDataHandled = useRef(false)
 
     const [enterNameFloaterVisible, setEnterNameFloaterVisible] = useState(false)
     const [howDidYouHearFloaterVisible, setHowDidYouHearFloaterVisible] = useState(false)
@@ -65,28 +76,6 @@ export default function DashboardContent({
 
     useTitle("Shotly | Dashboard")
 
-    // Initialize with fetched data
-    useEffect(() => {
-        setQuery(initialQuery)
-        // Check if we need to refetch templates for new accounts
-        if(!initialQuery.data?.currentUser?.howDidYouHearReason && initialQuery.data?.templates?.length == 0){
-            setTimeout(() => {
-                onReloadData({
-                    loadShotlists: false,
-                    loadTemplates: true,
-                    loadUser: false
-                }).then(result => {
-                    setQuery(current => ({
-                        ...result,
-                        data: {
-                            ...current.data,
-                            templates: result.data.templates
-                        }
-                    }))
-                })
-            }, 1000)
-        }
-    }, [])
 
     // Initialize dialogs
     useEffect(() => {
@@ -135,7 +124,7 @@ export default function DashboardContent({
     }
 
     const handleReloadData = async (conf: DashboardQueryConf) => {
-        const result = await onReloadData(conf)
+        const result = await fetchDashboardData(conf)
         setQuery(current => ({
             ...result,
             data: {
@@ -146,6 +135,22 @@ export default function DashboardContent({
         }))
         return result
     }
+
+    //AI generated - refetch templates once for new accounts after the initial dashboard data resolves
+    useEffect(() => {
+        if(initialDataHandled.current || query.loading) return
+        initialDataHandled.current = true
+
+        if(!query.data?.currentUser?.howDidYouHearReason && query.data?.templates?.length == 0){
+            setTimeout(() => {
+                handleReloadData({
+                    loadShotlists: false,
+                    loadTemplates: true,
+                    loadUser: false
+                })
+            }, 1000)
+        }
+    }, [query])
 
     // Yeah i know this is ugly
     const isTemplatePage = pathname.includes("template")
@@ -158,6 +163,7 @@ export default function DashboardContent({
             incrementDialogStep: incrementDialogStep,
             refreshSignal: refreshSignal
         }}>
+            {dataLoader}
             <main className="home">
                 <PanelGroup autoSaveId={"shotly-dashboard-sidebar-width"} direction="horizontal" className={"PanelGroup"}>
                     <DashboardSidebar
@@ -166,7 +172,11 @@ export default function DashboardContent({
                         reloadShotlists={() => handleReloadData({ loadShotlists: true, loadTemplates: false, loadUser: false })}
                     />
                     <PanelResizeHandle className="PanelResizeHandle sidebarResize"/>
-                    <Panel className={`headerContainer ${isTemplatePage && "template"}`} order={1}>
+                    <Panel
+                        className={`headerContainer ${isTemplatePage && "template"}`}
+                        order={1}
+                        defaultSize={80}
+                    >
                         <DashboardHeader
                             openCreateShotlistDialog={createShotlistDialog.open}
                             openCreateTemplateDialog={createTemplateDialog.open}

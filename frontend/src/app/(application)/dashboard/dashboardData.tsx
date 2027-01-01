@@ -1,16 +1,12 @@
-//AI generated
+//AI refactored - split data fetching out of the dashboard layout shell so only dashboard data suspends, not the page children
 import { unstable_rethrow } from "next/navigation"
 import { ApolloQueryResult } from "@/utility/ApolloTypes"
 import { Query } from "../../../../lib/graphql/generated"
 import Utils from "@/utility/Utils"
 import { fetchDashboardData } from "./dashboardServer"
-import DashboardContentWrapper from "./dashboardContentWrapper"
+import { DashboardDataInjector } from "./dashboardContent"
 
-interface DashboardDataProps {
-    children: React.ReactNode
-}
-
-export default async function DashboardData({ children }: DashboardDataProps) {
+export default async function DashboardData() {
     let initialQuery: ApolloQueryResult<Query> = Utils.defaultQueryResult
 
     try {
@@ -31,9 +27,5 @@ export default async function DashboardData({ children }: DashboardDataProps) {
         initialQuery = Utils.defaultQueryResult
     }
 
-    return (
-        <DashboardContentWrapper initialQuery={initialQuery}>
-            {children}
-        </DashboardContentWrapper>
-    )
+    return <DashboardDataInjector initialQuery={initialQuery}/>
 }
