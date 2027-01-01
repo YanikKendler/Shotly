@@ -4,8 +4,7 @@ import {createContext, RefObject} from "react"
 import {
     ShotlistOptionsDialogPages,
 } from "@/components/app/dialogs/shotlistOptionsDialog/shotlistOptionsDialoge"
-import {GenericError, RowColumn, SelectOption} from "@/utility/Types"
-import {SaveState} from "@/app/(application)/shotlist/[id]/page"
+import {GenericError, RowColumn, SaveState, SelectOption} from "@/utility/Types"
 import {CollaborationType, PresentCollaborator} from "../../lib/graphql/generated"
 
 export interface ShotlistContextProps {

@@ -11,7 +11,6 @@ import {
 import gql from "graphql-tag"
 import {useApolloClient} from "@/utility/ApolloClient"
 import {CollaborationDto, ShotlistDto, UserDto} from "../../../../../lib/graphql/generated"
-import {useRouter} from "next/navigation"
 import ExportTab from "@/components/app/dialogs/shotlistOptionsDialog/exportTab/exportTab"
 import GeneralTab from "@/components/app/dialogs/shotlistOptionsDialog/generalTab/generalTab"
 import AttributeTab from "@/components/app/dialogs/shotlistOptionsDialog/attributeTab/attributeTab"
@@ -63,7 +62,6 @@ const ShotlistOptionsDialog = forwardRef<ShotlistOptionsDialogRef, ShotlistOptio
     setIsArchived,
 }, ref) => {
     const client = useApolloClient()
-    const router = useRouter()
     const appContext = useContext(AppContext)
 
     const [sceneAttributeDefinitions, setSceneAttributeDefinitions] = useState<AnySceneAttributeDefinition[] | null>(null);
@@ -256,7 +254,7 @@ const ShotlistOptionsDialog = forwardRef<ShotlistOptionsDialogRef, ShotlistOptio
             }
         }
 
-        router.replace(url.toString())
+        window.history.replaceState(null, "", url)
     }
 
     const checkUrlAutoOpen = () => {

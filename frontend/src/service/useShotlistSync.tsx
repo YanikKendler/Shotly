@@ -1,6 +1,6 @@
 import {Dispatch, RefObject, SetStateAction, useContext, useEffect, useRef} from "react"
 import {useLatestCallback} from "@/utility/useLatestCallback"
-import {SelectOption, ShotlyErrorCode} from "@/utility/Types"
+import {SelectOption, SelectedScene, ShotlyErrorCode} from "@/utility/Types"
 import {
     CollaborationPayload,
     CommentPayload, PresentCollaborator,
@@ -21,7 +21,6 @@ import {
 } from "../../lib/graphql/generated"
 import {errorNotification, infoNotification} from "@/service/NotificationService"
 import {SheetManagerRef} from "@/components/app/shotlist/table/sheetManager/sheetManager"
-import {SelectedScene} from "@/app/(application)/shotlist/[id]/page"
 import {SceneAttributeParser, ShotAttributeParser} from "@/utility/AttributeParser"
 import {SceneListRef} from "@/components/app/shotlist/sidebar/sceneList/sceneList"
 import {ApolloQueryResult} from "@/utility/ApolloTypes"

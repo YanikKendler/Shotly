@@ -16,7 +16,7 @@ import React, {
 import {ShotlistContext} from "@/context/ShotlistContext"
 import gql from "graphql-tag"
 import {wuGeneral} from "@yanikkendler/web-utils"
-import {SelectedScene} from "@/app/(application)/shotlist/[id]/page"
+import {SelectedScene} from "@/utility/Types"
 import "./shotlistSidebar.scss"
 import SimplePopover from "@/components/basic/popover/simplePopover"
 import Sidebar from "@/components/app/sidebar/sidebar"

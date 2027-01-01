@@ -84,3 +84,13 @@ export interface RowColumn {
     row: number,
     column: number
 }
+
+//AI refactored - shotlist state types moved here so components can share them without importing the route page
+export interface SelectedScene {
+    id: string | null
+    position: number | null
+}
+
+export type ReadOnlyReason = "tooManyShotlists" | "collaborationViewOnly" | "collaborationCommentOnly" | "archived" | null
+
+export type SaveState = "saved" | "saving" | "error"

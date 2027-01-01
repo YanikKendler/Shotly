@@ -2,10 +2,9 @@ import {Dispatch, RefObject, SetStateAction, useCallback, useContext, useEffect,
 import {tinykeys} from "@/../node_modules/tinykeys/dist/tinykeys"
 import {SheetManagerRef} from "@/components/app/shotlist/table/sheetManager/sheetManager"
 import {SceneListRef} from "@/components/app/shotlist/sidebar/sceneList/sceneList"
-import {SelectedScene} from "@/app/(application)/shotlist/[id]/page"
 import {infoNotification} from "@/service/NotificationService"
 import {useRouter} from "next/navigation"
-import {RowColumn} from "@/utility/Types"
+import {RowColumn, SelectedScene} from "@/utility/Types"
 import {ShotlistContext} from "@/context/ShotlistContext"
 import {useLatestCallback} from "@/utility/useLatestCallback"
 import {AppContext} from "@/context/AppContext" //package has incorrectly configured type exports

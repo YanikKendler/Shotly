@@ -25,14 +25,13 @@ import {
     ShotSingleSelectAttributeDto,
     ShotTextAttributeDto
 } from "../../../../../../lib/graphql/generated"
-import {AnyShotAttribute, ShotAttributeValueCollection, ShotlyErrorCode} from "@/utility/Types"
+import {AnyShotAttribute, SelectedScene, ShotAttributeValueCollection, ShotlyErrorCode} from "@/utility/Types"
 import Utils from "@/utility/Utils"
 import {wuText} from "@yanikkendler/web-utils"
 import Skeleton from "react-loading-skeleton"
 import Sortable from 'sortablejs';
 import {CellRef, ValueCell} from "@/components/app/shotlist/table/cell/valueCell"
 import {Row, RowRef} from "../row/row";
-import {SelectedScene} from "@/app/(application)/shotlist/[id]/page"
 import {
     ShotlistOptionsDialogMainPage,
     ShotlistOptionsDialogSubPage

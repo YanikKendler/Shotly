@@ -1,4 +1,4 @@
-import {ReadOnlyReason} from "@/app/(application)/shotlist/[id]/page"
+import {ReadOnlyReason} from "@/utility/Types"
 import Banner from "@/components/basic/banner/banner"
 
 export default function ReadOnlyBanner({

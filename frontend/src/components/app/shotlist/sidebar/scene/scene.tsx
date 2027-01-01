@@ -12,7 +12,7 @@ import React, {
     useState
 } from "react"
 import { Popover} from "radix-ui"
-import {AnySceneAttribute} from "@/utility/Types"
+import {AnySceneAttribute, SelectedScene} from "@/utility/Types"
 import {ArrowBigDown, ArrowBigUp, GripVertical, List, Trash} from "lucide-react"
 import gql from "graphql-tag"
 import {useApolloClient} from "@/utility/ApolloClient"
@@ -29,7 +29,6 @@ import SimpleTooltip from "@/components/basic/tooltip/simpleTooltip"
 import {successNotification} from "@/service/NotificationService"
 import Utils from "@/utility/Utils"
 import Collapse from "@/components/basic/collapse/collapse"
-import {SelectedScene} from "@/app/(application)/shotlist/[id]/page"
 import {AppContext} from "@/context/AppContext"
 import CollaboratorDisplay from "@/components/app/shotlist/collaboratorDisplay/collaboratorDisplay"
 

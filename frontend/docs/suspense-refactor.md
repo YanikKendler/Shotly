@@ -4,8 +4,10 @@ This document records the process, learnings, and user preferences from the firs
 converting Shotly's route-level data loading from imperative Apollo `client.query` + `useEffect`
 loading flags to server-fetched data behind `<Suspense>` boundaries.
 
-Current status: **Archive (pilot) and Template are migrated**. Dashboard and shotlist pages (and
-other read-only route-level screens) remain to be migrated using the same pattern.
+Current status: **Archive (pilot), Template, and Shotlist are migrated**. The Dashboard overview
+reads from the server-fetched dashboard context, and `/pro` is tied to the app-wide client auth
+flow; see the notes in the template/dashboard history before deciding whether either is worth
+converting further.
 
 Template notes: `template/[id]/page.tsx` is a server page that passes the `params` promise to
 `templateContent.tsx` inside `<Suspense fallback={<TemplateSkeleton/>}>`; `templateContent.tsx`
@@ -125,6 +127,32 @@ Template pattern (`src/app/(application)/dashboard/template/[id]/`):
   the owner of its local `query` state; mutations/popups/intro tour stay imperative client-side.
 - `error.tsx` — route error boundary rendering `ErrorDisplay`.
 
+Shotlist pattern (`src/app/(application)/shotlist/[id]/`):
+
+- `page.tsx` — non-async server page importing `shotlist.scss`; renders
+  `<ShotlistContent params={params}/>` directly without awaiting `params`.
+- `shotlistContent.tsx` — async server component awaiting `params`, validating the UUID, running
+  the colocated `fetchShotlistData(id)` with `getServerIdToken` + `makeServerClient`
+  (`fetchPolicy: "no-cache"`), mapping errors to `ErrorDisplay`, and otherwise rendering
+  `<ShotlistEditor id={id} initialData={result.data}/>`.
+- `shotlistQuery.ts` — plain shared `gql` document imported by both the server content and the
+  client editor's refresh path (justified reuse; it contains no fetching logic).
+- `shotlistSkeleton.tsx` — `'use client'` fallback reusing the real `ShotlistSidebar` and
+  `ShotlistHeader` in their loading state, with the sheet area showing the same
+  `<Skeleton count={5} height="38px"/>` loader as `SheetManager` (no fake `.sheetRow` cells).
+- `shotlistEditor.tsx` — `'use client'` collaborative editor moved from the old page. It seeds
+  `query` (loading `false`), `selectedScene`, `sceneCount`, and `isArchived` from `initialData`;
+  after mount the client owns all live state (subscription sync, SheetManager, mutations,
+  dialogs, refresh, keybinds, options cache).
+- `error.tsx` — route error boundary rendering `ErrorDisplay`.
+- `loading.tsx` — route-level loading convention that provides the Suspense boundary around the
+  page and renders `<ShotlistSkeleton/>` (equivalent to the explicit `<Suspense>` wrapper used by
+  Archive/Template, but without a boundary in `page.tsx`).
+
+Shared `SelectedScene`, `ReadOnlyReason`, and `SaveState` types live in `src/utility/Types.ts`
+(not exported from the route page) so components can import them without pulling in a route
+module.
+
 ## Learnings / gotchas
 
 - **`<Suspense>` only reacts to thrown promises.** Wrapping a component that fetches inside
@@ -159,6 +187,22 @@ Template pattern (`src/app/(application)/dashboard/template/[id]/`):
 - **Interactive editors make the page effectively hybrid.** The initial read is server-fetched
   (cookie-auth, Suspense boundary), while updates remain client-side mutations; keep error
   mapping for the initial fetch in the server component and leave mutation errors to the client.
+- **Do not use `router.replace` for URL-only state on a server page.** On the shotlist page,
+  changing `sid` (scene selection) or dialog params (`oo`, `mp`, `sp`) via a soft navigation can
+  re-run the server page, re-suspend on the cookie fetch and flash the skeleton. Use
+  `window.history.replaceState(null, "", url)` for those URL writes; keep `useSearchParams` in
+  the client editor under Suspense for initial reads. The client-side refresh path
+  (`refreshShotlist` / `loadData`) currently stays imperative on the client with the shared
+  `SHOTLIST_QUERY` document; moving it to a server action is an optional follow-up.
+- **Seed all derived initial state from the server snapshot.** For the shotlist editor, initializing
+  `selectedScene` from `initialData` + the URL `sid` synchronously avoids an empty table frame
+  before scene selection triggers the shots query. Keep only the localStorage reads (tour flags,
+  comment thread view time) in mount effects.
+- **`loading.tsx` is just a segment-level `<Suspense>` boundary.** Next wraps the page (and child
+  segments) in a boundary using the `loading.tsx` fallback, so `page.tsx` can render its async
+  content directly. Only use it when the whole page segment should show that fallback: any
+  `loading.tsx` that renders `LoadingPage` will mask a page's own skeleton, so replace it with the
+  page skeleton rather than leaving it in place.
 - **Next 16 configuration:** `cacheComponents: true` and `partialPrefetching: true`. Read
   `node_modules/next/dist/docs/` (loading, error, instant, blocking-prerender-current-time) before
   changing conventions. `AGENTS.md` is written/updated by `next dev` — keep those blocks intact.
@@ -185,8 +229,13 @@ Template pattern (`src/app/(application)/dashboard/template/[id]/`):
 6. Keep mutations, dialogs, pagination, subscriptions, and refresh interactions imperative. For
    refresh, reuse `router.refresh()` or a renderless client bridge as appropriate.
 7. Mark shared components that need hooks/browser APIs with `'use client'` so the server page can
-   render them.
-8. Run `npx tsc --noEmit`, check the route against the running dev server if useful, then ask the
+   render them. Move shared route-page types to `@/utility/Types` instead of importing them from a
+   route `page.tsx`.
+8. Replace `router.replace` URL-state writes inside the migrated client page with
+   `window.history.replaceState` so they do not re-run the server page. Either wrap the content in
+   an explicit `<Suspense>` in `page.tsx` (Archive/Template) or provide a route `loading.tsx`
+   returning the same skeleton (Shotlist); never leave a `loading.tsx` that renders `LoadingPage`.
+9. Run `npx tsc --noEmit`, check the route against the running dev server if useful, then ask the
    user to test and stop without starting servers.
 
 ## References
