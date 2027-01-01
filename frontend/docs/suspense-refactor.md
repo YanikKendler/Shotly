@@ -4,8 +4,17 @@ This document records the process, learnings, and user preferences from the firs
 converting Shotly's route-level data loading from imperative Apollo `client.query` + `useEffect`
 loading flags to server-fetched data behind `<Suspense>` boundaries.
 
-Current status: **Archive is the completed pilot**. Dashboard, template, and shotlist pages (and
+Current status: **Archive (pilot) and Template are migrated**. Dashboard and shotlist pages (and
 other read-only route-level screens) remain to be migrated using the same pattern.
+
+Template notes: `template/[id]/page.tsx` is a server page that passes the `params` promise to
+`templateContent.tsx` inside `<Suspense fallback={<TemplateSkeleton/>}>`; `templateContent.tsx`
+awaits `params` itself (async server component with the colocated template query and
+`ErrorDisplay` for invalid-id / query errors), keeping the URL data read behind the boundary.
+The interactive editor lives in `templateEditor.tsx` (`'use client'`) and receives
+`initialTemplate` as a prop to seed its local state; mutations and drag-and-drop stay
+client-side. Invalid UUIDs are rejected before fetching, and the old `ErrorPage` 404/405 states
+now render `ErrorDisplay`.
 
 ## Process used
 
@@ -24,6 +33,8 @@ other read-only route-level screens) remain to be migrated using the same patter
    and the renderless injector inlined into `dashboardContent.tsx`.
 6. Validated with `npx tsc --noEmit` and by requesting the running dev server route, then asked the
    user to verify in the browser.
+7. Applied the pattern to the Template page, then fixed the `instant-shell-url-data` warning by
+   moving the `params` await into the suspended server content component.
 
 ## User preferences (follow these)
 
@@ -100,6 +111,20 @@ Dashboard shell wiring (after flattening, as preferred by the user):
   `DashboardGridShotlist`, etc.) may need an explicit `'use client'` directive if they use hooks
   or client-only libraries.
 
+Template pattern (`src/app/(application)/dashboard/template/[id]/`):
+
+- `page.tsx` — non-async server page; renders the static `<main>` shell and
+  `<Suspense fallback={<TemplateSkeleton/>}>` around `<TemplateContent params={params}/>`. It does
+  **not** await `params` (see the URL-data gotcha below).
+- `templateContent.tsx` — async server component that awaits `params`, validates the UUID, runs
+  the colocated `fetchTemplateData(id)` with `getServerIdToken` + `makeServerClient`
+  (`fetchPolicy: "no-cache"`), maps not-found/forbidden/errors to `ErrorDisplay`, and otherwise
+  renders `<TemplateEditor id={id} initialTemplate={template}/>`.
+- `templateSkeleton.tsx` — existing skeleton/header reused as the Suspense fallback.
+- `templateEditor.tsx` — `'use client'` interactive editor seeded from `initialTemplate` and then
+  the owner of its local `query` state; mutations/popups/intro tour stay imperative client-side.
+- `error.tsx` — route error boundary rendering `ErrorDisplay`.
+
 ## Learnings / gotchas
 
 - **`<Suspense>` only reacts to thrown promises.** Wrapping a component that fetches inside
@@ -118,6 +143,22 @@ Dashboard shell wiring (after flattening, as preferred by the user):
 - **Refresh flow.** Server-rendered pages refresh through `router.refresh()` triggered by a
   client bridge. `ArchiveRefresh` currently notifies immediately (fire-and-forget) rather than
   awaiting reload completion, and does not show an error toast.
+- **URL data (`params` / `searchParams`) must stay behind Suspense.** With
+  `partialPrefetching: true`, awaiting `params` at the top of `page.tsx` outside `<Suspense>`
+  triggers the `instant-shell-url-data` insight (the App Shell can no longer be shared across
+  links). Pass the params promise to the suspended content component and await it there instead
+  of using `export const instant = false`.
+- **Server data → interactive client component is a one-way seed.** Passing the resolved query as
+  an `initial...` prop and copying it into `useState` on mount is the simplest handoff for a
+  client editor, but the prop is only read on first mount: a later `router.refresh()` or server
+  re-render with newer data will **not** update that state (React keeps the existing client
+  component instance). The client's local `setQuery` updates are optimistic, and because the
+  template query uses `fetchPolicy: "no-cache"`, a reload/renavigation picks up the real server
+  state. Props crossing the server → client boundary must be serializable (plain query result
+  objects are fine; no functions/class instances).
+- **Interactive editors make the page effectively hybrid.** The initial read is server-fetched
+  (cookie-auth, Suspense boundary), while updates remain client-side mutations; keep error
+  mapping for the initial fetch in the server component and leave mutation errors to the client.
 - **Next 16 configuration:** `cacheComponents: true` and `partialPrefetching: true`. Read
   `node_modules/next/dist/docs/` (loading, error, instant, blocking-prerender-current-time) before
   changing conventions. `AGENTS.md` is written/updated by `next dev` — keep those blocks intact.
@@ -128,20 +169,24 @@ Dashboard shell wiring (after flattening, as preferred by the user):
   the SSR HTML contains the expected skeleton/content headings are quick sanity checks. Final
   behavior still needs the user's browser test.
 
-## Checklist for migrating the next page (template, shotlist, etc.)
+## Checklist for migrating the next page (shotlist, dashboard, etc.)
 
 1. Identify the read-only route-level page and its imperative `client.query` / loading state.
 2. Convert the page to a server component; keep static header/markup and wrap the data-rendering
-   async component in `<Suspense fallback={<ExistingSkeleton/>}>`.
+   async component in `<Suspense fallback={<ExistingSkeleton/>}>`. If the route has dynamic URL
+   segments, pass the `params` promise down and await it inside the suspended component.
 3. Move the query into a colocated `fetch...Data` function in the content file using
    `getServerIdToken` + `makeServerClient`; keep the existing skeleton component as fallback.
 4. Add a route `error.tsx` using `ErrorDisplay`; use `ErrorBoundary` around narrower subtrees if
    needed. Do not use `ErrorPage` for partial query failures.
-5. Keep mutations, dialogs, pagination, subscriptions, and refresh interactions imperative. For
+5. If the page has an interactive client editor, pass the server-fetched data as an `initial...`
+   prop (serializable) and let the client component own state after mount; note that later server
+   refreshes will not sync into that state.
+6. Keep mutations, dialogs, pagination, subscriptions, and refresh interactions imperative. For
    refresh, reuse `router.refresh()` or a renderless client bridge as appropriate.
-6. Mark shared components that need hooks/browser APIs with `'use client'` so the server page can
+7. Mark shared components that need hooks/browser APIs with `'use client'` so the server page can
    render them.
-7. Run `npx tsc --noEmit`, check the route against the running dev server if useful, then ask the
+8. Run `npx tsc --noEmit`, check the route against the running dev server if useful, then ask the
    user to test and stop without starting servers.
 
 ## References
